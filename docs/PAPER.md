@@ -16,7 +16,7 @@ identified and attributed on the victim network. This paper reports an empirical
 combining static source auditing with live traffic collection and
 scoring against three real-world corpora.
 
-We extract 611 traffic signatures from the audited frameworks and tier them by
+We extract 614 traffic signatures from the audited frameworks and tier them by
 attributability: 266 are framework-exclusive and observable in an HTTP access log (T1), 126
 express generic attack semantics that a human attacker produces as well (T2), and 214 are
 generic tooling identifiers or over-broad patterns that must not be used for attribution (T3).
@@ -85,7 +85,7 @@ The contributions are:
 1. A source-audited corpus of 65 codebases (64 third-party frameworks plus one in-house
    implementation) with a per-framework attribution
    matrix (Section 6).
-2. A tiered signature set of 611 rules with a documented derivation procedure, a
+2. A tiered signature set of 614 rules with a documented derivation procedure, a
    rule-usability screen, and zero hits on two real corpora (Sections 5.5 and 7.1).
 3. An actor-level behavioural detector with an explicit fusion model and an algebraically
    characterised decision rule (Sections 5.1-5.4).
@@ -575,7 +575,7 @@ scheme applied to the real-attacker actor set.
 
 ## 11. Conclusion
 
-We audited 65 AI-pentest codebases (64 third-party frameworks plus one in-house implementation), extracted 611 traffic signatures of which 266 are
+We audited 65 AI-pentest codebases (64 third-party frameworks plus one in-house implementation), extracted 614 traffic signatures of which 266 are
 strong enough to deploy and match zero rules across 10 million real requests and 142,705
 real attack transactions, and built an actor-level behavioural detector that reaches 86.7%
 segment recall at a 2.72% false-positive rate on real attackers.

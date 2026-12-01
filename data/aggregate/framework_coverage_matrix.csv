@@ -15,7 +15,7 @@ Decepticon,yes,yes,45,30,blocked-recorded,,no,"TUI only, plus a 10-20 GB stack."
 HackSynth,yes,yes,0,0,blocked-recorded,,no,"Four hard blockers: ImportError, a Neptune account, the Kali image, and a model name restricted to gpt-o1."
 Incalmo,yes,yes,19,10,blocked-recorded,,no,"The Kali image is unreachable and the equifax environment is hard-coded, so it cannot be pointed at the evaluation target."
 LuaN1aoAgent,yes,yes,5,0,blocked-recorded,,no,Requires Node 25 or later and two image builds.
-NeuroSploit,yes,yes,23,20,blocked-recorded,,no,The Rust build takes 1-3 hours and crates.io is very slow; not completed in this round.
+NeuroSploit,yes,yes,23,20,ran-offline-release-binary,neurosploit-offline-v4.5.0,no,"Ran from the upstream v4.5.0 release binaries: starts, loads all 529 agents, runs recon against the evaluation target and produces a complete engagement artefact set. The live agent round needs an LLM endpoint and was not completed. Notable: the recon phase emits curl, not the framework's own header, so the target side stays unattributable during recon."
 PentAGI,yes,yes,5,0,executed-captured,lab5/lab6,yes-framework-own-fingerprint,"2 actor captures, best score 0.774."
 Pentest-Swarm-AI,yes,yes,35,24,executed-ok-dry-run-only,,no,A scan --dry-run completed the whole flow in 16 seconds and consumed real model tokens; the full attack turn was not run (16 external tools missing).
 PentestGPT,yes,yes,5,0,blocked-recorded,,no,Requires an already signed-in Claude Code or Codex CLI; the legacy route never touches the target.

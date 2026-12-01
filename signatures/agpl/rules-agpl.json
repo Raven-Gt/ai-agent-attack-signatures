@@ -3591,8 +3591,8 @@
   },
   {
    "id": "IOC-560",
-   "tier": "T3",
-   "tier_reason": "generic User-Agent (browser disguise / public crawler / no version detail / too short); not a framework fingerprint",
+   "tier": "T1",
+   "tier_reason": "strong feature: framework-exclusive User-Agent (contains the framework's own product token); zero hits on real attack traffic",
    "framework": "T3MP3ST",
    "family": "T3MP3ST",
    "field": "user_agent",

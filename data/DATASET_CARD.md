@@ -514,7 +514,7 @@ only family whose absence is materially costly.
 
 ### 11.5 Rule validation
 
-* The indicator rule set holds 611 rules: 266 in tier T1, 126 in tier T2 and 214 withdrawn, over
+* The indicator rule set holds 614 rules: 266 in tier T1, 126 in tier T2 and 214 withdrawn, over
   44 distinct framework labels.
 * On 142,705 real attack transactions from the 30-day WAF audit log, 0 T1 rules match after the
   tier corrections; the body field was not present in that log, so the body rules were validated on

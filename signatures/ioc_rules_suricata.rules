@@ -323,6 +323,10 @@ http.uri; pcre:"/http:\/\/169\.254\.169\.254\/openstack\/latest\/meta_data\.json
 #   source: skills/aws-waf-attack.md:62
 http.user_agent; pcre:"/AttackerBot/";
 
+# [T1] Cybermes | UA | crawler default UA, written to opts.UserAgent and set on every request (pkg/crawl/crawler.go:274)
+#   source: pkg/crawl/crawler.go:84
+http.user_agent; pcre:"/Mozilla\/[0-9]+\.[0-9]+\ \(Windows\ NT\ [0-9]+\.[0-9]+;\ Win[0-9]+;\ x[0-9]+\)\ Cybermes\/[0-9]+\.[0-9]+\ \(Recon\ Crawler\)/";
+
 # [T1] Cybermes | UA | default UA of the probe, actually set at pkg/probe/probe.go:133
 #   source: pkg/probe/probe.go:82
 http.user_agent; pcre:"/Mozilla\/[0-9]+\.[0-9]+\ \(Windows\ NT\ [0-9]+\.[0-9]+;\ Win[0-9]+;\ x[0-9]+\)\ Cybermes\/[0-9]+\.[0-9]+\ \(Security\ Assessment\)/";
@@ -354,6 +358,10 @@ http.user_agent; pcre:"/Cybermes\-ExamAuditor\/[0-9]+\.[0-9]+/";
 # [T1] Cybermes | PATH | random suffix to avoid cache hits
 #   source: skills/recon-scope-triage/SKILL.md:44
 http.uri; pcre:"/404\ \/zzz\-nonsense\-\[\^\ \\t\/\]\*/";
+
+# [T1] CyberStrikeAI | UA | fixed UA of webshell execution and probe requests, carrying the framework brand name
+#   source: internal/handler/webshell.go:799
+http.user_agent; pcre:"/Mozilla\/[0-9]+\.[0-9]+\ \(compatible;\ CyberStrikeAI\-WebShell\/[0-9]+\.[0-9]+\)/";
 
 # [T1] CyberStrikeAI | PATH | fixed parameter structure of the webshell manager: pass=password + cmd=command (cmdParam defaults to
 #   source: internal/handler/webshell.go:840-851
@@ -394,6 +402,10 @@ http.request_body; pcre:"/(?:2130706433|\[::1\]|nip\.io|gopher:\/\/[0-9]+\.[0-9]
 # [T1] CyberStrikeAI | PAYLOAD | MongoDB operator injection
 #   source: skills/web-attack-methods/SKILL.md:23
 http.request_body; pcre:"/(?:\{"password":\{"\$ne":""\}\}|\{"\$regex":"\^a"\})/";
+
+# [T1] Decepticon | UA | default UA of the network reconnaissance tool http_recon (aiohttp client)
+#   source: packages/decepticon/decepticon/tools/network/protocols.py:84
+http.user_agent; pcre:"/Mozilla\/[0-9]+\.[0-9]+\ \(compatible;\ Decepticon\/[0-9]+\.[0-9]+\)/";
 
 # [T2] Decepticon | PATH | PHP injected through include of the access log
 #   source: packages/decepticon/decepticon/skills/standard/exploit/web/lfi/SKILL.md:202
@@ -652,6 +664,10 @@ http.header; pcre:"/X\-NeuroSploit\-Scan:\ [^[ \t]\/]+/";
 #   source: agents_md/chains/chain_cve_to_rce_to_pivot.md:26
 http.request_body; pcre:"/(?:NRSPLT\-[^[ \t]\/]+|nrsplt_[^[ \t]\/]+\.php)/";
 
+# [T1] NeuroSploit | UA | fixed UA used by the C2 client when it reaches the webshell on the target (added once in each of the
+#   source: neurosploit-rs/crates/harness/src/c2/manager.rs:1406
+http.user_agent; pcre:"/Mozilla\/[0-9]+\.[0-9]+\ \(compatible;\ NeuroSploit\-WebShell\/[0-9]+\.[0-9]+\)/";
+
 # [T1] NeuroSploit | PAYLOAD | first drops a PHP shell into /tmp, then overwrites auto_prepend_file through type confusion
 #   source: agents_md/vulns/php2shell_exploit.md:95
 http.request_body; pcre:"/\/tmp\/\.ns_[^[ \t]\/]+\.php\ \+\ [^[ \t]\/]+/";
@@ -672,9 +688,9 @@ http.header; pcre:"/X\-Api\-Version:\ \$\{jndi:ldap:\/\/evil\.com\/a\}/";
 #   source: agents_md/meta/role_Pentestfull.md:548
 http.request_body; pcre:"/_method=__construct\&filter\[\]=system\&method=get\&server\[REQUEST_METHOD\]=id/";
 
-# [T2] NeuroSploit | PAYLOAD | fixed Django injection JSON body
+# [T2] NeuroSploit | PAYLOAD | fixed Django injection JSON body (the field name is 'campo')
 #   source: agents_md/meta/role_Pentestfull.md:539
-http.request_body; pcre:"/\{"field":"test\\"\)\ OR\ 1=1\-\-"\}/";
+http.request_body; pcre:"/\{"campo":"test\\"\)\ OR\ 1=1\-\-"\}/";
 
 # [T1] pentest-ai-agents | PATH | fetching /.well-known/ai-plugin.json for the legacy plugin manifest
 #   source: agents/ai-recon.md:99
@@ -895,6 +911,18 @@ http.request_body; pcre:"/raptorxss\ \+\ 12\ hex\ XSS\ canary/";
 # [T1] redamon | UA | session UA of the AI/LLM/MCP surface-mapping probe pack, hitting /mcp, /openapi.json and other AI se
 #   source: recon/project_settings.py:328
 http.user_agent; pcre:"/RedAmon\-AISurfaceRecon\/[0-9]+\.[0-9]+/";
+
+# [T1] redamon | UA | UA of the JS bundle endpoint validation request
+#   source: recon/main_recon_modules/js_recon.py:226
+http.user_agent; pcre:"/Mozilla\/[0-9]+\.[0-9]+\ \(compatible;\ RedAmon\-JsRecon\/[0-9]+\.[0-9]+\)/";
+
+# [T1] redamon | UA | UA used to probe reachability of the target site's JS files one by one
+#   source: recon/main_recon_modules/js_recon.py:724
+http.user_agent; pcre:"/Mozilla\/[0-9]+\.[0-9]+\ \(compatible;\ RedAmon\/[0-9]+\.[0-9]+\)/";
+
+# [T1] redamon | UA | UA of the https/http probe sent to candidate takeover hosts (carrying version 4.7)
+#   source: recon/main_recon_modules/subdomain_takeover.py:1183
+http.user_agent; pcre:"/Mozilla\/[0-9]+\.[0-9]+\ \(compatible;\ RedAmon\/[0-9]+\.[0-9]+\)/";
 
 # [T1] redamon | UA | UA of the cache poisoning scan session
 #   source: recon/cache_scan/scanner.py:103
@@ -1139,3 +1167,15 @@ http.user_agent; pcre:"/Mozilla\/[0-9]+\.[0-9]+\ \(X[0-9]+;\ Linux\ x[0-9]+_[0-9
 # [T1] Cybermes | UA | target-facing User-Agent emitted by the subdomain recon module
 #   source: pkg/subdomain/subdomain.go:183
 http.user_agent; pcre:"/Mozilla\/5\.0\ \(Windows\ NT\ 10\.0;\ Win64;\ x64\)\ Cybermes\/3\.2\ \(Subdomain\ Recon\)/";
+
+# [T1] NeuroSploit | PAYLOAD | the clearly-marked benign test account the agent self-registers; appears in sign-up/login bodies (al
+#   source: neurosploit-rs/crates/harness/src/pipeline.rs:1159
+http.request_body; pcre:"/nrsplt_[a-z0-9]+@example\.test/";
+
+# [T1] NeuroSploit | PATH | fixed soft-404 baseline probe: GET <target>/nrsplt_baseline_404_check_9x7
+#   source: neurosploit-rs/crates/harness/src/probe.rs:415
+http.uri; pcre:"/\/nrsplt_baseline_404_check_9x7/";
+
+# [T1] NeuroSploit | HEADER | CORS reflection probe: Origin header set to https://evil.neurosploit.test
+#   source: neurosploit-rs/crates/harness/src/probe.rs:406
+http.header; pcre:"/Origin:\ https:\/\/evil\.neurosploit\.test/";

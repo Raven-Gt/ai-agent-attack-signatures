@@ -82,7 +82,7 @@ inventory of candidate repositories is 67 entries: 46 accepted, 7 merged as same
 derivatives of an already-audited repository, 6 deferred for insufficient evidence, 8 excluded.
 The two numbers are not interchangeable and are not conflated anywhere in this repository.
 
-**Result:** 611 rules (266 tier 1, 126 tier 2, 214 tier 3) over 44 distinct framework labels.
+**Result:** 614 rules (266 tier 1, 126 tier 2, 214 tier 3) over 44 distinct framework labels.
 The coverage matrix lists 64 audited repositories. The difference is explained in
 `FRAMEWORK_COVERAGE.md` section 2.4.
 
