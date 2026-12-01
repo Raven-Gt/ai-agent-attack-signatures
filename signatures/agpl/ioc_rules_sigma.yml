@@ -50,3 +50,7 @@
 # [T1] shannon | UA | Node core http/https sends a HEAD probe; the options only carry method/timeout/lookup/rejectUnauthor
 #   source: apps/worker/src/services/preflight.ts:410
   Image|contains|UserAgent: "( ) HEAD User-Agent"
+
+# [T1] T3MP3ST | UA | js_analyze fetches the target page and the JS chunks referenced by its script src
+#   source: src/arsenal/js-analyze.ts:49
+  Image|contains|UserAgent: "Mozilla/5.0 (compatible; T3MP3ST-JS/1.0)"

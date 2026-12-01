@@ -8,7 +8,7 @@
 
 > Paper: `docs/PAPER.md` (LaTeX source in `paper/`)
 
-**611 validated traffic signatures for AI-powered penetration-testing agents,
+**614 validated traffic signatures for AI-powered penetration-testing agents,
 extracted from 65 audited frameworks.**
 
 They match **zero** rules across 9,905,794 real internet requests and 142,705 real WAF
@@ -19,11 +19,17 @@ that boundary is the most useful thing we found.
 
 ## Independently confirmed
 
-> The **Cybermes** maintainer replied to [issue #1](https://github.com/Raven-Gt/ai-agent-attack-signatures/issues/1)
-> and confirmed all eight Cybermes signatures against their current `main` branch, then
-> reported one marker the static audit had missed - which we added to the rule set and
-> credited to them. *That is the standard we hold every framework to, and it is why the
-> signature set is trustworthy rather than merely plausible.*
+> Two framework maintainers have reviewed their own entries in [issue #1](https://github.com/Raven-Gt/ai-agent-attack-signatures/issues/1)
+> and both corrected us.
+>
+> - **Cybermes** confirmed all eight of its signatures against its current `main` branch and
+>   reported a marker the static audit had missed - added and credited.
+> - **NeuroSploit** confirmed all fourteen, caught a field name we had mis-transcribed, told us a
+>   User-Agent we had demoted was in fact framework-exclusive, and contributed three markers we
+>   had missed.
+>
+> *That is the standard we hold every framework to, and it is why the signature set is
+> trustworthy rather than merely plausible.*
 
 ## The finding that matters
 
@@ -45,8 +51,8 @@ This repository therefore ships **both** the signatures that hold up under real 
 
 | Path | Contents |
 |---|---|
-| `signatures/` | The MIT-licensed subset: 445 rules (T1 190 / T2 100 / T3 155) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the full metadata JSON |
-| `signatures/agpl/` | The copyleft-derived subset: 166 rules from AGPL/GPL upstream frameworks (T1 76), independently deployable, AGPL-3.0-or-later |
+| `signatures/` | The MIT-licensed subset: 448 rules (T1 200 / T2 100 / T3 148) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the full metadata JSON |
+| `signatures/agpl/` | The copyleft-derived subset: 166 rules from AGPL/GPL upstream frameworks (T1 77), independently deployable, AGPL-3.0-or-later |
 | `docs/` | Methodology, experiment protocol, results, framework coverage matrix, limitations, threat model, **deployment guide** |
 | `data/` | 15 AI-agent attack captures (211,547 requests, 12 frameworks), 6 scanner hard-negative captures (999 requests), pseudonymised feature vectors for 1,582 real attackers (103 features each), 15 aggregate tables, checksums, dataset card |
 | `research/` | Reproducible pipeline and evaluation code |
@@ -90,14 +96,14 @@ generic tooling identifiers) and are excluded from deployment.
 | False-positive rate on real attackers (1,582 actors) | **2.72%** (95% CI [2.02%, 3.64%]) |
 | False-positive rate on tool-driven scanner actors | **66.67%** (4 of 6 actors; sample is ffuf-dominated - see Limitations) |
 
-### Rule tier composition (T1 = 266 across both licensed subsets)
+### Rule tier composition (T1 = 277 across both licensed subsets)
 
 | Field | Count |
 |---|---:|
-| Request body | 144 |
-| Request path | 36 |
-| **HTTP request header** | **36** |
-| **User-Agent** | **36** |
+| Request body | 145 |
+| Request path | 37 |
+| **HTTP request header** | **37** |
+| **User-Agent** | **44** |
 | Other (TLS, proxy, credential) | 12 |
 | OAST domain | 2 |
 

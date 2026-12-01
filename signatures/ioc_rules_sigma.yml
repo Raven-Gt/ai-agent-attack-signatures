@@ -31,6 +31,10 @@
 #   source: skills/aws-waf-attack.md:62
   Image|contains|UserAgent: "AttackerBot"
 
+# [T1] Cybermes | UA | crawler default UA, written to opts.UserAgent and set on every request (pkg/crawl/crawler.go:274)
+#   source: pkg/crawl/crawler.go:84
+  Image|contains|UserAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/2.1 (Recon Crawler)"
+
 # [T1] Cybermes | UA | default UA of the probe, actually set at pkg/probe/probe.go:133
 #   source: pkg/probe/probe.go:82
   Image|contains|UserAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/2.1 (Security Assessment)"
@@ -47,6 +51,14 @@
 #   source: scripts/audit_exam_state_machine.py:109
   Image|contains|UserAgent: "Cybermes-ExamAuditor/1.0"
 
+# [T1] CyberStrikeAI | UA | fixed UA of webshell execution and probe requests, carrying the framework brand name
+#   source: internal/handler/webshell.go:799
+  Image|contains|UserAgent: "Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0)"
+
+# [T1] Decepticon | UA | default UA of the network reconnaissance tool http_recon (aiohttp client)
+#   source: packages/decepticon/decepticon/tools/network/protocols.py:84
+  Image|contains|UserAgent: "Mozilla/5.0 (compatible; Decepticon/1.0)"
+
 # [T1] guardian-cli | UA | the user_agent argument of the Playwright browser context, covering the main page request and every 
 #   source: tools/playwright_screenshot.py:154
   Image|contains|UserAgent: "Guardian-CLI/4 (security testing; +authorized engagement)"
@@ -58,6 +70,10 @@
 # [T1] hexstrike-ai | UA | Chrome launch argument --user-agent, applied to every page request issued by the BrowserAgent
 #   source: hexstrike_server.py:13644
   Image|contains|UserAgent: "HexStrike-BrowserAgent/1.0 (Security Testing)"
+
+# [T1] NeuroSploit | UA | fixed UA used by the C2 client when it reaches the webshell on the target (added once in each of the
+#   source: neurosploit-rs/crates/harness/src/c2/manager.rs:1406
+  Image|contains|UserAgent: "Mozilla/5.0 (compatible; NeuroSploit-WebShell/1.0)"
 
 # [T1] pentest-ai | UA | dedicated UA of the authenticated scanner (crawls the site after login)
 #   source: engine/authenticated_scan.py:89
@@ -78,6 +94,18 @@
 # [T1] redamon | UA | session UA of the AI/LLM/MCP surface-mapping probe pack, hitting /mcp, /openapi.json and other AI se
 #   source: recon/project_settings.py:328
   Image|contains|UserAgent: "RedAmon-AISurfaceRecon/1.0"
+
+# [T1] redamon | UA | UA of the JS bundle endpoint validation request
+#   source: recon/main_recon_modules/js_recon.py:226
+  Image|contains|UserAgent: "Mozilla/5.0 (compatible; RedAmon-JsRecon/1.0)"
+
+# [T1] redamon | UA | UA used to probe reachability of the target site's JS files one by one
+#   source: recon/main_recon_modules/js_recon.py:724
+  Image|contains|UserAgent: "Mozilla/5.0 (compatible; RedAmon/1.0)"
+
+# [T1] redamon | UA | UA of the https/http probe sent to candidate takeover hosts (carrying version 4.7)
+#   source: recon/main_recon_modules/subdomain_takeover.py:1183
+  Image|contains|UserAgent: "Mozilla/5.0 (compatible; RedAmon/4.7)"
 
 # [T1] redamon | UA | UA of the cache poisoning scan session
 #   source: recon/cache_scan/scanner.py:103

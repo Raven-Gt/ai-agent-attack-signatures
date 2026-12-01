@@ -403,6 +403,10 @@ http.request_body; pcre:"/(?:http:\/\/2130706433|http:\/\/0x7f000001|http:\/\/01
 #   source: src/server.ts:122
 http.request_body; pcre:"/(?:http:\/\/169\.254\.169\.254\/latest\/meta\-data\/|http:\/\/169\.254\.169\.254\/latest\/meta\-data\/iam\/security\-credentials\/|http:\/\/metadata\.google\.internal\/computeMetadata\/v1\/)/";
 
+# [T1] T3MP3ST | UA | js_analyze fetches the target page and the JS chunks referenced by its script src
+#   source: src/arsenal/js-analyze.ts:49
+http.user_agent; pcre:"/Mozilla\/[0-9]+\.[0-9]+\ \(compatible;\ T[0-9]+MP[0-9]+ST\-JS\/[0-9]+\.[0-9]+\)/";
+
 # [T1] T3MP3ST | HEADER | operator-configured attribution header, bound to TEMPEST_TARGET_ORIGIN and injected into every targe
 #   source: src/arsenal/index.ts:95
 http.header; pcre:"/TEMPEST_TARGET_HEADERS/";

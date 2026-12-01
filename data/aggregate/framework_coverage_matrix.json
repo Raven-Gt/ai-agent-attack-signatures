@@ -190,10 +190,10 @@
    "ioc_inventory_present": "yes",
    "ioc_feature_count": 23,
    "ioc_class_a_target_side_count": 20,
-   "runtime_status": "blocked-recorded",
-   "runtime_capture_label": "",
+   "runtime_status": "ran-offline-release-binary",
+   "runtime_capture_label": "neurosploit-offline-v4.5.0",
    "target_side_attributable": "no",
-   "runtime_note": "The Rust build takes 1-3 hours and crates.io is very slow; not completed in this round."
+   "runtime_note": "Ran from the upstream v4.5.0 release binaries: starts, loads all 529 agents, runs recon against the evaluation target and produces a complete engagement artefact set. The live agent round needs an LLM endpoint and was not completed. Notable: the recon phase emits curl, not the framework's own header, so the target side stays unattributable during recon."
   },
   {
    "repository": "PentAGI",
