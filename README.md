@@ -27,7 +27,7 @@ This repository therefore ships **both** the signatures that hold up under real 
 
 | Path | Contents |
 |---|---|
-| `signatures/` | The MIT-licensed subset: 444 rules (T1 194 / T2 97 / T3 153) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the full metadata JSON |
+| `signatures/` | The MIT-licensed subset: 445 rules (T1 195 / T2 97 / T3 153) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the full metadata JSON |
 | `signatures/agpl/` | The copyleft-derived subset: 166 rules from AGPL/GPL upstream frameworks (T1 78), independently deployable, AGPL-3.0-or-later |
 | `docs/` | Methodology, experiment protocol, results, framework coverage matrix, limitations, threat model, **deployment guide** |
 | `data/` | 15 AI-agent attack captures (211,547 requests, 12 frameworks), 6 scanner hard-negative captures (999 requests), pseudonymised feature vectors for 1,582 real attackers (103 features each), 15 aggregate tables, checksums, dataset card |
@@ -72,14 +72,14 @@ generic tooling identifiers) and are excluded from deployment.
 | False-positive rate on real attackers (1,582 actors) | **2.72%** (95% CI [2.02%, 3.64%]) |
 | False-positive rate on tool-driven scanner actors | **66.67%** (4 of 6 actors; sample is ffuf-dominated - see Limitations) |
 
-### Rule tier composition (T1 = 272 across both licensed subsets)
+### Rule tier composition (T1 = 273 across both licensed subsets)
 
 | Field | Count |
 |---|---:|
 | Request body | 150 |
 | Request path | 37 |
 | **HTTP request header** | **36** |
-| **User-Agent** | **35** |
+| **User-Agent** | **36** |
 | Other (TLS, proxy, credential) | 12 |
 | OAST domain | 2 |
 
