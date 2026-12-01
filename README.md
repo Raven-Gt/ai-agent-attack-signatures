@@ -2,21 +2,25 @@
 
 > Paper: `docs/PAPER.md` (LaTeX source in `paper/`)
 
-**Traffic signatures and detection methodology for AI-powered penetration-testing agents.**
+**611 validated traffic signatures for AI-powered penetration-testing agents,
+extracted from 65 audited frameworks.**
 
-An empirical study of 65 audited AI-pentest codebases - 64 third-party frameworks plus one
-in-house implementation - determining which ones leave an attributable fingerprint on the
-target side, which ones do not, and why that difference matters more than the rule count.
+They match **zero** rules across 9,905,794 real internet requests and 142,705 real WAF
+attack transactions - so they are safe to deploy.
 
-## The headline finding
+But only **10 of the 65** frameworks turn out to be attributable on the target side, and
+that boundary is the most useful thing we found.
 
+## The finding that matters
+
+> Most AI agents delegate the actual attack to general-purpose tooling (sqlmap, ffuf,
+> nuclei, curl). From the target's point of view that traffic is indistinguishable from a
+> human running the same tools.
+>
 > **Of 65 audited AI-pentest codebases (64 third-party frameworks plus one in-house
 > implementation), only 10 leave a signature that can be attributed on the target side.**
 >
-> Most AI agents delegate the actual attack to general-purpose tooling (sqlmap, ffuf,
-> nuclei, curl). From the target's point of view that traffic is indistinguishable from a
-> human running the same tools. A signature catalogue that ignores this is not a
-> detection capability.
+> A signature catalogue that ignores this is not a detection capability.
 
 This repository therefore ships **both** the signatures that hold up under real traffic
 **and** an explicit, measured account of where attribution stops working.
