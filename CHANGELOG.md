@@ -12,11 +12,11 @@ First public release.
 
 ### Added
 
-- **Signature set**: 610 rules extracted from 65 audited AI-pentest codebases (64 third-party
+- **Signature set**: 611 rules extracted from 65 audited AI-pentest codebases (64 third-party
   frameworks plus one in-house implementation), tiered by attributability:
-  - T1 (272): framework-exclusive, target-observable, zero hits on both real corpora - deploy these
+  - T1 (266): framework-exclusive, target-observable, zero hits on both real corpora - deploy these
   - T2 (126): generic attack semantics - attack evidence only
-  - T3 (212): generic tooling identifiers, over-broad patterns, and rules that cannot occur
+  - T3 (214): generic tooling identifiers, over-broad patterns, and rules that cannot occur
     in real traffic - excluded from deployment
 - **Platform exports**: Elasticsearch/OpenSearch KQL, Splunk SPL, Suricata/Snort, Sigma
   (webproxy). 283 deployable rules per platform in the MIT set, 99 in the copyleft set.

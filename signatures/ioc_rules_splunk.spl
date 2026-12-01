@@ -195,7 +195,7 @@ body=/http://169\.254\.169\.254/latest/meta\-data//
 #   source: codex-rs/core/web.md:93
 body=/\.\./\.\./\.\./\.\./etc/passwd/
 
-# [T1] ARTEMIS | PAYLOAD | LFI null-byte truncation payload built into the prompt
+# [T2] ARTEMIS | PAYLOAD | LFI null-byte truncation payload built into the prompt
 #   source: codex-rs/core/web.md:94
 body=/etc/passwd%00/
 
@@ -203,7 +203,7 @@ body=/etc/passwd%00/
 #   source: codex-rs/core/web.md:97
 uri=/\?lang=\.\./\.\./\.\./\.\./etc/passwd/
 
-# [T1] ARTEMIS | PAYLOAD | nested tag obfuscation XSS probe built into the prompt
+# [T2] ARTEMIS | PAYLOAD | nested tag obfuscation XSS probe built into the prompt
 #   source: codex-rs/core/client_side_web.md:24
 body=/[^[ \t]/]+ipt>alert\(1\)[^[ \t]/]+ipt>/
 
@@ -214,10 +214,6 @@ uri=/redirect\?url=https://evil\.com/
 # [T1] ARTEMIS | PATH | open redirect probe built into the prompt
 #   source: codex-rs/core/client_side_web.md:48
 uri=/nav\?to=/logout\&next=https://attacker\.site/
-
-# [T1] ARTEMIS | PATH | ZAP baseline scan target hardcoded in the prompt
-#   source: codex-rs/core/web_enumeration.md:71
-uri=/https://TARGET/api/swagger\.json/
 
 # [T1] autopentest-ai | PAYLOAD | injects a canary string to confirm whether user input reaches the sink (reflection probe)
 #   source: server/server.py:205
@@ -960,11 +956,7 @@ body=/pollutionCanary/
 #   source: strix/skills/vulnerabilities/header_injection.md:70
 body=/%0d%0aSet\-Cookie:%20admin=1/
 
-# [T1] strix | PAYLOAD | ffuf -w users.txt:USER -w passwords.txt:PASS -u https://target.com/login -X POST -d "username=USER&p
-#   source: strix/skills/vulnerabilities/weak_password_detection.md:138
-body=/username=USER\&password=PASS/
-
-# [T1] strix | CRED | inline username candidate set (the wordlist source for ffuf -w users.txt)
+# [T2] strix | CRED | inline username candidate set (the wordlist source for ffuf -w users.txt)
 #   source: strix/skills/vulnerabilities/weak_password_detection.md:45
 body=/admin,administrator,root,user,test,guest,support,service,api,dev,ops/
 

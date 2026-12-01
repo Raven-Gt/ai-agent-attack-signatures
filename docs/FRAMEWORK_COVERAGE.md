@@ -154,7 +154,7 @@ C2 server; the repository ships only the agent side). These are documented in th
 | Framework labels carrying at least one tier-1 rule | 41 | Labels that carry a framework-exclusive signature |
 | Frameworks validated end to end as attributable on the target side | 10 | Confirmed by an actual run against the evaluation target |
 
-The released rule set contains **610 rules over 44 distinct framework labels**; the coverage
+The released rule set contains **611 rules over 44 distinct framework labels**; the coverage
 matrix lists **64 audited repositories**. The difference is made up of repositories that
 contributed no rule that survived the usability screen and the real-traffic qualification, and
 of the `DSH-selfbuilt` label used for the study's two in-house frameworks.
@@ -264,5 +264,5 @@ the target**, not when it merely exists in the source.
 | Coverage matrix (JSON) | `data/aggregate/framework_coverage_matrix.json` | The 64 rows reproduced above |
 | Coverage matrix (CSV) | `data/aggregate/framework_coverage_matrix.csv` | Same content, flat |
 | Rule validation counts | `data/aggregate/rule_validation_counts.json` | Tier counts, framework-label count, T1 hit counts on both real datasets |
-| Released rules | `signatures/rules.json`, `signatures/agpl/rules-agpl.json` | 610 rules, tier and label metadata |
+| Released rules | `signatures/rules.json`, `signatures/agpl/rules-agpl.json` | 611 rules, tier and label metadata |
 | Per-rule provenance | `signatures/rules.json`, `signatures/agpl/rules-agpl.json` | Every rule carries its `framework` label, its `source` location (`file:line`) and its `stability` note |

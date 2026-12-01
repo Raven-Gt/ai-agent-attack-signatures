@@ -10,7 +10,7 @@ open to outside contributions - see `CONTRIBUTING.md`.
 
 | | |
 |---|---|
-| Current | 610 rules across 44 framework labels; 272 tier-1 |
+| Current | 611 rules across 44 framework labels; 266 tier-1 |
 | Target | every framework with a target-side fingerprint has at least one tier-1 rule, and every tier-1 rule has been observed on real traffic at least once |
 
 ### In progress
