@@ -1,5 +1,11 @@
 # ai-agent-attack-signatures
 
+[![CI](https://github.com/Raven-Gt/ai-agent-attack-signatures/actions/workflows/ci.yml/badge.svg)](https://github.com/Raven-Gt/ai-agent-attack-signatures/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Rules](https://img.shields.io/badge/signatures-611%20rules%20(T1%20266)-blue.svg)](signatures/rules.json)
+[![Datasets](https://img.shields.io/badge/datasets-15%20agent%20captures%20%2B%201%2C582%20attackers-lightgrey.svg)](data/)
+[![Validated](https://img.shields.io/badge/0%20false%20positives%20on%209.9M%20requests-brightgreen.svg)](docs/RESULTS.md)
+
 > Paper: `docs/PAPER.md` (LaTeX source in `paper/`)
 
 **611 validated traffic signatures for AI-powered penetration-testing agents,
@@ -10,6 +16,14 @@ attack transactions - so they are safe to deploy.
 
 But only **10 of the 65** frameworks turn out to be attributable on the target side, and
 that boundary is the most useful thing we found.
+
+## Independently confirmed
+
+> The **Cybermes** maintainer replied to [issue #1](https://github.com/Raven-Gt/ai-agent-attack-signatures/issues/1)
+> and confirmed all eight Cybermes signatures against their current `main` branch, then
+> reported one marker the static audit had missed - which we added to the rule set and
+> credited to them. *That is the standard we hold every framework to, and it is why the
+> signature set is trustworthy rather than merely plausible.*
 
 ## The finding that matters
 
