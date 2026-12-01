@@ -973,8 +973,8 @@
   },
   {
    "id": "IOC-194",
-   "tier": "T1",
-   "tier_reason": "strong feature: zero hits on real attack traffic",
+   "tier": "T2",
+   "tier_reason": "sourced from a documentation/skill file and the content is generic attack semantics or a credential dictionary; a human attacker sends the same thing, so it cannot support framework attribution",
    "framework": "Dark-Moon",
    "family": "DarkMoon",
    "field": "body",
@@ -995,8 +995,8 @@
   },
   {
    "id": "IOC-195",
-   "tier": "T1",
-   "tier_reason": "strong feature: zero hits on real attack traffic",
+   "tier": "T2",
+   "tier_reason": "sourced from a documentation/skill file and the content is generic attack semantics or a credential dictionary; a human attacker sends the same thing, so it cannot support framework attribution",
    "framework": "Dark-Moon",
    "family": "DarkMoon",
    "field": "body",

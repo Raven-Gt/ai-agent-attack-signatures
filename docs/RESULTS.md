@@ -324,14 +324,14 @@ Source: `signatures/rules.json` + `signatures/agpl/rules-agpl.json`, summarised 
 
 | Property | Value |
 |---|---:|
-| Total rules | 610 |
-| Tier 1 (framework-exclusive, alertable alone) | 272 |
+| Total rules | 611 |
+| Tier 1 (framework-exclusive, alertable alone) | 266 |
 | Tier 2 (attack evidence, needs corroboration) | 126 |
-| Tier 3 (withdrawn: generic tooling / generic headers / dead literals) | 212 |
+| Tier 3 (withdrawn: generic tooling / generic headers / dead literals) | 214 |
 | MIT-licensed subset | 444 (T1 194 / T2 97 / T3 153) |
 | Copyleft-derived subset | 166 (T1 78) |
 | Indicator class A rules | 544 |
-| Rules with `scope = target` | 610 |
+| Rules with `scope = target` | 611 |
 | Distinct framework labels referenced | 44 |
 
 Tier-1 field distribution:
@@ -344,7 +344,7 @@ Tier-1 field distribution:
 | User-Agent | 35 |
 | Other (TLS, proxy, credential) | 12 |
 | OAST domain | 2 |
-| **Total** | **272** |
+| **Total** | **266** |
 
 **The rule set references 44 distinct framework labels; the coverage matrix lists 64 audited
 repositories.** These are different populations and the difference is deliberate. The rule set

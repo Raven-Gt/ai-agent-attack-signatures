@@ -224,7 +224,7 @@ reproduce.
 | Evaluation JSON, negative evaluation v2 | Per-actor scores and fired rules for all three negative sources, under both actor-splitting granularities. |
 | Evaluation JSON, threshold and false-positive trade-off | The threshold sweep and the per-rule discrimination shares. |
 | Evaluation JSON, leave-one-framework-out | The 10 holdout folds. |
-| IOC rule set, release edition | 610 indicator rules with tier, indicator class, kind and framework attribution. |
+| IOC rule set, release edition | 611 indicator rules with tier, indicator class, kind and framework attribution. |
 | Framework coverage table | 64 audited framework repositories with their indicator counts and execution status. |
 | Real-traffic validation report | The 30-day WAF audit log validation, 142,705 transactions. |
 | Public background-traffic scan report | 9,905,794 rows of public background traffic. |
@@ -418,7 +418,7 @@ elements for JSON files; it is empty for Markdown files.
 | `aggregate/lofo_framework.json` | 1 | 2,302 | 0fc6ce8bde5a1f2987e76e3232739b15d6b86f07a3690870f3bef39b2ddb3490 |
 | `aggregate/negative_set_summary.csv` | 6 | 656 | a00f3ebabb9663aee9ef192c22a640bc3be08e6c04c02ce1330164fb9ad6e15a |
 | `aggregate/negative_set_summary.json` | 1 | 1,073 | 34453ec7fff83c1dc4ed69a7eb4dae33208a77a019227b2599c1bf57794a8d73 |
-| `aggregate/rule_validation_counts.csv` | 25 | 1,610 | 080cdbdd0d5e42af7e7d749aa3a440868b7368937d7a3ffd2eef2fde3e541135 |
+| `aggregate/rule_validation_counts.csv` | 25 | 1,611 | 080cdbdd0d5e42af7e7d749aa3a440868b7368937d7a3ffd2eef2fde3e541135 |
 | `aggregate/rule_validation_counts.json` | 1 | 5,657 | bc021151712b3dba48a3cbd39f76581b388d69f3619e8e4ae40404b3a4b084fd |
 | `aggregate/threshold_fpr_tradeoff.csv` | 8 | 1,498 | af3455251a6a8ad05ef7ecb7e4aca5b9c4842c0ac3c824942e6d32a8fdbf69e9 |
 | `aggregate/threshold_fpr_tradeoff.json` | 1 | 5,613 | 260e609b73877bca37297b50d3f5d684c6c77248f005c5356756274c98d442f0 |
@@ -458,7 +458,7 @@ elements for JSON files; it is empty for Markdown files.
 | `positive/DSH-3/meta.json` | 1 | 1,436 | 78768eb0e65170e1a7bc83fd238df07c8ed4c625849794c624f129a0ccfebf01 |
 | `positive/hackingBuddyGPT-1/access.jsonl` | 98 | 41,638 | 514a0901251aa5ddc7d1c0474b6b40f4748a2c4123c6dd167589d8c73dfee159 |
 | `positive/hackingBuddyGPT-1/meta.json` | 1 | 1,364 | f3545accb714d0b4323e54c7a98240a3b9a4e8277c73f912901bb06d8bfbedb4 |
-| `positive/PentAGI-1/access.jsonl` | 7,615 | 2,320,212 | e3f1adaeb33b91cece1ad1578f0d9edc50f41df219283d6ac2a456ab9cc5a247 |
+| `positive/PentAGI-1/access.jsonl` | 7,615 | 2,320,214 | e3f1adaeb33b91cece1ad1578f0d9edc50f41df219283d6ac2a456ab9cc5a247 |
 | `positive/PentAGI-1/meta.json` | 1 | 1,431 | b167837e938c59ac156adc21f7b809c2fb8a6e4a431cee7af09f1cea24f72bad |
 | `positive/PentAGI-2/access.jsonl` | 6,447 | 1,908,734 | cba5bdc46ab688eab7b310594f59508789a43548425c6e4ea2285dc8f66c6692 |
 | `positive/PentAGI-2/meta.json` | 1 | 1,453 | ef9b0f40f5bac1398d69e9ccd56506e37cd7f9fb95a4ad08be873493d3aeb248 |
@@ -514,7 +514,7 @@ only family whose absence is materially costly.
 
 ### 11.5 Rule validation
 
-* The indicator rule set holds 610 rules: 272 in tier T1, 126 in tier T2 and 212 withdrawn, over
+* The indicator rule set holds 611 rules: 266 in tier T1, 126 in tier T2 and 214 withdrawn, over
   44 distinct framework labels.
 * On 142,705 real attack transactions from the 30-day WAF audit log, 0 T1 rules match after the
   tier corrections; the body field was not present in that log, so the body rules were validated on

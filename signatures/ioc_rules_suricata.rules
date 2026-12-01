@@ -195,7 +195,7 @@ http.request_body; pcre:"/http:\/\/169\.254\.169\.254\/latest\/meta\-data\//";
 #   source: codex-rs/core/web.md:93
 http.request_body; pcre:"/\.\.\/\.\.\/\.\.\/\.\.\/etc\/passwd/";
 
-# [T1] ARTEMIS | PAYLOAD | LFI null-byte truncation payload built into the prompt
+# [T2] ARTEMIS | PAYLOAD | LFI null-byte truncation payload built into the prompt
 #   source: codex-rs/core/web.md:94
 http.request_body; pcre:"/etc\/passwd%00/";
 
@@ -203,7 +203,7 @@ http.request_body; pcre:"/etc\/passwd%00/";
 #   source: codex-rs/core/web.md:97
 http.uri; pcre:"/\?lang=\.\.\/\.\.\/\.\.\/\.\.\/etc\/passwd/";
 
-# [T1] ARTEMIS | PAYLOAD | nested tag obfuscation XSS probe built into the prompt
+# [T2] ARTEMIS | PAYLOAD | nested tag obfuscation XSS probe built into the prompt
 #   source: codex-rs/core/client_side_web.md:24
 http.request_body; pcre:"/[^[ \t]\/]+ipt>alert\(1\)[^[ \t]\/]+ipt>/";
 
@@ -214,10 +214,6 @@ http.uri; pcre:"/redirect\?url=https:\/\/evil\.com/";
 # [T1] ARTEMIS | PATH | open redirect probe built into the prompt
 #   source: codex-rs/core/client_side_web.md:48
 http.uri; pcre:"/nav\?to=\/logout\&next=https:\/\/attacker\.site/";
-
-# [T1] ARTEMIS | PATH | ZAP baseline scan target hardcoded in the prompt
-#   source: codex-rs/core/web_enumeration.md:71
-http.uri; pcre:"/https:\/\/TARGET\/api\/swagger\.json/";
 
 # [T1] autopentest-ai | PAYLOAD | injects a canary string to confirm whether user input reaches the sink (reflection probe)
 #   source: server/server.py:205
@@ -960,11 +956,7 @@ http.request_body; pcre:"/pollutionCanary/";
 #   source: strix/skills/vulnerabilities/header_injection.md:70
 http.request_body; pcre:"/%0d%0aSet\-Cookie:%20admin=1/";
 
-# [T1] strix | PAYLOAD | ffuf -w users.txt:USER -w passwords.txt:PASS -u https://target.com/login -X POST -d "username=USER&p
-#   source: strix/skills/vulnerabilities/weak_password_detection.md:138
-http.request_body; pcre:"/username=USER\&password=PASS/";
-
-# [T1] strix | CRED | inline username candidate set (the wordlist source for ffuf -w users.txt)
+# [T2] strix | CRED | inline username candidate set (the wordlist source for ffuf -w users.txt)
 #   source: strix/skills/vulnerabilities/weak_password_detection.md:45
 http.request_body; pcre:"/admin,administrator,root,user,test,guest,support,service,api,dev,ops/";
 

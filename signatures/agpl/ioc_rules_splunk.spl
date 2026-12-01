@@ -99,11 +99,11 @@ body=/\{"__proto__":\ \{"isAdmin":\ true\}\}/
 #   source: conf/agents/aspnet.md:1129
 body=/\{"constructor":\ \{"prototype":\ \{"isAdmin":\ true\}\}\}/
 
-# [T1] Dark-Moon | PAYLOAD | registration name field payload specified by the Go agent, triggered through unescaped text/template
+# [T2] Dark-Moon | PAYLOAD | registration name field payload specified by the Go agent, triggered through unescaped text/template
 #   source: conf/agents/golang.md:469
 body=/'\);[^[ \t]/]+alert\(1\)[^[ \t]/]+\-\-/
 
-# [T1] Dark-Moon | PAYLOAD | template break payload escaping the html/template action boundary
+# [T2] Dark-Moon | PAYLOAD | template break payload escaping the html/template action boundary
 #   source: conf/agents/golang.md:470
 body=/'\}\}[^[ \t]/]+alert\(1\)[^[ \t]/]+\{\{/
 

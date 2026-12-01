@@ -2,7 +2,7 @@
 
 This directory is the submission-ready LaTeX version of the paper
 **"Attribution Limits of AI Pentest Agents: An Empirical Study of 65 Audited Codebases,
-272 Validated Traffic Signatures, and the Boundary Where Attribution Stops Working"**.
+266 Validated Traffic Signatures, and the Boundary Where Attribution Stops Working"**.
 
 The canonical, human-readable source of the paper remains
 [`docs/PAPER.md`](../docs/PAPER.md). This directory is a faithful LaTeX rendering of it:
@@ -123,7 +123,7 @@ Each figure block in `main.tex` also carries a `% source artwork: figures/...` c
    - *Primary subject class*: **cs.CR** (Cryptography and Security). Secondary option:
      **cs.AI**.
    - *Title*: "Attribution Limits of AI Pentest Agents: An Empirical Study of 65 Audited
-     Codebases, 272 Validated Traffic Signatures, and the Boundary Where Attribution Stops
+     Codebases, 266 Validated Traffic Signatures, and the Boundary Where Attribution Stops
      Working".
    - *Abstract*: the contents of `../arxiv_abstract.txt` (it is the YAML front matter of that
      file, without the front-matter keys).

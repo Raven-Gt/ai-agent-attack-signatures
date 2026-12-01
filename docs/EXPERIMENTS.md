@@ -6,7 +6,7 @@ unless stated otherwise.
 
 | Phase | Question | Output |
 |---|---|---|
-| 1 | Which frameworks leave an attributable trace, and what is that trace? | 64 source audits, 64 indicator inventories, a 610-rule signature set |
+| 1 | Which frameworks leave an attributable trace, and what is that trace? | 64 source audits, 64 indicator inventories, a 611-rule signature set |
 | 2 | What does an AI agent's traffic actually look like? | 15 actor captures, 211,547 request records |
 | 3 | What does non-AI attack traffic look like? | 1,582 real-attacker actors + 6 scanner actors |
 | 4 | Do the signatures survive contact with real traffic? | Two validation corpora, 9,905,794 and 142,705 records |
@@ -82,7 +82,7 @@ inventory of candidate repositories is 67 entries: 46 accepted, 7 merged as same
 derivatives of an already-audited repository, 6 deferred for insufficient evidence, 8 excluded.
 The two numbers are not interchangeable and are not conflated anywhere in this repository.
 
-**Result:** 610 rules (272 tier 1, 126 tier 2, 212 tier 3) over 44 distinct framework labels.
+**Result:** 611 rules (266 tier 1, 126 tier 2, 214 tier 3) over 44 distinct framework labels.
 The coverage matrix lists 64 audited repositories. The difference is explained in
 `FRAMEWORK_COVERAGE.md` section 2.4.
 

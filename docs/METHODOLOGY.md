@@ -285,9 +285,9 @@ this request", not "was this an AI agent". Its rules are graded by what they can
 
 | Tier | Meaning | Count | Deployment |
 |---|---|---:|---|
-| **T1** | Framework-exclusive. Zero hits on 9,905,794 public internet requests and zero on 142,705 real WAF attack transactions. | 272 | Can be deployed and alerted on alone |
+| **T1** | Framework-exclusive. Zero hits on 9,905,794 public internet requests and zero on 142,705 real WAF attack transactions. | 266 | Can be deployed and alerted on alone |
 | **T2** | Attack evidence. Proves that a tool is attacking, but does not distinguish an AI agent from a script. | 126 | Only in combination with other conditions |
-| **T3** | Withdrawn: generic tooling identities, generic request headers, non-target-side fields, and literals that cannot occur in real traffic. | 212 | Not for deployment against internet-facing assets |
+| **T3** | Withdrawn: generic tooling identities, generic request headers, non-target-side fields, and literals that cannot occur in real traffic. | 214 | Not for deployment against internet-facing assets |
 
 Tier-1 field distribution: request body 150, request path 37, HTTP request header 36, User-Agent
 35, other (TLS, proxy, credential) 12, OAST domain 2.
@@ -332,7 +332,7 @@ not a generic rule, it is a rule that matches the internet.
 1. **Synthetic benign-request self-test.** A realistic Chrome 120 browser request (Windows 10,
    `Accept: text/html`, `Accept-Language`, `Sec-Ch-Ua`, `Sec-Fetch-*`, a `Cookie`) is matched
    against every tier-1 rule with the final deployed regular expression. Any tier-1 hit fails
-   the rule and it is demoted automatically. Current status on the released 272-rule tier-1 set:
+   the rule and it is demoted automatically. Current status on the released 266-rule tier-1 set:
    **0 hits** (`python -m research.ci.selftest_rules`). At the earlier 450-rule tier-1 count of
    the study the same gate reported 0 hits as well. This gate has caught real defects: on one review it stopped 11
    rules, including a pure-numeric constant that had been wildcarded into `[0-9]+` (which then
