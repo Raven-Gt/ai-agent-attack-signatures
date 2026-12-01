@@ -175,6 +175,26 @@ capability by a factor of six.
 
 ---
 
+### 2.5 Capability-gated frameworks: runnable but idle without an LLM session
+
+Confirmed by the Cybermes maintainer (issue #1): Cybermes exposes its probe, crawler and
+fuzzer primarily as MCP tools under `pkg/mcp/`, so it emits **no target-side HTTP at all
+on startup** - a request appears only when an LLM client actively invokes one of those tools
+during a session.
+
+This is a distinct attribution class and should not be recorded as "not attributable":
+the framework does speak HTTP, but only under model control. It adds a third variant to the
+delegation problem:
+
+| Variant | Mechanism | Consequence |
+|---|---|---|
+| Tool delegation | the agent shells out to sqlmap / ffuf / nuclei | only the tool is visible |
+| Low-intensity degeneration | the agent runs a fixed procedure | indistinguishable from a wordlist |
+| **Capability gating** | the framework only acts when an LLM drives it | no traffic without a session |
+
+For capability-gated frameworks the practical implication is the same as for tool
+delegation: passive target-side inspection cannot attribute the agent. It does, however,
+mean the framework **is** attributable in principle once the model calls its tools.
 ## 3. Source-level coverage versus target-side observability
 
 The distinction has to be made explicit because the two numbers answer different questions:
