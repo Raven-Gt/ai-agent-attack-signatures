@@ -283,7 +283,7 @@ def main(argv=None) -> int:
     for name, documented, recomputed, tol in checks:
         ok = abs(float(documented) - float(recomputed)) <= tol
         if not ok:
-            problems += check_rule_validation_provenance(ROOT)
+            problems += check_rule_validation_provenance(REPO_ROOT)
             problems.append("%s: documented %s, recomputed %s" % (name, documented, recomputed))
         print("%-42s %-18s %-18s %s" % (name, documented, recomputed, "OK" if ok else "MISMATCH"))
 
