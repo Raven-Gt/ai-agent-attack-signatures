@@ -56,7 +56,7 @@ This repository therefore ships **both** the signatures that hold up under real 
 
 | Path | Contents |
 |---|---|
-| `signatures/` | The MIT-licensed subset: 448 rules (T1 197 / T2 103 / T3 148) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the full metadata JSON |
+| `signatures/` | The MIT-licensed subset: 448 rules (T1 197 / T2 102 / T3 149) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the full metadata JSON |
 | `signatures/agpl/` | The copyleft-derived subset: 166 rules from AGPL/GPL upstream frameworks (T1 75), independently deployable, AGPL-3.0-or-later |
 | `docs/` | Methodology, experiment protocol, results, framework coverage matrix, limitations, threat model, **deployment guide** |
 | `data/` | 15 AI-agent attack captures (211,547 requests, 12 frameworks), 6 scanner hard-negative captures (999 requests), pseudonymised feature vectors for 1,582 real attackers (103 features each), 15 aggregate tables, checksums, dataset card |

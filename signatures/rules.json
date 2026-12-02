@@ -4,8 +4,8 @@
  "rules": [
   {
    "id": "IOC-001",
-   "tier": "T2",
-   "tier_reason": "generic client default (any HTTP client may send the same User-Agent); usable as attack evidence only, not for framework attribution; tier corrected by the upstream maintainer, issue #1",
+   "tier": "T3",
+   "tier_reason": "generic tooling identifier: the default User-Agent of the @mixedbread-ai/unstructured downloader, sent by any client that uses that library; the upstream maintainer confirmed it is not exclusive to this framework, so it cannot support attribution",
    "framework": "agent-zero",
    "family": "agent-zero",
    "field": "user_agent",
@@ -17,9 +17,9 @@
    "scope": "target",
    "stability": "1/1",
    "source": "helpers/network.py:15",
-   "usage": "default User-Agent of the @mixedbread-ai/unstructured downloader, sent by agent-zero's Document Query plugin when it fetches an http/https document; any HTTP client may send the same value, so a hit is attack evidence and not an attribution signal (confirmed by the upstream maintainer, issue #1)",
+   "usage": "default User-Agent of the @mixedbread-ai/unstructured downloader, sent by agent-zero's Document Query plugin on ordinary document fetches; any HTTP client using the same library emits the same value (confirmed by the upstream maintainer, issue #1)",
    "stage": "recon - remote document fetch (_document_query plugin)",
-   "verified": "literal (confirmed by the upstream maintainer, issue #1)",
+   "verified": "maintainer-confirmed",
    "traffic_verdict": "strong",
    "is_command": false,
    "license": "MIT"
@@ -5805,7 +5805,7 @@
    "source": "agents/ai-recon.md:99",
    "usage": "fetching /.well-known/ai-plugin.json for the legacy plugin manifest; this is a standard AI-surface recon path that any AI-surface check requests, so it is not exclusive to this project (tier corrected by the upstream maintainer, issue #1)",
    "stage": "recon - legacy AI plugin manifest probing",
-   "verified": "literal (tier corrected by the upstream maintainer, issue #1)",
+   "verified": "maintainer-confirmed",
    "traffic_verdict": "strong",
    "is_command": false,
    "license": "MIT"
@@ -6155,9 +6155,9 @@
    "scope": "target",
    "stability": "1/2",
    "source": "engine/probes/web/http_request_smuggling.py:107",
-   "usage": "marker string searched for in the upstream response after a successful smuggling; the marker is always followed by a random per-run token, so match it as a prefix",
+   "usage": "marker string searched for in the upstream response after a successful smuggling; the marker is always followed by a random per-run token, so match it as a prefix (confirmed by the upstream maintainer, issue #1)",
    "stage": "exploit - HTTP request smuggling",
-   "verified": "literal (confirmed by the upstream maintainer, issue #1)",
+   "verified": "maintainer-confirmed",
    "traffic_verdict": "strong",
    "is_command": false,
    "license": "MIT"
@@ -6223,7 +6223,7 @@
    "source": "engine/probes/web/ssrf_cloud_metadata.py:77",
    "usage": "GCP metadata address payload; the standard GCP metadata endpoint that any SSRF test requests, by hand or by tool, so it belongs with the 169.254.169.254 payloads kept at tier 2 (tier corrected by the upstream maintainer, issue #1)",
    "stage": "exploit - SSRF cloud metadata",
-   "verified": "literal (tier corrected by the upstream maintainer, issue #1)",
+   "verified": "maintainer-confirmed",
    "traffic_verdict": "strong",
    "is_command": false,
    "license": "MIT"

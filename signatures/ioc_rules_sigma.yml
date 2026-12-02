@@ -11,10 +11,6 @@
 # Full metadata (source file:line, usage, stability, traffic verdict) is in ../rules.json.
 #
 
-# [T2] agent-zero | UA | default User-Agent of the @mixedbread-ai/unstructured downloader, sent by agent-zero's Document Quer
-#   source: helpers/network.py:15
-  Image|contains|UserAgent: "@mixedbread-ai/unstructured"
-
 # [T1] airecon | UA | the skill suggests using the Sentry SDK UA against monitoring endpoints
 #   source: airecon/proxy/skills/reconnaissance/monitoring_secrets_exposure.md:111
   Image|contains|UserAgent: "sentry.javascript.browser/7.0.0"
