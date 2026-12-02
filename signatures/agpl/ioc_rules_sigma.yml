@@ -15,23 +15,23 @@
 #   source: packages/cyberstrike/src/tool/webfetch.ts:71
   Image|contains|UserAgent: "cyberstrike"
 
-# [T1] CyberStrike | UA | curl -H "User-Agent: DifferentDevice/1.0" against /login
+# [T2] CyberStrike | UA | curl -H "User-Agent: DifferentDevice/1.0" against /login
 #   source: .cyberstrike/skill/WEB/OWASP_WSTG_4.2/wstg-sess-11/SKILL.md:61
   Image|contains|UserAgent: "DifferentDevice/1.0"
 
-# [T1] CyberStrike | UA | curl branch: reuses the session cookie with a different UA to reach /dashboard
+# [T2] CyberStrike | UA | curl branch: reuses the session cookie with a different UA to reach /dashboard
 #   source: .cyberstrike/skill/WEB/OWASP_WSTG_4.2/wstg-sess-09/SKILL.md:71
   Image|contains|UserAgent: "Different-Browser/1.0"
 
-# [T1] CyberStrike | UA | python requests branch: session2.headers['User-Agent']='DifferentBrowser/1.0'
+# [T2] CyberStrike | UA | python requests branch: session2.headers['User-Agent']='DifferentBrowser/1.0'
 #   source: .cyberstrike/skill/WEB/OWASP_WSTG_4.2/wstg-sess-09/SKILL.md:110
   Image|contains|UserAgent: "DifferentBrowser/1.0"
 
-# [T1] CyberStrike | UA | emulates a mobile app calling /v1/auth/login
+# [T2] CyberStrike | UA | emulates a mobile app calling /v1/auth/login
 #   source: .cyberstrike/skill/WEB/OWASP_WSTG_4.2/wstg-athn-10/SKILL.md:100
   Image|contains|UserAgent: "TargetApp/1.0 (iOS)"
 
-# [T1] CyberStrike | UA | verifies whether the external links of the target site are valid, with the request going to the targ
+# [T2] CyberStrike | UA | verifies whether the external links of the target site are valid, with the request going to the targ
 #   source: packages/rea/scripts/audit-website-links.py:79
   Image|contains|UserAgent: "REA-Website-Verifier/1.0 (+https://github.com/morluto/rea)"
 
@@ -43,11 +43,11 @@
 #   source: packages/numasec/src/tool/webfetch.ts:99
   Image|contains|UserAgent: "numasec"
 
-# [T1] scopeweaver | UA | the enrich engine GETs rawURL for site assets and writes the status code, length and <title> back in
+# [T2] scopeweaver | UA | the enrich engine GETs rawURL for site assets and writes the status code, length and <title> back in
 #   source: enrich/enrich.go:241
   Image|contains|UserAgent: "artex-enrich/1.0"
 
-# [T1] shannon | UA | Node core http/https sends a HEAD probe; the options only carry method/timeout/lookup/rejectUnauthor
+# [T2] shannon | UA | Node core http/https sends a HEAD probe; the options only carry method/timeout/lookup/rejectUnauthor
 #   source: apps/worker/src/services/preflight.ts:410
   Image|contains|UserAgent: "( ) HEAD User-Agent"
 

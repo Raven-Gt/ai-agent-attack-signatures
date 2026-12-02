@@ -77,7 +77,7 @@ GET access-*
 
 ### 1.3 Combinatorial criterion
 
-Do not alert on a single signature. On 9.9M requests, 31 source addresses matched one rule
+Do not alert on a single signature. On 9.9M requests, 1,937 source addresses matched one rule
 and **exactly one** matched two. Alert on >= 2 distinct rule IDs within one actor window:
 
 ```

@@ -2,13 +2,13 @@
 
 [![CI](https://github.com/Raven-Gt/ai-agent-attack-signatures/actions/workflows/ci.yml/badge.svg)](https://github.com/Raven-Gt/ai-agent-attack-signatures/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rules](https://img.shields.io/badge/signatures-614%20rules%20(T1%20272)-blue.svg)](signatures/rules.json)
+[![Rules](https://img.shields.io/badge/signatures-614%20rules%20(T1%2064)-blue.svg)](signatures/rules.json)
 [![Datasets](https://img.shields.io/badge/datasets-15%20agent%20captures%20%2B%201%2C582%20attackers-lightgrey.svg)](data/)
 [![Validated](https://img.shields.io/badge/0%20false%20positives%20on%209.9M%20requests-brightgreen.svg)](docs/RESULTS.md)
 
 > Paper: `docs/PAPER.md` (LaTeX source in `paper/`)
 
-**614 traffic signatures, 237 of them deployable for AI-powered penetration-testing agents,
+**614 traffic signatures, 64 of them deployable for AI-powered penetration-testing agents,
 extracted from 65 audited frameworks.**
 
 They match **zero** rules across 9,905,794 real internet requests and 142,705 real WAF
@@ -56,8 +56,8 @@ This repository therefore ships **both** the signatures that hold up under real 
 
 | Path | Contents |
 |---|---|
-| `signatures/` | The MIT-licensed subset: 448 rules (T1 176 / T2 122 / T3 150) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the full metadata JSON |
-| `signatures/agpl/` | The copyleft-derived subset: 166 rules from AGPL/GPL upstream frameworks (T1 61), independently deployable, AGPL-3.0-or-later |
+| `signatures/` | The MIT-licensed subset: 448 rules (T1 54 / T2 244 / T3 150) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the full metadata JSON |
+| `signatures/agpl/` | The copyleft-derived subset: 166 rules from AGPL/GPL upstream frameworks (T1 10), independently deployable, AGPL-3.0-or-later |
 | `docs/` | Methodology, experiment protocol, results, framework coverage matrix, limitations, threat model, **deployment guide** |
 | `data/` | 15 AI-agent attack captures (211,547 requests, 12 frameworks), 6 scanner hard-negative captures (999 requests), pseudonymised feature vectors for 1,582 real attackers (103 features each), 15 aggregate tables, checksums, dataset card |
 | `research/` | Reproducible pipeline and evaluation code |
@@ -101,7 +101,7 @@ generic tooling identifiers) and are excluded from deployment.
 | False-positive rate on real attackers (1,582 actors) | **2.72%** (95% CI [2.02%, 3.64%]) |
 | False-positive rate on tool-driven scanner actors | **66.67%** (4 of 6 actors; sample is ffuf-dominated - see Limitations) |
 
-### Rule tier composition (T1 = 237 across both licensed subsets)
+### Rule tier composition (T1 = 64 across both licensed subsets)
 
 | Field | Count |
 |---|---:|
@@ -112,7 +112,7 @@ generic tooling identifiers) and are excluded from deployment.
 | Other (TLS, proxy, credential) | 12 |
 | OAST domain | 2 |
 
-T1 covers **39 framework labels** at the source level. Only **10** were validated end-to-end as
+T1 covers **21 framework labels** at the source level. Only **10** were validated end-to-end as
 attributable on the target side - see `docs/FRAMEWORK_COVERAGE.md` for the full matrix
 and the reason for each.
 

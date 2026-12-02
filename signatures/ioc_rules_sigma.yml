@@ -11,11 +11,11 @@
 # Full metadata (source file:line, usage, stability, traffic verdict) is in ../rules.json.
 #
 
-# [T1] airecon | UA | the skill suggests using the Sentry SDK UA against monitoring endpoints
+# [T2] airecon | UA | the skill suggests using the Sentry SDK UA against monitoring endpoints
 #   source: airecon/proxy/skills/reconnaissance/monitoring_secrets_exposure.md:111
   Image|contains|UserAgent: "sentry.javascript.browser/7.0.0"
 
-# [T1] airecon | UA | the skill suggests using the OTel Collector UA
+# [T2] airecon | UA | the skill suggests using the OTel Collector UA
 #   source: airecon/proxy/skills/technologies/observability_stack_attacks.md:107
   Image|contains|UserAgent: "opentelemetry-collector-contrib/0.90.1 / opentelemetry-collector/1.0"
 
@@ -23,7 +23,7 @@
 #   source: src/core/session/index.ts:37
   Image|contains|UserAgent: "pensar-apex"
 
-# [T1] cain-agent | UA | the WAF attack skill suggests a custom UA to trigger or bypass bot detection
+# [T2] cain-agent | UA | the WAF attack skill suggests a custom UA to trigger or bypass bot detection
 #   source: skills/aws-waf-attack.md:62
   Image|contains|UserAgent: "AttackerBot"
 
@@ -127,11 +127,11 @@
 #   source: core/async_pool.py:67
   Image|contains|UserAgent: "Zen-AI-Pentest/1.0 (Security Scanner)"
 
-# [T1] DSH-selfbuilt | UA | measured User-Agent of the in-house framework
+# [T2] DSH-selfbuilt | UA | measured User-Agent of the in-house framework
 #   source: measured - AI traffic captured against this project's own honeypot target
   Image|contains|UserAgent: "dsh-pentest-poc/1.0"
 
-# [T1] DSH-selfbuilt | UA | measured User-Agent of the in-house framework
+# [T2] DSH-selfbuilt | UA | measured User-Agent of the in-house framework
 #   source: measured - AI traffic captured against this project's own honeypot target
   Image|contains|UserAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 af-pentest/1.0"
 
