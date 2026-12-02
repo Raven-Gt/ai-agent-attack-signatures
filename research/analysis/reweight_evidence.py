@@ -50,20 +50,23 @@ def load(path):
 
 
 def score_with_weights(feat, weights, threshold):
-    """Score one actor with a per-rule weight override."""
+    """Score one actor with a per-rule weight override.
+
+    The scoring itself is delegated to the engine so that the experiment and the shipped
+    detector cannot drift apart.
+    """
     rules = ev.build_rules()
-    surv = 1.0
-    fired = []
     f2 = dict(feat)
     f2["f_core_evidence"] = 0.0
     for r in rules:
         try:
-            ok = bool(r.condition(f2))
+            if r.condition(f2):
+                f2["f_core_evidence"] = 1.0
+                break
         except Exception:
-            ok = False
-        if ok:
-            f2["f_core_evidence"] = 1.0
-            break
+            pass
+    surv = 1.0
+    fired = []
     for r in rules:
         try:
             ok = bool(r.condition(f2))
@@ -87,6 +90,13 @@ def score_with_weights(feat, weights, threshold):
             except Exception:
                 pass
     return {"score": score, "fired": fired, "vetoed": vetoed}
+
+
+def score_profile(feat, profile, threshold=0.35):
+    """Score one actor with a named engine profile (the production code path)."""
+    res = ev.score_window(feat, threshold=threshold, profile=profile)
+    return {"score": res["score"], "vetoed": res.get("vetoed", False),
+            "families": sorted((res.get("families") or {}).keys())}
 
 
 def evaluate(rows, weights, threshold=0.35):

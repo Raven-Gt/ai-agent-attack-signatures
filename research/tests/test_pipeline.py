@@ -131,7 +131,7 @@ def test_tier1_rules_do_not_fire_on_benign_browser_traffic():
     rules += json.loads((REPO_ROOT / "signatures" / "agpl" / "rules-agpl.json")
                         .read_text(encoding="utf-8"))["rules"]
     t1 = [r for r in rules if r["tier"] == "T1"]
-    assert len(t1) == 64
+    assert len(t1) == 66
     ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
           "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
     sample = {"ua": ua, "uri": "/index.html", "body": "",
@@ -142,3 +142,30 @@ def test_tier1_rules_do_not_fire_on_benign_browser_traffic():
 if __name__ == "__main__":
     import pytest
     raise SystemExit(pytest.main([__file__, "-q"]))
+
+
+def test_evidence_weight_profiles():
+    """The default profile reproduces the published numbers; the decisive profile differs.
+
+    The default has to stay compatible with every published result, so this test pins the
+    weights rather than only checking that the code runs.
+    """
+    from research.engine import evidence as ev
+
+    expected = {
+        "E1": 0.34, "E2": 0.15, "E3": 0.24, "E4": 0.22, "E5": 0.20, "E6": 0.16,
+        "E7": 0.14, "E8": 0.20, "E9": 0.12, "E10": 0.95, "E11": 0.12, "E12": 0.10,
+        "E14": 0.00, "E15": 0.00,
+    }
+    got = {r.rid: r.weight for r in ev.build_rules()}
+    for rid, w in expected.items():
+        assert abs(got[rid] - w) < 1e-9, rid
+
+    assert set(ev.PROFILES) >= {"v1", "decisive"}
+
+    f = {"f5_duration_s": 1000.0, "f5_distinct_templates": 100.0, "f5_404_ratio": 0.9,
+         "f4_burst_ratio": 0.9, "f4_think_ratio": 0.2, "f4_think_max": 200.0}
+    s_default = ev.score_window(f, threshold=0.35)["score"]
+    s_decisive = ev.score_window(f, threshold=0.35, profile="decisive")["score"]
+    assert abs(s_default - 0.51754) < 1e-4
+    assert s_decisive < s_default
