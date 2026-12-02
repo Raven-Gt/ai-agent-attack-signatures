@@ -20,7 +20,7 @@ referential: the rules are the conclusion, this corpus is the evidence.
 | Negative: real attackers (SSH/Telnet) | session actor | 68874 | self-hosted honeypot, protocol-level session_id |
 | Negative: real attackers (HTTP/HTTPS) | actor (IP x 10 min) | 2436 | self-hosted honeypot |
 | Negative: WAF-classified attackers | actor | 1582 | public ModSecurity/OWASP CRS log |
-| Negative: tool-driven scanners | actor | 30 | self-hosted lab, one dedicated User-Agent each |
+| Negative: tool-driven scanners | actor | 50 | self-hosted lab, one dedicated User-Agent each |
 | Feature vectors (evaluation-ready) | actor | 1582 | pre-extracted, pseudonymised |
 
 ## 3. Segmentation conventions
@@ -114,7 +114,8 @@ more - which is why the alert unit is the actor, not the request.
   the tier-1 set covers 21 frameworks at the source level but only 12 were run. The actor-level
   figures inherit that sample size, and the framework-level claim is stated with its
   one-sided lower bound rather than as a point estimate.
-- **Scanner behaviour is deliberately narrow.** Each scanner run uses one User-Agent,
+- **Scanner behaviour is deliberately narrow.** Each of the 50 scanner runs uses one
+  User-Agent,
   which isolates the actor cleanly but does not reproduce the full variety of a real
   tool's request mix.
 - **Source addresses are not pseudonymised.** They are public addresses of scanners that
