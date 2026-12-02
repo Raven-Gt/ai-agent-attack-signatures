@@ -248,7 +248,7 @@ def figure2():
     fig.suptitle("Figure 2 - Composition of the tier-1 signature set by request field",
                  fontsize=15, fontweight="bold", x=0.185, ha="left", y=0.975)
     fig.text(0.185, 0.915,
-             "Headline number: 128 of the 64 tier-1 rules (52.6%) match on the request body; "
+             "Headline number: 128 of the 66 tier-1 rules (52.6%) match on the request body; "
              "43 (18.1%) are User-Agent rules, 37 (13.6%) request headers, "
              "35 (7.8%) request paths, 12 (4.4%) other channels and 2 (0.7%) OAST domains.",
              fontsize=11, color="#42505E", ha="left")

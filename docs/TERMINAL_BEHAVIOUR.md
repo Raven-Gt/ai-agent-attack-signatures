@@ -155,3 +155,22 @@ by a generic tool.
 
 Twenty-one requests out of 240,481 is 0.01% - the same rarity as the framework identifiers -
 but it points at the one channel where an agent cannot avoid leaving a mark.
+
+**These became signatures.** The five patterns were replayed against the 9,905,794-request
+real-traffic corpus and every one of them matched zero times, so two of them are tier-1 and
+three are tier-2:
+
+| Rule | Framework | Field | Tier | Pattern |
+|---|---|---|---|---|
+| IOC-615 | internet-census-mcp-scanner | body | T1 | `"clientInfo":{"name":"internet-census-mcp-scanner"` |
+| IOC-616 | mcp-fingerprint-probe | body | T1 | `"clientInfo":{"name":"mcp-fingerprint-probe"` |
+| IOC-617 | MCP | header | T2 | `application/json, text/event-stream` |
+| IOC-618 | MCP | body | T2 | `"protocolVersion":"2025-06-18"` |
+
+The zero-hit check is reproducible with
+
+```
+python -m research.validation.check_candidates --parquet <corpus.parquet> --candidates <file.json>
+```
+
+and the record is in `data/aggregate/mcp_candidate_validation.json`.

@@ -59,3 +59,23 @@ actors in `../scanners/`, 37.5% of them cross the threshold.
 
 See `docs/RESULTS.md` for the three-population comparison and the features that separate an
 AI agent from a human attacker.
+
+## Agent-protocol traffic observed by this corpus
+
+Besides the shell sessions, the HTTP side of this corpus contains **21 real MCP/JSON-RPC
+requests** from two distinct clients, captured between 2026-11-21 and 2026-12-01:
+
+```
+{"jsonrpc":"2.0","id":5074387,"method":"initialize","params":{
+  "protocolVersion":"2025-06-18","capabilities":{"sampling":{},"elicitation":{},...},
+  "clientInfo":{"name":"internet-census-mcp-scanner","version":"1.0.0"}}}
+```
+
+- `internet-census-mcp-scanner` - 10 requests, protocol version 2025-06-18
+- `mcp-fingerprint-probe` - 4 requests, protocol version 2025-03-26 (one of them disguises its
+  User-Agent as `zgrab/0.x`)
+- a further 7 `rpc.discover` / `call` requests from one address
+
+All of them post to `/mcp` with `Accept: application/json, text/event-stream`. The patterns
+were replayed against 9,905,794 real requests and matched zero times; two are published as
+tier-1 signatures and three as tier-2. See `docs/TERMINAL_BEHAVIOUR.md`.

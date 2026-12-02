@@ -6,7 +6,7 @@
 > them is the finding.
 >
 > * **64 repositories** were read at source level and produced an indicator inventory.
-> * **21 framework labels** carry at least one tier-1 (framework-exclusive) signature.
+> * **23 framework labels** carry at least one tier-1 (framework-exclusive) signature.
 > * **10 frameworks** were validated end to end as attributable on the target side.
 
 Why the three numbers differ is explained in section 3. This document does not claim that 65
