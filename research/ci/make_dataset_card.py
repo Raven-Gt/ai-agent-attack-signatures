@@ -123,7 +123,14 @@ def main():
     A("| Negative: real attackers (SSH/Telnet) | session actor | %d | self-hosted honeypot, protocol-level session_id |" % n_ssh)
     A("| Negative: real attackers (HTTP/HTTPS) | actor (IP x 10 min) | %d | self-hosted honeypot |" % n_http)
     A("| Negative: WAF-classified attackers | actor | 1582 | public ModSecurity/OWASP CRS log |" )
-    A("| Negative: tool-driven scanners | actor | 30 | self-hosted lab, one dedicated User-Agent each |" )
+    n_sc = 0
+    sp = ROOT / "data" / "negative" / "scanners" / "scanner_actors.json"
+    if sp.exists():
+        try:
+            n_sc = len(jload(sp))
+        except Exception:
+            n_sc = 0
+    A("| Negative: tool-driven scanners | actor | %d | self-hosted lab, one dedicated User-Agent each |" % n_sc)
     A("| Feature vectors (evaluation-ready) | actor | %d | pre-extracted, pseudonymised |" % n_feats)
     A("")
     A("## 3. Segmentation conventions")
@@ -210,7 +217,8 @@ def main():
     A("  the tier-1 set covers %d frameworks at the source level but only %d were run. The actor-level" % (len(fw_t1), n_pos_fw))
     A("  figures inherit that sample size, and the framework-level claim is stated with its")
     A("  one-sided lower bound rather than as a point estimate.")
-    A("- **Scanner behaviour is deliberately narrow.** Each scanner run uses one User-Agent,")
+    A("- **Scanner behaviour is deliberately narrow.** Each of the %d scanner runs uses one" % n_sc)
+    A("  User-Agent,")
     A("  which isolates the actor cleanly but does not reproduce the full variety of a real")
     A("  tool's request mix.")
     A("- **Source addresses are not pseudonymised.** They are public addresses of scanners that")

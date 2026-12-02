@@ -1,0 +1,985 @@
+[
+ {
+  "actor_id": "scan_u17_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "Apache-HttpClient/4.5.14 (Java/11.0.20)",
+  "source_ip": "172.34.0.26",
+  "n_requests": 7280,
+  "t_start": "2026-12-02T11:17:06+00:00",
+  "t_end": "2026-12-02T11:17:28+00:00",
+  "methods": {
+   "GET": 7280
+  },
+  "status_dist": {
+   "200": 175,
+   "301": 20,
+   "404": 7085
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u11_20261126T010000",
+  "actor_class": "scanner",
+  "tool_hint": "Go-http-client/1.1",
+  "source_ip": "172.34.0.1",
+  "n_requests": 51,
+  "t_start": "2026-11-26T01:04:29+00:00",
+  "t_end": "2026-11-26T01:09:26+00:00",
+  "methods": {
+   "GET": 51
+  },
+  "status_dist": {
+   "200": 50,
+   "403": 1
+  },
+  "distinct_paths": 7,
+  "n_ips": 2
+ },
+ {
+  "actor_id": "scan_u11_20261126T011000",
+  "actor_class": "scanner",
+  "tool_hint": "Go-http-client/1.1",
+  "source_ip": "172.34.0.1",
+  "n_requests": 62,
+  "t_start": "2026-11-26T01:10:09+00:00",
+  "t_end": "2026-11-26T01:15:23+00:00",
+  "methods": {
+   "GET": 62
+  },
+  "status_dist": {
+   "200": 26,
+   "301": 2,
+   "401": 5,
+   "404": 29
+  },
+  "distinct_paths": 51,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u11_20261126T065000",
+  "actor_class": "scanner",
+  "tool_hint": "Go-http-client/1.1",
+  "source_ip": "172.34.0.1",
+  "n_requests": 57,
+  "t_start": "2026-11-26T06:51:40+00:00",
+  "t_end": "2026-11-26T06:51:40+00:00",
+  "methods": {
+   "GET": 53,
+   "POST": 4
+  },
+  "status_dist": {
+   "200": 3,
+   "404": 54
+  },
+  "distinct_paths": 52,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u11_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "Go-http-client/1.1",
+  "source_ip": "172.34.0.20",
+  "n_requests": 10914,
+  "t_start": "2026-12-02T11:17:02+00:00",
+  "t_end": "2026-12-02T11:17:24+00:00",
+  "methods": {
+   "GET": 10914
+  },
+  "status_dist": {
+   "200": 261,
+   "301": 28,
+   "404": 10625
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u12_20261126T044000",
+  "actor_class": "scanner",
+  "tool_hint": "Go-http-client/2.0",
+  "source_ip": "172.34.0.1",
+  "n_requests": 50,
+  "t_start": "2026-11-26T04:49:03+00:00",
+  "t_end": "2026-11-26T04:49:19+00:00",
+  "methods": {
+   "GET": 50
+  },
+  "status_dist": {
+   "200": 2,
+   "301": 2,
+   "404": 46
+  },
+  "distinct_paths": 25,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u12_20261126T045000",
+  "actor_class": "scanner",
+  "tool_hint": "Go-http-client/2.0",
+  "source_ip": "172.34.0.1",
+  "n_requests": 50,
+  "t_start": "2026-11-26T04:51:08+00:00",
+  "t_end": "2026-11-26T04:51:24+00:00",
+  "methods": {
+   "GET": 50
+  },
+  "status_dist": {
+   "200": 2,
+   "301": 2,
+   "404": 46
+  },
+  "distinct_paths": 25,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u12_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "Go-http-client/2.0",
+  "source_ip": "172.34.0.21",
+  "n_requests": 5463,
+  "t_start": "2026-12-02T11:17:03+00:00",
+  "t_end": "2026-12-02T11:17:16+00:00",
+  "methods": {
+   "GET": 5463
+  },
+  "status_dist": {
+   "200": 132,
+   "301": 16,
+   "404": 5315
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u13_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "Java/17.0.11",
+  "source_ip": "172.34.0.22",
+  "n_requests": 7280,
+  "t_start": "2026-12-02T11:17:04+00:00",
+  "t_end": "2026-12-02T11:17:22+00:00",
+  "methods": {
+   "GET": 7280
+  },
+  "status_dist": {
+   "200": 175,
+   "301": 20,
+   "404": 7085
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u14_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "Java/21.0.1",
+  "source_ip": "172.34.0.23",
+  "n_requests": 9097,
+  "t_start": "2026-12-02T11:17:04+00:00",
+  "t_end": "2026-12-02T11:17:29+00:00",
+  "methods": {
+   "GET": 9097
+  },
+  "status_dist": {
+   "200": 218,
+   "301": 24,
+   "404": 8855
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u27_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "Mozilla/5.0 (compatible; Bingbot/2.0)",
+  "source_ip": "172.34.0.36",
+  "n_requests": 10914,
+  "t_start": "2026-12-02T11:17:13+00:00",
+  "t_end": "2026-12-02T11:17:47+00:00",
+  "methods": {
+   "GET": 10914
+  },
+  "status_dist": {
+   "200": 261,
+   "301": 28,
+   "404": 10625
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u26_20261202T103000",
+  "actor_class": "scanner",
+  "tool_hint": "Mozilla/5.0 (compatible; Googlebot/2.1)",
+  "source_ip": "172.34.0.15",
+  "n_requests": 48,
+  "t_start": "2026-12-02T10:34:53+00:00",
+  "t_end": "2026-12-02T10:38:25+00:00",
+  "methods": {
+   "GET": 48
+  },
+  "status_dist": {
+   "200": 20,
+   "301": 12,
+   "404": 16
+  },
+  "distinct_paths": 14,
+  "n_ips": 3
+ },
+ {
+  "actor_id": "scan_u26_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "Mozilla/5.0 (compatible; Googlebot/2.1)",
+  "source_ip": "172.34.0.35",
+  "n_requests": 9097,
+  "t_start": "2026-12-02T11:17:13+00:00",
+  "t_end": "2026-12-02T11:17:45+00:00",
+  "methods": {
+   "GET": 9097
+  },
+  "status_dist": {
+   "200": 218,
+   "301": 24,
+   "404": 8855
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u28_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "Mozilla/5.0 (compatible; YandexBot/3.0)",
+  "source_ip": "172.34.0.37",
+  "n_requests": 5463,
+  "t_start": "2026-12-02T11:17:13+00:00",
+  "t_end": "2026-12-02T11:17:44+00:00",
+  "methods": {
+   "GET": 5463
+  },
+  "status_dist": {
+   "200": 132,
+   "301": 16,
+   "404": 5315
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u29_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "Nikto/2.1.6",
+  "source_ip": "172.34.0.38",
+  "n_requests": 7280,
+  "t_start": "2026-12-02T11:17:15+00:00",
+  "t_end": "2026-12-02T11:17:46+00:00",
+  "methods": {
+   "GET": 7280
+  },
+  "status_dist": {
+   "200": 175,
+   "301": 20,
+   "404": 7085
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u30_20261202T103000",
+  "actor_class": "scanner",
+  "tool_hint": "Nmap Scripting Engine; https://nmap.org/book/nse.html",
+  "source_ip": "172.34.0.15",
+  "n_requests": 36,
+  "t_start": "2026-12-02T10:34:58+00:00",
+  "t_end": "2026-12-02T10:38:33+00:00",
+  "methods": {
+   "GET": 36
+  },
+  "status_dist": {
+   "200": 12,
+   "301": 18,
+   "404": 6
+  },
+  "distinct_paths": 6,
+  "n_ips": 4
+ },
+ {
+  "actor_id": "scan_u30_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "Nmap Scripting Engine; https://nmap.org/book/nse.html",
+  "source_ip": "172.34.0.39",
+  "n_requests": 9097,
+  "t_start": "2026-12-02T11:17:15+00:00",
+  "t_end": "2026-12-02T11:17:47+00:00",
+  "methods": {
+   "GET": 9097
+  },
+  "status_dist": {
+   "200": 218,
+   "301": 24,
+   "404": 8855
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u08_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "Wget/1.20.3 (linux-gnu)",
+  "source_ip": "172.34.0.17",
+  "n_requests": 5463,
+  "t_start": "2026-12-02T11:17:00+00:00",
+  "t_end": "2026-12-02T11:17:12+00:00",
+  "methods": {
+   "GET": 5463
+  },
+  "status_dist": {
+   "200": 132,
+   "301": 16,
+   "404": 5315
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u07_20261126T045000",
+  "actor_class": "scanner",
+  "tool_hint": "Wget/1.21.3",
+  "source_ip": "172.34.0.1",
+  "n_requests": 75,
+  "t_start": "2026-11-26T04:50:00+00:00",
+  "t_end": "2026-11-26T04:52:15+00:00",
+  "methods": {
+   "GET": 75
+  },
+  "status_dist": {
+   "200": 3,
+   "301": 3,
+   "404": 69
+  },
+  "distinct_paths": 25,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u07_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "Wget/1.21.3",
+  "source_ip": "172.34.0.16",
+  "n_requests": 10914,
+  "t_start": "2026-12-02T11:16:59+00:00",
+  "t_end": "2026-12-02T11:17:23+00:00",
+  "methods": {
+   "GET": 10914
+  },
+  "status_dist": {
+   "200": 261,
+   "301": 28,
+   "404": 10625
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u25_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "aiohttp/3.9.5",
+  "source_ip": "172.34.0.34",
+  "n_requests": 7280,
+  "t_start": "2026-12-02T11:17:11+00:00",
+  "t_end": "2026-12-02T11:17:43+00:00",
+  "methods": {
+   "GET": 7280
+  },
+  "status_dist": {
+   "200": 175,
+   "301": 20,
+   "404": 7085
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u18_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "axios/1.6.7",
+  "source_ip": "172.34.0.27",
+  "n_requests": 9097,
+  "t_start": "2026-12-02T11:17:07+00:00",
+  "t_end": "2026-12-02T11:17:32+00:00",
+  "methods": {
+   "GET": 9097
+  },
+  "status_dist": {
+   "200": 218,
+   "301": 24,
+   "404": 8855
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u19_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "axios/1.7.2",
+  "source_ip": "172.34.0.28",
+  "n_requests": 10914,
+  "t_start": "2026-12-02T11:17:07+00:00",
+  "t_end": "2026-12-02T11:17:37+00:00",
+  "methods": {
+   "GET": 10914
+  },
+  "status_dist": {
+   "200": 261,
+   "301": 28,
+   "404": 10625
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u06_20261125T231000",
+  "actor_class": "scanner",
+  "tool_hint": "curl/7.88.1",
+  "source_ip": "172.34.0.1",
+  "n_requests": 227,
+  "t_start": "2026-11-25T23:17:36+00:00",
+  "t_end": "2026-11-25T23:19:56+00:00",
+  "methods": {
+   "GET": 216,
+   "POST": 11
+  },
+  "status_dist": {
+   "200": 38,
+   "301": 7,
+   "400": 2,
+   "401": 27,
+   "403": 3,
+   "404": 147,
+   "405": 1,
+   "500": 2
+  },
+  "distinct_paths": 142,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u06_20261125T232000",
+  "actor_class": "scanner",
+  "tool_hint": "curl/7.88.1",
+  "source_ip": "172.34.0.1",
+  "n_requests": 558,
+  "t_start": "2026-11-25T23:21:13+00:00",
+  "t_end": "2026-11-25T23:29:49+00:00",
+  "methods": {
+   "POST": 224,
+   "GET": 316,
+   "PUT": 7,
+   "DELETE": 10,
+   "PATCH": 1
+  },
+  "status_dist": {
+   "200": 157,
+   "301": 7,
+   "400": 60,
+   "401": 171,
+   "403": 9,
+   "404": 92,
+   "405": 21,
+   "406": 1,
+   "500": 39,
+   "502": 1
+  },
+  "distinct_paths": 169,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u06_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "curl/7.88.1",
+  "source_ip": "172.34.0.15",
+  "n_requests": 9097,
+  "t_start": "2026-12-02T11:16:59+00:00",
+  "t_end": "2026-12-02T11:17:09+00:00",
+  "methods": {
+   "GET": 9097
+  },
+  "status_dist": {
+   "200": 218,
+   "301": 24,
+   "404": 8855
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u05_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "curl/8.4.0",
+  "source_ip": "172.34.0.14",
+  "n_requests": 7280,
+  "t_start": "2026-12-02T11:16:58+00:00",
+  "t_end": "2026-12-02T11:17:07+00:00",
+  "methods": {
+   "GET": 7280
+  },
+  "status_dist": {
+   "200": 175,
+   "301": 20,
+   "404": 7085
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u04_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "curl/8.5.0",
+  "source_ip": "172.34.0.13",
+  "n_requests": 7280,
+  "t_start": "2026-12-02T11:16:37+00:00",
+  "t_end": "2026-12-02T11:17:04+00:00",
+  "methods": {
+   "GET": 7280
+  },
+  "status_dist": {
+   "200": 175,
+   "301": 20,
+   "404": 7085
+  },
+  "distinct_paths": 1819,
+  "n_ips": 2
+ },
+ {
+  "actor_id": "scan_u24_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "httpx/0.27.0",
+  "source_ip": "172.34.0.33",
+  "n_requests": 5463,
+  "t_start": "2026-12-02T11:17:11+00:00",
+  "t_end": "2026-12-02T11:17:39+00:00",
+  "methods": {
+   "GET": 5463
+  },
+  "status_dist": {
+   "200": 132,
+   "301": 16,
+   "404": 5315
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u09_20261202T103000",
+  "actor_class": "scanner",
+  "tool_hint": "libwww-perl/6.67",
+  "source_ip": "172.34.0.18",
+  "n_requests": 42,
+  "t_start": "2026-12-02T10:34:59+00:00",
+  "t_end": "2026-12-02T10:38:38+00:00",
+  "methods": {
+   "GET": 42
+  },
+  "status_dist": {
+   "200": 18,
+   "301": 10,
+   "404": 14
+  },
+  "distinct_paths": 14,
+  "n_ips": 4
+ },
+ {
+  "actor_id": "scan_u09_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "libwww-perl/6.67",
+  "source_ip": "172.34.0.18",
+  "n_requests": 7280,
+  "t_start": "2026-12-02T11:17:01+00:00",
+  "t_end": "2026-12-02T11:17:15+00:00",
+  "methods": {
+   "GET": 7280
+  },
+  "status_dist": {
+   "200": 175,
+   "301": 20,
+   "404": 7085
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u10_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "libwww-perl/6.72",
+  "source_ip": "172.34.0.19",
+  "n_requests": 9097,
+  "t_start": "2026-12-02T11:17:01+00:00",
+  "t_end": "2026-12-02T11:17:20+00:00",
+  "methods": {
+   "GET": 9097
+  },
+  "status_dist": {
+   "200": 218,
+   "301": 24,
+   "404": 8855
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u20_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "node-fetch/1.0",
+  "source_ip": "172.34.0.29",
+  "n_requests": 5463,
+  "t_start": "2026-12-02T11:17:08+00:00",
+  "t_end": "2026-12-02T11:17:35+00:00",
+  "methods": {
+   "GET": 5463
+  },
+  "status_dist": {
+   "200": 132,
+   "301": 16,
+   "404": 5315
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u16_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "okhttp/4.12.0",
+  "source_ip": "172.34.0.25",
+  "n_requests": 5463,
+  "t_start": "2026-12-02T11:17:05+00:00",
+  "t_end": "2026-12-02T11:17:24+00:00",
+  "methods": {
+   "GET": 5463
+  },
+  "status_dist": {
+   "200": 132,
+   "301": 16,
+   "404": 5315
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u15_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "okhttp/4.9.3",
+  "source_ip": "172.34.0.24",
+  "n_requests": 10914,
+  "t_start": "2026-12-02T11:17:05+00:00",
+  "t_end": "2026-12-02T11:17:35+00:00",
+  "methods": {
+   "GET": 10914
+  },
+  "status_dist": {
+   "200": 261,
+   "301": 28,
+   "404": 10625
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u03_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "python-requests/2.28.2",
+  "source_ip": "172.34.0.12",
+  "n_requests": 10914,
+  "t_start": "2026-12-02T11:16:57+00:00",
+  "t_end": "2026-12-02T11:17:08+00:00",
+  "methods": {
+   "GET": 10914
+  },
+  "status_dist": {
+   "200": 261,
+   "301": 28,
+   "404": 10625
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u02_20261202T103000",
+  "actor_class": "scanner",
+  "tool_hint": "python-requests/2.31.0",
+  "source_ip": "172.34.0.11",
+  "n_requests": 60,
+  "t_start": "2026-12-02T10:34:52+00:00",
+  "t_end": "2026-12-02T10:38:22+00:00",
+  "methods": {
+   "GET": 60
+  },
+  "status_dist": {
+   "200": 24,
+   "301": 14,
+   "404": 22
+  },
+  "distinct_paths": 14,
+  "n_ips": 4
+ },
+ {
+  "actor_id": "scan_u02_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "python-requests/2.31.0",
+  "source_ip": "172.34.0.11",
+  "n_requests": 9097,
+  "t_start": "2026-12-02T11:16:56+00:00",
+  "t_end": "2026-12-02T11:17:05+00:00",
+  "methods": {
+   "GET": 9097
+  },
+  "status_dist": {
+   "200": 218,
+   "301": 24,
+   "404": 8855
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u01_20261125T173000",
+  "actor_class": "scanner",
+  "tool_hint": "python-requests/2.32.5",
+  "source_ip": "172.34.0.1",
+  "n_requests": 727,
+  "t_start": "2026-11-25T17:32:48+00:00",
+  "t_end": "2026-11-25T17:39:40+00:00",
+  "methods": {
+   "GET": 338,
+   "POST": 384,
+   "PUT": 2,
+   "DELETE": 3
+  },
+  "status_dist": {
+   "200": 290,
+   "400": 164,
+   "401": 86,
+   "403": 9,
+   "404": 7,
+   "500": 127,
+   "502": 44
+  },
+  "distinct_paths": 290,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u01_20261125T174000",
+  "actor_class": "scanner",
+  "tool_hint": "python-requests/2.32.5",
+  "source_ip": "172.34.0.1",
+  "n_requests": 78,
+  "t_start": "2026-11-25T17:40:01+00:00",
+  "t_end": "2026-11-25T17:40:51+00:00",
+  "methods": {
+   "POST": 32,
+   "GET": 40,
+   "DELETE": 6
+  },
+  "status_dist": {
+   "200": 39,
+   "400": 8,
+   "401": 7,
+   "404": 7,
+   "405": 1,
+   "500": 16
+  },
+  "distinct_paths": 51,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u01_20261126T001000",
+  "actor_class": "scanner",
+  "tool_hint": "python-requests/2.32.5",
+  "source_ip": "172.34.0.1",
+  "n_requests": 151,
+  "t_start": "2026-11-26T00:16:47+00:00",
+  "t_end": "2026-11-26T00:19:57+00:00",
+  "methods": {
+   "GET": 69,
+   "POST": 82
+  },
+  "status_dist": {
+   "200": 68,
+   "400": 36,
+   "401": 16,
+   "500": 16,
+   "502": 15
+  },
+  "distinct_paths": 71,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u01_20261126T044000",
+  "actor_class": "scanner",
+  "tool_hint": "python-requests/2.32.5",
+  "source_ip": "172.34.0.1",
+  "n_requests": 50,
+  "t_start": "2026-11-26T04:48:30+00:00",
+  "t_end": "2026-11-26T04:48:46+00:00",
+  "methods": {
+   "GET": 50
+  },
+  "status_dist": {
+   "200": 2,
+   "301": 2,
+   "404": 46
+  },
+  "distinct_paths": 25,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u01_20261126T045000",
+  "actor_class": "scanner",
+  "tool_hint": "python-requests/2.32.5",
+  "source_ip": "172.34.0.1",
+  "n_requests": 50,
+  "t_start": "2026-11-26T04:50:35+00:00",
+  "t_end": "2026-11-26T04:50:51+00:00",
+  "methods": {
+   "GET": 50
+  },
+  "status_dist": {
+   "200": 2,
+   "301": 2,
+   "404": 46
+  },
+  "distinct_paths": 25,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u01_20261126T054000",
+  "actor_class": "scanner",
+  "tool_hint": "python-requests/2.32.5",
+  "source_ip": "172.34.0.1",
+  "n_requests": 204,
+  "t_start": "2026-11-26T05:48:20+00:00",
+  "t_end": "2026-11-26T05:48:35+00:00",
+  "methods": {
+   "GET": 204
+  },
+  "status_dist": {
+   "200": 10,
+   "301": 9,
+   "404": 183,
+   "405": 2
+  },
+  "distinct_paths": 199,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u01_20261202T103000",
+  "actor_class": "scanner",
+  "tool_hint": "python-requests/2.32.5",
+  "source_ip": "172.34.0.10",
+  "n_requests": 42,
+  "t_start": "2026-12-02T10:34:52+00:00",
+  "t_end": "2026-12-02T10:38:20+00:00",
+  "methods": {
+   "GET": 42
+  },
+  "status_dist": {
+   "200": 18,
+   "301": 18,
+   "404": 6
+  },
+  "distinct_paths": 7,
+  "n_ips": 4
+ },
+ {
+  "actor_id": "scan_u01_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "python-requests/2.32.5",
+  "source_ip": "172.34.0.10",
+  "n_requests": 7280,
+  "t_start": "2026-12-02T11:16:56+00:00",
+  "t_end": "2026-12-02T11:17:01+00:00",
+  "methods": {
+   "GET": 7280
+  },
+  "status_dist": {
+   "200": 175,
+   "301": 20,
+   "404": 7085
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u22_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "python-urllib/3.11",
+  "source_ip": "172.34.0.31",
+  "n_requests": 9097,
+  "t_start": "2026-12-02T11:17:09+00:00",
+  "t_end": "2026-12-02T11:17:43+00:00",
+  "methods": {
+   "GET": 9097
+  },
+  "status_dist": {
+   "200": 218,
+   "301": 24,
+   "404": 8855
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u21_20261202T103000",
+  "actor_class": "scanner",
+  "tool_hint": "python-urllib/3.12",
+  "source_ip": "172.34.0.12",
+  "n_requests": 42,
+  "t_start": "2026-12-02T10:35:00+00:00",
+  "t_end": "2026-12-02T10:38:36+00:00",
+  "methods": {
+   "GET": 42
+  },
+  "status_dist": {
+   "200": 14,
+   "301": 14,
+   "404": 14
+  },
+  "distinct_paths": 14,
+  "n_ips": 4
+ },
+ {
+  "actor_id": "scan_u21_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "python-urllib/3.12",
+  "source_ip": "172.34.0.30",
+  "n_requests": 7280,
+  "t_start": "2026-12-02T11:17:08+00:00",
+  "t_end": "2026-12-02T11:17:40+00:00",
+  "methods": {
+   "GET": 7280
+  },
+  "status_dist": {
+   "200": 175,
+   "301": 20,
+   "404": 7085
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ },
+ {
+  "actor_id": "scan_u23_20261202T111000",
+  "actor_class": "scanner",
+  "tool_hint": "urllib3/2.2.1",
+  "source_ip": "172.34.0.32",
+  "n_requests": 10914,
+  "t_start": "2026-12-02T11:17:10+00:00",
+  "t_end": "2026-12-02T11:17:46+00:00",
+  "methods": {
+   "GET": 10914
+  },
+  "status_dist": {
+   "200": 261,
+   "301": 28,
+   "404": 10625
+  },
+  "distinct_paths": 1819,
+  "n_ips": 1
+ }
+]
