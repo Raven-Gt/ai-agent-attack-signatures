@@ -346,7 +346,7 @@ The headline numbers:
 | Category | Count |
 |---|---:|
 | Codebases audited (64 third-party frameworks + 1 in-house) | 65 |
-| Frameworks with T1 source-level signatures | 39 framework labels |
+| Frameworks with T1 source-level signatures | 21 framework labels |
 | **Frameworks validated end-to-end as attributable on the target side** | **10** |
 | Frameworks whose target-side traffic is entirely generic tool traffic | 18 (run and inspected) |
 | Frameworks that cannot produce HTTP target traffic at all, or could not be executed | remainder |

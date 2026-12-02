@@ -465,11 +465,11 @@ rule matches.
 \begin{figure}[t]
 \centering
 \includegraphics[trim=0 0 0 43.2bp,clip,width=0.88\textwidth]{figures/fig02_t1_signature_composition.pdf}
-\caption{Composition of the tier-1 signature set by request field: the 237 tier-1 rules of the
+\caption{Composition of the tier-1 signature set by request field: the 64 tier-1 rules of the
 combined 614-rule set (MIT 448 + AGPL 166) counted by the request field they match, next to the
 tier split of the whole rule set.
-\textbf{Headline: 128 of the 237 tier-1 rules (52.6\%) match on the request body, 35 (12.9\%)
-on the request path, 36 (13.2\%) on a request header, 35 (12.9\%) on the User-Agent, 12 (4.4\%)
+\textbf{Headline: 128 of the 64 tier-1 rules (52.6\%) match on the request body, 35 (7.8\%)
+on the request path, 36 (13.2\%) on a request header, 35 (7.8\%) on the User-Agent, 12 (4.4\%)
 in other channels and 2 (0.7\%) on an OAST domain.}}
 \label{fig:03}
 \end{figure}
@@ -555,7 +555,7 @@ number in this paper.}
 \textbf{Category} & \textbf{Count} \\
 \midrule
 Codebases audited (64 third-party frameworks + 1 in-house) & 65 \\
-Frameworks with T1 source-level signatures & 39 framework labels \\
+Frameworks with T1 source-level signatures & 21 framework labels \\
 \textbf{Frameworks validated end-to-end as attributable on the target side} & \textbf{10} \\
 Frameworks whose target-side traffic is entirely generic tool traffic & 18 (run and inspected) \\
 Frameworks that cannot produce HTTP target traffic at all, or could not be executed & remainder \\
