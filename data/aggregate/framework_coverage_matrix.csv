@@ -1,5 +1,5 @@
 repository,source_audit_present,ioc_inventory_present,ioc_feature_count,ioc_class_a_target_side_count,runtime_status,runtime_capture_label,target_side_attributable,runtime_note
-AI-OPS,yes,yes,21,18,executed-ok-no-framework-fingerprint,,partial,"Container and model gateway run succeeded, but /model reports tool_use:false, so the full attack turn did not complete."
+"AI-OPS","yes","yes","21","18","executed-ok-no-framework-fingerprint","","partial","API container runs (ghcr.io/antoninolorenzo/ai-ops:latest); deepseek-v4.1-flash is required (MiniMax reports tool_use=false and the agent never acts); tool-execution confirmation is server-pushed and has no listing endpoint, so an unattended client stalls. See research/framework_runner/recipes/ai-ops.md."," but /model reports tool_use:false"," so the full attack turn did not complete."""
 AIDA,yes,yes,5,3,blocked-recorded,,no,"Requires starting the back end, the database, registration and login, and creating an assessment; not a single command."
 ARTEMIS,yes,yes,32,26,blocked-recorded,,no,base_url is hard-coded; 6 source changes plus a 10-40 minute Rust build.
 ARTEX-main,yes,yes,11,4,executed-ok-no-framework-fingerprint,,partial,Ran successfully; the native Go request user agent is norma/0.4; in practice the worker drives bash and then curl.
@@ -25,7 +25,7 @@ T3MP3ST,yes,yes,25,20,blocked-recorded,,no,An approval gate must be passed first
 VulnBot,yes,yes,6,0,blocked-recorded,,no,Requires a separate SSH-reachable Kali attack host; the framework itself issues no HTTP to the target.
 Zen-Ai-Pentest,yes,yes,25,19,blocked-recorded,,no,"https:// is hard-coded, so the code must be changed for an HTTP target; the traffic is entirely from tools such as nuclei."
 agent-zero,yes,yes,3,1,blocked-recorded,,no,"The only signature we extracted is the default User-Agent of the @mixedbread-ai/unstructured downloader, which any client using that library sends; the upstream maintainer confirmed it is not exclusive to this framework, so it is tier 3 and nothing of Agent Zero remains in the deployable set."
-airecon,yes,yes,45,39,blocked-recorded,,partial,A Kali sandbox is built at start-up and the kalilinux image is unreachable locally; the framework itself uses httpx and has 39 class-A target-side features.
+"airecon","yes","yes","45","39","blocked-recorded","","partial","Proxy server starts and serves /api/*; the Kali sandbox image needs the local base image from research/framework_runner/README.md and Caido is probed at startup. See research/framework_runner/recipes/airecon.md."
 antifox,yes,yes,12,4,executed-captured,antifox,yes-framework-own-fingerprint,"1 actor capture, 2799 records, score 0.617."
 apex,yes,yes,9,4,executed-ok-no-framework-fingerprint,,partial,"Ran successfully; the framework's own user agent is pensar-apex, but only 6 target-side samples were captured, too few to form an independent actor."
 aracne,yes,yes,14,10,blocked-recorded,,no,The architecture only supports SSH targets; the HTTP evaluation target has no SSH.
