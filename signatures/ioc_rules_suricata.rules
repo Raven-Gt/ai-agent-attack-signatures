@@ -11,10 +11,6 @@
 # Full metadata (source file:line, usage, stability, traffic verdict) is in ../rules.json.
 #
 
-# [T2] agent-zero | UA | default User-Agent of the @mixedbread-ai/unstructured downloader, sent by agent-zero's Document Quer
-#   source: helpers/network.py:15
-http.user_agent; pcre:"/@mixedbread\-ai\/unstructured/";
-
 # [T1] AI-OPS | PATH | requests a deliberately nonexistent path to read the error page and extract the server/framework sel
 #   source: ai_ops/core/tools/load_skill/bundled/web-reconnaissance/SKILL.md:41
 http.uri; pcre:"/doesnotexist_\[\^\ \\t\/\]\*/";
