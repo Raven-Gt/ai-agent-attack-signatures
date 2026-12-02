@@ -329,7 +329,7 @@ Source: `signatures/rules.json` + `signatures/agpl/rules-agpl.json`, summarised 
 | Tier 2 (attack evidence, needs corroboration) | 136 |
 | Tier 3 (withdrawn: generic tooling / generic headers / dead literals) | 206 |
 | MIT-licensed subset | 448 (T1 197 / T2 103 / T3 148) |
-| Copyleft-derived subset | 166 (T1 75) |
+| Copyleft-derived subset | 166 (T1 61) |
 | Indicator class A rules | 544 |
 | Rules with `scope = target` | 614 |
 | Distinct framework labels referenced | 44 |
