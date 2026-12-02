@@ -11,7 +11,7 @@
 # Full metadata (source file:line, usage, stability, traffic verdict) is in ../rules.json.
 #
 
-# [T1] agent-zero | UA | fixed User-Agent used by agent-zero when fetching any http/https document; a hit means the request c
+# [T2] agent-zero | UA | default User-Agent of the @mixedbread-ai/unstructured downloader, sent by agent-zero's Document Quer
 #   source: helpers/network.py:15
   Image|contains|UserAgent: "@mixedbread-ai/unstructured"
 
@@ -139,6 +139,6 @@
 #   source: measured - AI traffic captured against this project's own honeypot target
   Image|contains|UserAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 af-pentest/1.0"
 
-# [T1] Cybermes | UA | target-facing User-Agent emitted by the subdomain recon module
+# [T1] Cybermes | UA | target-facing User-Agent emitted by the subdomain recon module (reported by the upstream maintainer,
 #   source: pkg/subdomain/subdomain.go:183
   Image|contains|UserAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/3.2 (Subdomain Recon)"

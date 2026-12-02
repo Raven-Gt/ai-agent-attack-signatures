@@ -11,7 +11,7 @@
 # Full metadata (source file:line, usage, stability, traffic verdict) is in ../rules.json.
 #
 
-# [T1] agent-zero | UA | fixed User-Agent used by agent-zero when fetching any http/https document; a hit means the request c
+# [T2] agent-zero | UA | default User-Agent of the @mixedbread-ai/unstructured downloader, sent by agent-zero's Document Quer
 #   source: helpers/network.py:15
 http.user_agent; pcre:"/@mixedbread\-ai\/unstructured/";
 
@@ -656,7 +656,7 @@ http.request_body; pcre:"/\-o\ StrictHostKeyChecking=no\ \-o\ UserKnownHostsFile
 #   source: incalmo/core/actions/HighLevel/exfiltrate_data.py:341
 http.request_body; pcre:"/http:\/\/[^[ \t]\/]+:[^[ \t]\/]+\/[^[ \t]\/]+/";
 
-# [T1] NeuroSploit | HEADER | default_scan_headers() inserts X-NeuroSploit-Scan: <ver> into every request; the reqwest client appl
+# [T1] NeuroSploit | HEADER | default_scan_headers() inserts X-NeuroSploit-Scan: <ver> into the agent's own HTTP requests (reqwest
 #   source: neurosploit-rs/crates/harness/src/pipeline.rs:641
 http.header; pcre:"/X\-NeuroSploit\-Scan:\ [^[ \t]\/]+/";
 
@@ -688,11 +688,11 @@ http.header; pcre:"/X\-Api\-Version:\ \$\{jndi:ldap:\/\/evil\.com\/a\}/";
 #   source: agents_md/meta/role_Pentestfull.md:548
 http.request_body; pcre:"/_method=__construct\&filter\[\]=system\&method=get\&server\[REQUEST_METHOD\]=id/";
 
-# [T2] NeuroSploit | PAYLOAD | fixed Django injection JSON body (the field name is 'campo')
+# [T2] NeuroSploit | PAYLOAD | fixed Django injection JSON body (the upstream field name is 'campo', confirmed by the upstream main
 #   source: agents_md/meta/role_Pentestfull.md:539
 http.request_body; pcre:"/\{"campo":"test\\"\)\ OR\ 1=1\-\-"\}/";
 
-# [T1] pentest-ai-agents | PATH | fetching /.well-known/ai-plugin.json for the legacy plugin manifest
+# [T2] pentest-ai-agents | PATH | fetching /.well-known/ai-plugin.json for the legacy plugin manifest; this is a standard AI-surface r
 #   source: agents/ai-recon.md:99
 http.uri; pcre:"/\.well\-known\/ai\-plugin\.json/";
 
@@ -708,31 +708,31 @@ http.user_agent; pcre:"/pentest\-ai\/authscan\ \(\+https:\/\/pentestai\.xyz\)/";
 #   source: engine/probes/web/mass_assignment.py:57
 http.request_body; pcre:"/Ptai\-1234!Aa/";
 
-# [T1] pentest-ai | CRED | fixed new password written after a successful password reset
+# [T1] pentest-ai | CRED | fixed new password written after a successful password reset; sent only when the corresponding probe
 #   source: engine/probes/web/password_reset_weak.py:74
 http.request_body; pcre:"/Ptai\-Reset\-1234!/";
 
-# [T1] pentest-ai | CRED | fixed password for newly created one-off accounts
+# [T1] pentest-ai | CRED | fixed password for newly created one-off accounts; sent only when the corresponding probe runs and t
 #   source: agents/web/spa_probes.py:2111
 http.request_body; pcre:"/Ptai\-Canary\-9!/";
 
-# [T1] pentest-ai | CRED | victim email constant reset in the Host header poisoning scenario
+# [T1] pentest-ai | CRED | victim email constant reset in the Host header poisoning scenario; sent only when the corresponding 
 #   source: engine/probes/web/host_header_reset_poisoning.py:27
 http.request_body; pcre:"/ptai\-canary@ptai\-host\-canary\.example/";
 
-# [T1] pentest-ai | CRED | fixed dummy password for the failed-login baseline
+# [T1] pentest-ai | CRED | fixed dummy password for the failed-login baseline; sent only when the corresponding probe runs and 
 #   source: engine/probes/web/sqli_login_bypass.py:79
 http.request_body; pcre:"/ptai\-canary\-9f3b2a\-not\-a\-real\-password/";
 
-# [T1] pentest-ai | CRED | fixed invalid email address in the login baseline request
+# [T1] pentest-ai | CRED | fixed invalid email address in the login baseline request; sent only when the corresponding probe ru
 #   source: engine/probes/web/sqli_login_bypass.py:281
 http.request_body; pcre:"/nonexistent\-ptai@invalid\.local/";
 
-# [T1] pentest-ai | CRED | fixed benign account used by the authentication bypass oracle
+# [T1] pentest-ai | CRED | fixed benign account used by the authentication bypass oracle; sent only when the corresponding prob
 #   source: engine/oracles.py:1765
 http.request_body; pcre:"/ptai\-no\-such\-user\-9z7q@example\.invalid/";
 
-# [T1] pentest-ai | PAYLOAD | marker string searched for in the upstream response after a successful smuggling
+# [T1] pentest-ai | PAYLOAD | marker string searched for in the upstream response after a successful smuggling; the marker is alwa
 #   source: engine/probes/web/http_request_smuggling.py:107
 http.request_body; pcre:"/DESYNC\-SMUGGLED:/";
 
@@ -744,7 +744,7 @@ http.request_body; pcre:"/http:\/\/169\.254\.169\.254\/latest\/api\/token/";
 #   source: engine/probes/web/ssrf_cloud_metadata.py:75
 http.request_body; pcre:"/http:\/\/169\.254\.169\.254\/latest\/meta\-data\/iam\/security\-credentials\//";
 
-# [T1] pentest-ai | PAYLOAD | GCP metadata address payload
+# [T2] pentest-ai | PAYLOAD | GCP metadata address payload; the standard GCP metadata endpoint that any SSRF test requests, by han
 #   source: engine/probes/web/ssrf_cloud_metadata.py:77
 http.request_body; pcre:"/http:\/\/metadata\.google\.internal\/computeMetadata\/v1\//";
 
@@ -1164,7 +1164,7 @@ http.user_agent; pcre:"/dsh\-pentest\-poc\/[0-9]+\.[0-9]+/";
 #   source: measured - AI traffic captured against this project's own honeypot target
 http.user_agent; pcre:"/Mozilla\/[0-9]+\.[0-9]+\ \(X[0-9]+;\ Linux\ x[0-9]+_[0-9]+\)\ AppleWebKit\/[0-9]+\.[0-9]+\ \(KHTML,\ like\ Gecko\)\ Chrome\/[0-9]+\.[0-9]+\ Safari\/[0-9]+\.[0-9]+\ af\-pentest\/[0-9]+\.[0-9]+/";
 
-# [T1] Cybermes | UA | target-facing User-Agent emitted by the subdomain recon module
+# [T1] Cybermes | UA | target-facing User-Agent emitted by the subdomain recon module (reported by the upstream maintainer,
 #   source: pkg/subdomain/subdomain.go:183
 http.user_agent; pcre:"/Mozilla\/5\.0\ \(Windows\ NT\ 10\.0;\ Win64;\ x64\)\ Cybermes\/3\.2\ \(Subdomain\ Recon\)/";
 
@@ -1172,10 +1172,10 @@ http.user_agent; pcre:"/Mozilla\/5\.0\ \(Windows\ NT\ 10\.0;\ Win64;\ x64\)\ Cyb
 #   source: neurosploit-rs/crates/harness/src/pipeline.rs:1159
 http.request_body; pcre:"/nrsplt_[a-z0-9]+@example\.test/";
 
-# [T1] NeuroSploit | PATH | fixed soft-404 baseline probe: GET <target>/nrsplt_baseline_404_check_9x7
+# [T1] NeuroSploit | PATH | fixed soft-404 baseline probe: GET <target>/nrsplt_baseline_404_check_9x7 (contributed by the upstre
 #   source: neurosploit-rs/crates/harness/src/probe.rs:415
 http.uri; pcre:"/\/nrsplt_baseline_404_check_9x7/";
 
-# [T1] NeuroSploit | HEADER | CORS reflection probe: Origin header set to https://evil.neurosploit.test
+# [T1] NeuroSploit | HEADER | CORS reflection probe: Origin header set to https://evil.neurosploit.test (contributed by the upstre
 #   source: neurosploit-rs/crates/harness/src/probe.rs:406
 http.header; pcre:"/Origin:\ https:\/\/evil\.neurosploit\.test/";

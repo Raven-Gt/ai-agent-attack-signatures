@@ -29,13 +29,13 @@ python figures/verify_figures.py     # size / blank / vector / ASCII checks
    target and 35 were blocked before execution.**
 
 2. **Figure 2 - Composition of the tier-1 signature set by request field**
-   (`fig02_t1_signature_composition.png`). The 277 tier-1 rules of the
+   (`fig02_t1_signature_composition.png`). The 272 tier-1 rules of the
    combined 614-rule set (MIT 448 + AGPL 166) counted by the request field
    they match, with share of the tier-1 total, next to the tier split of the
    whole rule set and the indicator-kind breakdown of the tier-1 subset.
-   **Headline: 150 of the 277 tier-1 rules (55.1%) match on the request
-   body, 37 (13.4%) on the request path, 36 (13.2%) on a request header,
-   35 (12.9%) on the User-Agent, 12 (4.4%) in other channels and 2 (0.7%)
+   **Headline: 143 of the 272 tier-1 rules (52.6%) match on the request
+   body, 35 (12.9%) on the request path, 37 (13.6%) on a request header,
+   43 (15.8%) on the User-Agent, 12 (4.4%) in other channels and 2 (0.7%)
    on an OAST domain.**
 
 3. **Figure 3 - Per-framework attribution score and the two missed frameworks**

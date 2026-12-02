@@ -6,6 +6,45 @@ All notable changes to this project are documented here. The format follows
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Upstream maintainer confirmations** (issue #1): four framework maintainers reviewed their own
+  entries and every one of them corrected the set. Applied in `signatures/rules.json` and mirrored
+  into the four platform exports, the two CSV listings and the coverage matrix:
+  - **NeuroSploit** (Joas A Santos): one mis-transcribed field name fixed (`IOC-330`, the upstream
+    field name is `campo`), one over-broad demotion restored (`IOC-321` is framework-exclusive and
+    is only ever emitted on the C2 WebShell path), three markers added (`IOC-612`, `IOC-613`,
+    `IOC-614`), and the `X-NeuroSploit-Scan` usage text corrected to state that the header appears
+    on model-driven requests only, not during the recon phase, where the target observes the
+    underlying tool instead.
+  - **pentest-ai** (0xSteph): the eight body literals confirmed, and their usage text now states
+    that a probe only fires when the target exposes the matching endpoint, and that
+    `DESYNC-SMUGGLED:` carries a random per-run token and must therefore be matched as a prefix;
+    two tier-1 rules demoted to tier 2 (`IOC-363`, the standard GCP metadata address, and
+    `IOC-344`, the standard AI-surface recon path).
+  - **Agent Zero** (3clyp50): its only tier-1 rule demoted to tier 2 - the
+    `@mixedbread-ai/unstructured` User-Agent is the shared default of a download library and any
+    HTTP client may send it.
+  - **Cybermes** (Zyrexnn): all eight signatures confirmed against `main` (v3.5.1); the missing
+    subdomain-recon marker (`IOC-611`) is credited, and the coverage matrix now records that the
+    probe, crawler and fuzzer are MCP tools, so the framework is runnable but idle without an LLM
+    session.
+- **Consistency fix**: two copyleft-derived rules carrying the same standard cloud-metadata SSRF
+  addresses were demoted to tier 2 as well (`IOC-429`, `IOC-486`), so that tier 1 keeps meaning
+  "framework-exclusive".
+
+### Numbers
+
+- Rule set: 614 rules, **T1 272 / T2 136 / T3 206** (MIT subset 448: T1 197 / T2 103 / T3 148;
+  copyleft subset 166: T1 75).
+- Tier-1 rules by field: body 143, request path 35, request header 37, User-Agent 43, other 12,
+  OAST 2.
+- Tier-1 framework labels: **39** (was 41).
+
+---
+
 ## [1.0.0] - 2026-11-26
 
 First public release.

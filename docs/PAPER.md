@@ -1,6 +1,6 @@
 # Attribution Limits of AI Pentest Agents
 
-## An Empirical Study of 65 Audited Codebases, 266 Validated Traffic Signatures, and the Boundary Where Attribution Stops Working
+## An Empirical Study of 65 Audited Codebases, 272 Validated Traffic Signatures, and the Boundary Where Attribution Stops Working
 
 **Repository:** `ai-agent-attack-signatures`  
 **Artifact:** signatures, datasets and evaluation code in this repository
@@ -17,8 +17,8 @@ combining static source auditing with live traffic collection and
 scoring against three real-world corpora.
 
 We extract 614 traffic signatures from the audited frameworks and tier them by
-attributability: 266 are framework-exclusive and observable in an HTTP access log (T1), 126
-express generic attack semantics that a human attacker produces as well (T2), and 214 are
+attributability: 272 are framework-exclusive and observable in an HTTP access log (T1), 136
+express generic attack semantics that a human attacker produces as well (T2), and 206 are
 generic tooling identifiers or over-broad patterns that must not be used for attribution (T3).
 The T1 set is validated against 9,905,794 public internet requests from 80,987 distinct
 source addresses and against 142,705 real WAF attack transactions spanning 30 days; it
@@ -346,12 +346,12 @@ The headline numbers:
 | Category | Count |
 |---|---:|
 | Codebases audited (64 third-party frameworks + 1 in-house) | 65 |
-| Frameworks with T1 source-level signatures | 41 framework labels |
+| Frameworks with T1 source-level signatures | 39 framework labels |
 | **Frameworks validated end-to-end as attributable on the target side** | **10** |
 | Frameworks whose target-side traffic is entirely generic tool traffic | 18 (run and inspected) |
 | Frameworks that cannot produce HTTP target traffic at all, or could not be executed | remainder |
 
-The gap between 41 and 10 is the single most important number in this paper. Forty-one
+The gap between 39 and 10 is the single most important number in this paper. Thirty-nine
 frameworks contain a string that could, in principle, identify them - but for most of them
 that string never reaches the victim, because the framework's HTTP client is used to talk to
 its own tooling or to an LLM provider, not to the target.
@@ -575,7 +575,7 @@ scheme applied to the real-attacker actor set.
 
 ## 11. Conclusion
 
-We audited 65 AI-pentest codebases (64 third-party frameworks plus one in-house implementation), extracted 614 traffic signatures of which 266 are
+We audited 65 AI-pentest codebases (64 third-party frameworks plus one in-house implementation), extracted 614 traffic signatures of which 272 are
 strong enough to deploy and match zero rules across 10 million real requests and 142,705
 real attack transactions, and built an actor-level behavioural detector that reaches 86.7%
 segment recall at a 2.72% false-positive rate on real attackers.

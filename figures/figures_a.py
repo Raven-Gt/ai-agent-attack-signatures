@@ -223,7 +223,7 @@ def figure2():
     ax2t.set_ylim(-0.4, 0.4)
     ax2t.set_yticks([])
     ax2t.set_xticks([])
-    ax2t.set_xlabel("rules in the combined rule set (610)", fontsize=11)
+    ax2t.set_xlabel("rules in the combined rule set (614)", fontsize=11)
     ax2t.set_title("Rule set by tier", fontsize=12.5, loc="left", pad=8)
     ax2t.spines["left"].set_visible(False)
     ax2t.spines["bottom"].set_visible(False)
@@ -248,8 +248,9 @@ def figure2():
     fig.suptitle("Figure 2 - Composition of the tier-1 signature set by request field",
                  fontsize=15, fontweight="bold", x=0.185, ha="left", y=0.975)
     fig.text(0.185, 0.915,
-             "Headline number: 150 of the 272 tier-1 rules (55.1%) match on the request body; "
-             "only 35 (12.9%) are User-Agent rules.",
+             "Headline number: 143 of the 272 tier-1 rules (52.6%) match on the request body; "
+             "43 (15.8%) are User-Agent rules, 37 (13.6%) request headers, "
+             "35 (12.9%) request paths, 12 (4.4%) other channels and 2 (0.7%) OAST domains.",
              fontsize=11, color="#42505E", ha="left")
     return save(fig, "fig02_t1_signature_composition", 13.5, 6.4)
 

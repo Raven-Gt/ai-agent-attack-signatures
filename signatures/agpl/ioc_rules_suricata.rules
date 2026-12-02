@@ -263,7 +263,7 @@ http.request_body; pcre:"/http:\/\/127\.0\.0\.1:9\/canary/";
 #   source: agent/poc_scaffold.go:122
 http.request_body; pcre:"/http:\/\/100\.100\.100\.200\/latest\/meta\-data\//";
 
-# [T1] Pojun | PAYLOAD | GCP metadata SSRF probe (with the computeMetadata/v1 path)
+# [T2] Pojun | PAYLOAD | GCP metadata SSRF probe (with the computeMetadata/v1 path); the standard GCP metadata endpoint that 
 #   source: agent/poc_scaffold.go:122
 http.request_body; pcre:"/http:\/\/metadata\.google\.internal\/computeMetadata\/v1\//";
 
@@ -295,7 +295,7 @@ http.uri; pcre:"/http:\/\/169\.254\.169\.254\/metadata\/identity\/oauth2\/token\
 #   source: Payload_Type/sage/ttps/linux-credential-hunting.md:133
 http.header; pcre:"/Metadata:\ true/";
 
-# [T1] sage | PATH | GCP service account token retrieval
+# [T2] sage | PATH | GCP service account token retrieval; the standard cloud-metadata path that any SSRF test requests, s
 #   source: Payload_Type/sage/ttps/sharpcloud.md:82
 http.uri; pcre:"/http:\/\/metadata\.google\.internal\/computeMetadata\/v1\/instance\/service\-accounts\/default\/token/";
 
