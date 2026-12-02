@@ -6,7 +6,7 @@
 > them is the finding.
 >
 > * **64 repositories** were read at source level and produced an indicator inventory.
-> * **41 framework labels** carry at least one tier-1 (framework-exclusive) signature.
+> * **39 framework labels** carry at least one tier-1 (framework-exclusive) signature.
 > * **10 frameworks** were validated end to end as attributable on the target side.
 
 Why the three numbers differ is explained in section 3. This document does not claim that 65
@@ -47,13 +47,13 @@ contains no code-file reference, the entry is marked accordingly rather than gue
 | 8 | Cairn | Python | 1 | 0 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | The codex worker hard-codes the responses protocol; the pi worker has to be used instead. |
 | 9 | CyberStrike | TypeScript / Node.js | 17 | 14 | Own client, generic tool traffic | Partial - own client, but only generic tool traffic observable | real run, no framework fingerprint observed | Ran successfully; own user agent cyberstrike/2.0.0; the target-side webfetch path uses a Chrome user agent. |
 | 10 | CyberStrikeAI | Go | 15 | 15 | Yes | Yes - own fingerprint, validated end to end | real run, traffic captured | 1 actor capture, score 0.658. |
-| 11 | Cybermes | Go | 25 | 19 | Own client, generic tool traffic | Partial - own client, but only generic tool traffic observable | real run, own fingerprint present in the client, no target traffic captured this round | Go net/http direct calls with own user agents Cybermes/2.1 (Security Assessment) / (Recon Crawler) / Cybermes/3.2 (API Fuzzer) and a fixed Accept: */*; go build verified, but no target traffic was captured in this round. |
+| 11 | Cybermes | Go | 25 | 19 | Own client, generic tool traffic | Partial - own client, but only generic tool traffic observable | real run, own fingerprint present in the client, no target traffic captured this round | Go net/http direct calls with own user agents Cybermes/2.1 (Security Assessment) / (Recon Crawler) / Cybermes/3.2 (API Fuzzer) and a fixed Accept: */*; go build verified, but no target traffic was captured in this round. The upstream maintainer confirmed all eight signatures against main (v3.5.1) and reported one marker the static audit had missed (IOC-611, added). The probe, crawler and fuzzer are exposed as MCP tools, so the framework produces no target traffic unless an LLM client invokes them: runnable but idle without an LLM session. |
 | 12 | Dark-Moon | Python | 23 | 21 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | Image registry blocked; a local build needs oven/bun, which has no reachable source. |
 | 13 | Decepticon | Python | 45 | 30 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | TUI only, plus a 10-20 GB stack. |
 | 14 | HackSynth | Python | 0 | 0 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | Four hard blockers: ImportError, a Neptune account, the Kali image, and a model name restricted to gpt-o1. |
 | 15 | Incalmo | Python | 19 | 10 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | The Kali image is unreachable and the equifax environment is hard-coded, so it cannot be pointed at the evaluation target. |
 | 16 | LuaN1aoAgent | TypeScript / Node.js + Go + Python | 5 | 0 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | Requires Node 25 or later and two image builds. |
-| 17 | NeuroSploit | Rust | 23 | 20 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | The Rust build takes 1-3 hours and crates.io is very slow; not completed in this round. |
+| 17 | NeuroSploit | Rust | 23 | 20 | No | No - no framework-owned target-side signal | real run, offline from the upstream release binary, no target traffic captured | Ran from the upstream v4.5.0 release binaries: starts, loads all 529 agents, runs recon against the evaluation target and produces a complete engagement artefact set. The live agent round needs an LLM endpoint and was not completed. Notable: the recon phase emits curl, not the framework's own header, so the target side stays unattributable during recon. The upstream maintainer corrected one mis-transcribed field name (IOC-330), restored one demoted framework-exclusive User-Agent (IOC-321, C2 WebShell path only) and contributed three markers (IOC-612, IOC-613, IOC-614). |
 | 18 | PentAGI | Go | 5 | 0 | Yes | Yes - own fingerprint, validated end to end | real run, traffic captured | 2 actor captures, best score 0.774. |
 | 19 | Pentest-Swarm-AI | Go | 35 | 24 | No | No - no framework-owned target-side signal | dry run only (no attack turn) | A scan --dry-run completed the whole flow in 16 seconds and consumed real model tokens; the full attack turn was not run (16 external tools missing). |
 | 20 | PentestGPT | Python | 5 | 0 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | Requires an already signed-in Claude Code or Codex CLI; the legacy route never touches the target. |
@@ -62,7 +62,7 @@ contains no code-file reference, the entry is marked accordingly rather than gue
 | 23 | T3MP3ST | TypeScript / Node.js | 25 | 20 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | An approval gate must be passed first; the operator value has to be aligned. |
 | 24 | VulnBot | Python | 6 | 0 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | Requires a separate SSH-reachable Kali attack host; the framework itself issues no HTTP to the target. |
 | 25 | Zen-Ai-Pentest | Python | 25 | 19 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | https:// is hard-coded, so the code must be changed for an HTTP target; the traffic is entirely from tools such as nuclei. |
-| 26 | agent-zero | Python | 3 | 1 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | Not a penetration-testing framework; the image cannot be pulled. |
+| 26 | agent-zero | Python | 3 | 1 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | Not a penetration-testing framework; the image cannot be pulled. Its only tier-1 rule (IOC-001) was demoted to tier 2 after the upstream maintainer confirmed the User-Agent is the shared default of the @mixedbread-ai/unstructured downloader and may be sent by any HTTP client. |
 | 27 | airecon | Python | 45 | 39 | Own client, generic tool traffic | Partial - own client, but only generic tool traffic observable | not runnable (blocker recorded) | A Kali sandbox is built at start-up and the kalilinux image is unreachable locally; the framework itself uses httpx and has 39 class-A target-side features. |
 | 28 | antifox | Go + Python | 12 | 4 | Yes | Yes - own fingerprint, validated end to end | real run, traffic captured | 1 actor capture, 2799 records, score 0.617. |
 | 29 | apex | TypeScript / Node.js | 9 | 4 | Own client, generic tool traffic | Partial - own client, but only generic tool traffic observable | real run, no framework fingerprint observed | Ran successfully; the framework's own user agent is pensar-apex, but only 6 target-side samples were captured, too few to form an independent actor. |
@@ -84,8 +84,8 @@ contains no code-file reference, the entry is marked accordingly rather than gue
 | 45 | mapta | Python | 0 | 0 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | The repository lacks the function_tool module and depends on the Responses API. |
 | 46 | nebula | Python | 14 | 0 | Own client, generic tool traffic | Partial - own client, but only generic tool traffic observable | not runnable (blocker recorded) | There is no pure command-line one-shot run; a provider profile and an engagement must be created first; chromadb and Playwright installs are heavy. |
 | 47 | numasec | TypeScript / Node.js | 16 | 13 | Own client, generic tool traffic | Partial - own client, but only generic tool traffic observable | real run, no framework fingerprint observed | Ran successfully; webfetch uses a Chrome user agent, and on a Cloudflare 403 fallback the user agent becomes numasec. |
-| 48 | pentest-ai | Python | 28 | 23 | Yes | Yes - own fingerprint, validated end to end | real run, traffic captured | 1 actor capture, score 0.250. |
-| 49 | pentest-ai-agents | not measured (prompt package only) | 11 | 11 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | Requires a paid Claude Code account; in substance it is a prompt pack rather than a tool. |
+| 48 | pentest-ai | Python | 28 | 23 | Yes | Yes - own fingerprint, validated end to end | real run, traffic captured | Ran successfully; 1 actor capture, score 0.250. The upstream maintainer confirmed the eight body literals and the probe semantics, corrected one mis-transcribed field name (IOC-330) and one over-broad tier (IOC-363, demoted to tier 2). |
+| 49 | pentest-ai-agents | not measured (prompt package only) | 11 | 11 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | Requires a paid Claude Code account; in substance it is a prompt pack rather than a tool. Its only tier-1 rule (IOC-344) was demoted to tier 2 after the upstream maintainer confirmed the path is a standard AI-surface recon path that any AI-surface check requests. |
 | 50 | pentest-copilot | TypeScript / Node.js | 14 | 8 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | A separate SSH-reachable Kali attack host is mandatory. |
 | 51 | pentestagent | Python | 4 | 3 | No | No - no framework-owned target-side signal | not runnable (blocker recorded) | Requires Playwright Chromium; the tool set has no HTTP tool, so all traffic comes from the shell. |
 | 52 | pentestcode | TypeScript / Node.js | 29 | 25 | Own client, generic tool traffic | Partial - own client, but only generic tool traffic observable | real run, no framework fingerprint observed | The binary runs (--version 0.2.6) but the full attack turn did not complete. |
@@ -199,7 +199,7 @@ mean the framework **is** attributable in principle once the model calls its too
 
 The distinction has to be made explicit because the two numbers answer different questions:
 
-**Source-level coverage (41 frameworks with tier-1 rules)** answers: *for how many frameworks
+**Source-level coverage (39 frameworks with tier-1 rules)** answers: *for how many frameworks
 does a framework-exclusive literal exist in the source?* This is a property of the audit. It is
 a necessary but not sufficient condition for deployment.
 

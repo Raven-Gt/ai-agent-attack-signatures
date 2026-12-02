@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Raven-Gt/ai-agent-attack-signatures/actions/workflows/ci.yml/badge.svg)](https://github.com/Raven-Gt/ai-agent-attack-signatures/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Rules](https://img.shields.io/badge/signatures-611%20rules%20(T1%20266)-blue.svg)](signatures/rules.json)
+[![Rules](https://img.shields.io/badge/signatures-614%20rules%20(T1%20272)-blue.svg)](signatures/rules.json)
 [![Datasets](https://img.shields.io/badge/datasets-15%20agent%20captures%20%2B%201%2C582%20attackers-lightgrey.svg)](data/)
 [![Validated](https://img.shields.io/badge/0%20false%20positives%20on%209.9M%20requests-brightgreen.svg)](docs/RESULTS.md)
 
@@ -19,14 +19,19 @@ that boundary is the most useful thing we found.
 
 ## Independently confirmed
 
-> Two framework maintainers have reviewed their own entries in [issue #1](https://github.com/Raven-Gt/ai-agent-attack-signatures/issues/1)
-> and both corrected us.
+> Four framework maintainers have reviewed their own entries in [issue #1](https://github.com/Raven-Gt/ai-agent-attack-signatures/issues/1)
+> and every one of them corrected us.
 >
 > - **Cybermes** confirmed all eight of its signatures against its current `main` branch and
 >   reported a marker the static audit had missed - added and credited.
 > - **NeuroSploit** confirmed all fourteen, caught a field name we had mis-transcribed, told us a
 >   User-Agent we had demoted was in fact framework-exclusive, and contributed three markers we
 >   had missed.
+> - **pentest-ai** confirmed the eight body literals and the probe semantics, and pointed out
+>   that two of our tier-1 rules are generic attack semantics rather than framework fingerprints -
+>   both demoted to tier 2.
+> - **Agent Zero** told us that its only tier-1 signature is the shared default User-Agent of a
+>   download library that any HTTP client may send - demoted to tier 2.
 >
 > *That is the standard we hold every framework to, and it is why the signature set is
 > trustworthy rather than merely plausible.*
@@ -51,8 +56,8 @@ This repository therefore ships **both** the signatures that hold up under real 
 
 | Path | Contents |
 |---|---|
-| `signatures/` | The MIT-licensed subset: 448 rules (T1 200 / T2 100 / T3 148) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the full metadata JSON |
-| `signatures/agpl/` | The copyleft-derived subset: 166 rules from AGPL/GPL upstream frameworks (T1 77), independently deployable, AGPL-3.0-or-later |
+| `signatures/` | The MIT-licensed subset: 448 rules (T1 197 / T2 103 / T3 148) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the full metadata JSON |
+| `signatures/agpl/` | The copyleft-derived subset: 166 rules from AGPL/GPL upstream frameworks (T1 75), independently deployable, AGPL-3.0-or-later |
 | `docs/` | Methodology, experiment protocol, results, framework coverage matrix, limitations, threat model, **deployment guide** |
 | `data/` | 15 AI-agent attack captures (211,547 requests, 12 frameworks), 6 scanner hard-negative captures (999 requests), pseudonymised feature vectors for 1,582 real attackers (103 features each), 15 aggregate tables, checksums, dataset card |
 | `research/` | Reproducible pipeline and evaluation code |
@@ -96,18 +101,18 @@ generic tooling identifiers) and are excluded from deployment.
 | False-positive rate on real attackers (1,582 actors) | **2.72%** (95% CI [2.02%, 3.64%]) |
 | False-positive rate on tool-driven scanner actors | **66.67%** (4 of 6 actors; sample is ffuf-dominated - see Limitations) |
 
-### Rule tier composition (T1 = 277 across both licensed subsets)
+### Rule tier composition (T1 = 272 across both licensed subsets)
 
 | Field | Count |
 |---|---:|
-| Request body | 145 |
-| Request path | 37 |
+| Request body | 143 |
+| Request path | 35 |
 | **HTTP request header** | **37** |
-| **User-Agent** | **44** |
+| **User-Agent** | **43** |
 | Other (TLS, proxy, credential) | 12 |
 | OAST domain | 2 |
 
-T1 covers **41 framework labels** at the source level. Only **10** were validated end-to-end as
+T1 covers **39 framework labels** at the source level. Only **10** were validated end-to-end as
 attributable on the target side - see `docs/FRAMEWORK_COVERAGE.md` for the full matrix
 and the reason for each.
 
@@ -139,7 +144,7 @@ and the reason for each.
 | | |
 |---|---|
 | ![Framework attribution matrix](figures/fig01_framework_attribution_matrix.png) | ![T1 signature composition](figures/fig02_t1_signature_composition.png) |
-| **Figure 1** - framework attribution matrix: only 10 of 64 audited repositories leave an attributable fingerprint on the target side | **Figure 2** - composition of the 266 strong signatures by request field |
+| **Figure 1** - framework attribution matrix: only 10 of 64 audited repositories leave an attributable fingerprint on the target side | **Figure 2** - composition of the 272 strong signatures by request field |
 | ![Per-framework detection score](figures/fig03_per_framework_detection_score.png) | ![Threshold trade-off](figures/fig04_threshold_tradeoff.png) |
 | **Figure 3** - AI attribution score per capture, against the decision threshold | **Figure 4** - detection recall and false-positive rate as a function of the threshold |
 | ![False positives](figures/fig05_false_positive_breakdown.png) | ![Family ablation](figures/fig06_feature_family_ablation.png) |

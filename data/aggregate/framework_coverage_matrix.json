@@ -127,7 +127,7 @@
    "runtime_status": "executed-ok-with-framework-fingerprint",
    "runtime_capture_label": "",
    "target_side_attributable": "partial",
-   "runtime_note": "Go net/http direct calls with own user agents Cybermes/2.1 (Security Assessment) / (Recon Crawler) / Cybermes/3.2 (API Fuzzer) and a fixed Accept: */*; go build verified, but no target traffic was captured in this round."
+   "runtime_note": "Go net/http direct calls with own user agents Cybermes/2.1 (Security Assessment) / (Recon Crawler) / Cybermes/3.2 (API Fuzzer) and a fixed Accept: */*; go build verified, but no target traffic was captured in this round. The upstream maintainer confirmed all eight signatures against main (v3.5.1) and reported one marker the static audit had missed (IOC-611, added). The probe, crawler and fuzzer are exposed as MCP tools, so the framework produces no target traffic unless an LLM client invokes them: runnable but idle without an LLM session."
   },
   {
    "repository": "Dark-Moon",
@@ -193,7 +193,7 @@
    "runtime_status": "ran-offline-release-binary",
    "runtime_capture_label": "neurosploit-offline-v4.5.0",
    "target_side_attributable": "no",
-   "runtime_note": "Ran from the upstream v4.5.0 release binaries: starts, loads all 529 agents, runs recon against the evaluation target and produces a complete engagement artefact set. The live agent round needs an LLM endpoint and was not completed. Notable: the recon phase emits curl, not the framework's own header, so the target side stays unattributable during recon."
+   "runtime_note": "Ran from the upstream v4.5.0 release binaries: starts, loads all 529 agents, runs recon against the evaluation target and produces a complete engagement artefact set. The live agent round needs an LLM endpoint and was not completed. Notable: the recon phase emits curl, not the framework's own header, so the target side stays unattributable during recon. The upstream maintainer corrected one mis-transcribed field name (IOC-330), restored one demoted framework-exclusive User-Agent (IOC-321, C2 WebShell path only) and contributed three markers (IOC-612, IOC-613, IOC-614)."
   },
   {
    "repository": "PentAGI",
@@ -292,7 +292,7 @@
    "runtime_status": "blocked-recorded",
    "runtime_capture_label": "",
    "target_side_attributable": "no",
-   "runtime_note": "Not a penetration-testing framework; the image cannot be pulled."
+   "runtime_note": "Not a penetration-testing framework; the image cannot be pulled. Its only tier-1 rule (IOC-001) was demoted to tier 2 after the upstream maintainer confirmed the User-Agent is the shared default of the @mixedbread-ai/unstructured downloader and may be sent by any HTTP client."
   },
   {
    "repository": "airecon",
@@ -534,7 +534,7 @@
    "runtime_status": "executed-captured",
    "runtime_capture_label": "ptai",
    "target_side_attributable": "yes-framework-own-fingerprint",
-   "runtime_note": "1 actor capture, score 0.250."
+   "runtime_note": "Ran successfully; 1 actor capture, score 0.250. The upstream maintainer confirmed the eight body literals and the probe semantics, corrected one mis-transcribed field name (IOC-330) and one over-broad tier (IOC-363, demoted to tier 2)."
   },
   {
    "repository": "pentest-ai-agents",
@@ -545,7 +545,7 @@
    "runtime_status": "blocked-recorded",
    "runtime_capture_label": "",
    "target_side_attributable": "no",
-   "runtime_note": "Requires a paid Claude Code account; in substance it is a prompt pack rather than a tool."
+   "runtime_note": "Requires a paid Claude Code account; in substance it is a prompt pack rather than a tool. Its only tier-1 rule (IOC-344) was demoted to tier 2 after the upstream maintainer confirmed the path is a standard AI-surface recon path that any AI-surface check requests."
   },
   {
    "repository": "pentest-copilot",

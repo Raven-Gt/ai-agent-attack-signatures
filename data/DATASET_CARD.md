@@ -224,7 +224,7 @@ reproduce.
 | Evaluation JSON, negative evaluation v2 | Per-actor scores and fired rules for all three negative sources, under both actor-splitting granularities. |
 | Evaluation JSON, threshold and false-positive trade-off | The threshold sweep and the per-rule discrimination shares. |
 | Evaluation JSON, leave-one-framework-out | The 10 holdout folds. |
-| IOC rule set, release edition | 611 indicator rules with tier, indicator class, kind and framework attribution. |
+| IOC rule set, release edition | 614 indicator rules with tier, indicator class, kind and framework attribution. |
 | Framework coverage table | 64 audited framework repositories with their indicator counts and execution status. |
 | Real-traffic validation report | The 30-day WAF audit log validation, 142,705 transactions. |
 | Public background-traffic scan report | 9,905,794 rows of public background traffic. |
@@ -514,7 +514,7 @@ only family whose absence is materially costly.
 
 ### 11.5 Rule validation
 
-* The indicator rule set holds 614 rules: 266 in tier T1, 126 in tier T2 and 214 withdrawn, over
+* The indicator rule set holds 614 rules: 272 in tier T1, 136 in tier T2 and 206 withdrawn, over
   44 distinct framework labels.
 * On 142,705 real attack transactions from the 30-day WAF audit log, 0 T1 rules match after the
   tier corrections; the body field was not present in that log, so the body rules were validated on
