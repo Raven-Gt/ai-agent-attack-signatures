@@ -164,6 +164,22 @@ Full captions: `figures/CAPTIONS.md`. Vector versions (PDF/SVG) are in `figures/
 
 ## Reproducing the results
 
+Everything below is recomputed by scripts that live in this repository and read only files
+inside it. The rule-validation scanner reads the published rule set directly, so the
+artefact that was validated and the artefact that was shipped are the same object by
+construction.
+
+```bash
+# 1. recompute detection and false-positive numbers from the shipped captures
+python -m research.run_all
+
+# 2. replay the published signatures against real traffic and bound the false-positive rate
+python -m research.validation.scan_real_traffic --parquet <http-2024-10m.parquet>
+
+# 3. check every published number against the shipped artefacts
+python -m research.ci.check_headline_numbers
+```
+
 ```bash
 cd research
 pip install -r requirements.txt
