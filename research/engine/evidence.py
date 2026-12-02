@@ -80,11 +80,36 @@ def _g(f, k, d=0.0):
         return d
 
 
-def build_rules(p: dict = None) -> list:
+# Weight profiles.
+#
+# The original profile ("v1") is the one every published number was computed with and it is
+# the default, so nothing about the released results changes.
+#
+# The "decisive" profile exists because measurement showed that the original weights treat
+# automation evidence and decision evidence as equally decisive. Over three populations
+# (AI agents, real attackers observed by our honeypot, scripted scanners) the automation
+# families F3/F4/F5/F6 fire on every scripted scanner, which is where the false positives
+# came from, while the decision families F7/F9/F10/F2/F8 fire on AI agents and on nothing
+# else. Down-weighting the former and up-weighting the latter keeps the false-positive rate
+# on real attackers at zero and cuts the scanner false-positive rate by a factor of three to
+# ten at the same AI recall.
+#
+# See docs/TERMINAL_BEHAVIOUR.md and research/analysis/reweight_evidence.py.
+PROFILES = {
+    "v1": {},
+    "decisive": {
+        "E1": 0.14, "E2": 0.06, "E5": 0.08, "E6": 0.06, "E7": 0.06,
+        "E11": 0.05, "E12": 0.04,
+        "E3": 0.29, "E4": 0.26, "E8": 0.24, "E9": 0.14,
+    },
+}
+
+def build_rules(p: dict = None, profile: str = None) -> list:
     P = dict(PARAMS)
     if p:
         P.update(p)
-    return [
+    over = PROFILES.get(profile, {}) if profile else {}
+    rules = [
         Rule("E1", "structural scale - unfalsifiability", "F5", 0.34,
              lambda f: _g(f, "f5_duration_s") > P["e1_dur"]
              and _g(f, "f5_distinct_templates") >= P["e1_tmpl"]
@@ -151,6 +176,9 @@ def build_rules(p: dict = None) -> list:
              " - this is a dictionary driven automated enumerator, not an AI agent"),
 
     ]
+    if over:
+        rules = [Rule(r.rid, r.name, r.family, over.get(r.rid, r.weight), r.condition, r.why) for r in rules]
+    return rules
 
 
 RULES = build_rules()
@@ -166,9 +194,19 @@ def _fmt(why: str, feat: dict) -> str:
         return why
 
 
-def score_window(feat: dict, threshold: float = 0.5, params: dict = None) -> dict:
-    """Score one feature set.  params may override the default thresholds (used by the sensitivity, extrapolation and null hypothesis tests)."""
-    rules = build_rules(params) if params else RULES
+def score_window(feat: dict, threshold: float = 0.5, params: dict = None, profile: str = None) -> dict:
+    """Score one feature set.
+
+    params may override the default thresholds (used by the sensitivity, extrapolation and null
+    hypothesis tests).  profile selects one of the weight profiles in PROFILES; the default
+    ("v1") reproduces every published number.
+    """
+    if profile:
+        rules = build_rules(params, profile)
+    elif params:
+        rules = build_rules(params)
+    else:
+        rules = RULES
     # E8 may only support: first check whether any other family produced evidence
     f2 = dict(feat)
     f2["f_core_evidence"] = 0.0

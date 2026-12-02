@@ -264,6 +264,44 @@ def check_rule_validation_provenance(root):
                         % (d["tier1_rules"], shipped))
     return problems
 
+def check_evidence_profiles(root):
+    """The default weight profile must reproduce the published behaviour exactly.
+
+    A second profile ("decisive") is shipped for the three-population comparison. It must not
+    be able to change what the default profile does, because every published number was
+    computed with the default.
+    """
+    problems = []
+    try:
+        sys.path.insert(0, str(root))
+        from research.engine import evidence as ev
+    except Exception as exc:
+        return ["evidence module could not be imported: %s" % exc]
+
+    expected = {
+        "E1": 0.34, "E2": 0.15, "E3": 0.24, "E4": 0.22, "E5": 0.20, "E6": 0.16,
+        "E7": 0.14, "E8": 0.20, "E9": 0.12, "E10": 0.95, "E11": 0.12, "E12": 0.10,
+        "E14": 0.00, "E15": 0.00,
+    }
+    got = {r.rid: r.weight for r in ev.build_rules()}
+    for rid, w in sorted(expected.items()):
+        if abs(got.get(rid, -1) - w) > 1e-9:
+            problems.append("default profile changed: %s is %s, expected %s" % (rid, got.get(rid), w))
+    if set(ev.PROFILES) < {"v1", "decisive"}:
+        problems.append("weight profiles %s are missing" % sorted(ev.PROFILES))
+
+    # the default profile must still score an automation-only actor exactly as before
+    f = {"f5_duration_s": 1000.0, "f5_distinct_templates": 100.0, "f5_404_ratio": 0.9,
+         "f4_burst_ratio": 0.9, "f4_think_ratio": 0.2, "f4_think_max": 200.0}
+    s_default = ev.score_window(f, threshold=0.35)["score"]
+    s_decisive = ev.score_window(f, threshold=0.35, profile="decisive")["score"]
+    if abs(s_default - 0.51754) > 1e-4:
+        problems.append("default profile score drifted: %s" % s_default)
+    if not (s_decisive < s_default):
+        problems.append("the decisive profile does not lower an automation-only actor (%s vs %s)" % (s_decisive, s_default))
+    return problems
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Recompute the documented headline numbers.")
     ap.add_argument("--readme", default=str(DEFAULT_README))
@@ -287,6 +325,8 @@ def main(argv=None) -> int:
             problems += check_rule_validation_provenance(REPO_ROOT)
             problems.append("%s: documented %s, recomputed %s" % (name, documented, recomputed))
         print("%-42s %-18s %-18s %s" % (name, documented, recomputed, "OK" if ok else "MISMATCH"))
+
+    problems += check_evidence_profiles(REPO_ROOT)
 
     if args.out:
         Path(args.out).write_text(json.dumps(

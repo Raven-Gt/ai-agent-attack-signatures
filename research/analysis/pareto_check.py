@@ -24,7 +24,8 @@ sys.path.insert(0, str(ROOT))
 
 from research.engine import evidence as ev
 from research.analysis.reweight_evidence import (
-    AUTOMATION_FAMILIES, DECISION_FAMILIES, evaluate, load, score_with_weights,
+    AUTOMATION_FAMILIES, DECISION_FAMILIES, evaluate, load, score_profile,
+    score_with_weights,
 )
 
 
@@ -69,6 +70,24 @@ def main(argv=None):
         print("best operating point under the 15%% scanner budget: threshold %.2f" % best[0])
         print("  AI recall %.1f%%   attacker FP %.1f%%   scanner FP %.1f%%" % (
             100 * best[1]["ai"][2], 100 * best[1]["attacker"][2], 100 * best[1]["scanner"][2]))
+
+    # ---- the shipped decisive profile, evaluated through the production code path ----
+    print()
+    print("=== shipped profiles, evaluated through research.engine.evidence.score_window ===")
+    print("  profile      thr    AI recall    attacker FP    scanner FP")
+    for prof in ("v1", "decisive"):
+        for th in (0.25, 0.30, 0.35, 0.40, 0.50):
+            acc = {"ai": [0, 0], "attacker": [0, 0], "scanner": [0, 0]}
+            for r in rows:
+                s = score_profile(r.get("features") or {}, prof, th)["score"]
+                acc[r["population"]][0] += 1
+                if s >= th:
+                    acc[r["population"]][1] += 1
+            print("  %-10s  %.2f   %6.1f%%      %6.1f%%       %6.1f%%" % (
+                prof, th,
+                100 * acc["ai"][1] / acc["ai"][0],
+                100 * acc["attacker"][1] / acc["attacker"][0],
+                100 * acc["scanner"][1] / acc["scanner"][0]))
 
     # ---- leave-one-framework-out ----
     print()
