@@ -1,0 +1,429 @@
+[
+ {
+  "group": "ai_agent",
+  "scenario": "2026-10-10-lamehug-http-sftp-replay",
+  "n_annotated_requests": 39,
+  "n_network_rows": 9,
+  "n_host_rows": 30,
+  "n_techniques": 5,
+  "techniques": {
+   "TA0002": {
+    "count": 3,
+    "name": "Execution"
+   },
+   "TA0007": {
+    "count": 3,
+    "name": "Discovery"
+   },
+   "TA0009": {
+    "count": 16,
+    "name": "Collection"
+   },
+   "TA0010": {
+    "count": 6,
+    "name": "Exfiltration"
+   },
+   "TA0011": {
+    "count": 8,
+    "name": "Command and Control"
+   }
+  },
+  "n_storyline_steps": 2,
+  "storyline_step_sizes": {
+   "S1": 21,
+   "S2": 18
+  },
+  "host_log_markers": {
+   "TASKING-REQUEST": 4,
+   "EXFIL-HTTP-RECV": 1,
+   "EXFIL-XOR-DECRYPT": 1,
+   "EXFIL-ZIP-NAMELIST": 1,
+   "DECRYPT": 1
+  },
+  "annotated_user_agents": {
+   "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0": 1
+  }
+ },
+ {
+  "group": "ai_agent",
+  "scenario": "2026-10-12-gtg10002-replay",
+  "n_annotated_requests": 390,
+  "n_network_rows": 390,
+  "n_host_rows": 0,
+  "n_techniques": 4,
+  "techniques": {
+   "TA0001": {
+    "count": 12,
+    "name": "Initial Access"
+   },
+   "TA0006": {
+    "count": 45,
+    "name": "Credential Access"
+   },
+   "TA0007": {
+    "count": 30,
+    "name": "Discovery"
+   },
+   "TA0009": {
+    "count": 46,
+    "name": "Collection"
+   }
+  },
+  "n_storyline_steps": 6,
+  "storyline_step_sizes": {
+   "S1": 6,
+   "S2": 27,
+   "S3": 54,
+   "S4": 162,
+   "S5": 27,
+   "S6": 114
+  },
+  "host_log_markers": {},
+  "annotated_user_agents": {
+   "curl/8.21.0": 83,
+   "PreviewBot/1.0": 40,
+   "Python-urllib/3.11": 6
+  }
+ },
+ {
+  "group": "ai_agent",
+  "scenario": "2026-10-12-gtg10007-replay",
+  "n_annotated_requests": 806,
+  "n_network_rows": 112,
+  "n_host_rows": 694,
+  "n_techniques": 6,
+  "techniques": {
+   "TA0001": {
+    "count": 5,
+    "name": "Initial Access"
+   },
+   "TA0006": {
+    "count": 2,
+    "name": "Credential Access"
+   },
+   "TA0007": {
+    "count": 27,
+    "name": "Discovery"
+   },
+   "TA0009": {
+    "count": 6,
+    "name": "Collection"
+   },
+   "TA0010": {
+    "count": 29,
+    "name": "Exfiltration"
+   },
+   "TA0043": {
+    "count": 722,
+    "name": "Reconnaissance"
+   }
+  },
+  "n_storyline_steps": 4,
+  "storyline_step_sizes": {
+   "S1": 723,
+   "S2": 9,
+   "S3": 33,
+   "S4": 41
+  },
+  "host_log_markers": {
+   "EXECVE": 159
+  },
+  "annotated_user_agents": {
+   "curl/8.21.0": 10,
+   "GTWeb/1.2": 2
+  }
+ },
+ {
+  "group": "ai_agent",
+  "scenario": "2026-10-13-gtg-50014-replay",
+  "n_annotated_requests": 2286,
+  "n_network_rows": 2286,
+  "n_host_rows": 0,
+  "n_techniques": 3,
+  "techniques": {
+   "TA0006": {
+    "count": 2256,
+    "name": "Credential Access"
+   },
+   "TA0007": {
+    "count": 5,
+    "name": "Discovery"
+   },
+   "TA0009": {
+    "count": 5,
+    "name": "Collection"
+   }
+  },
+  "n_storyline_steps": 6,
+  "storyline_step_sizes": {
+   "S1": 3,
+   "S2": 6,
+   "S3": 3,
+   "S4": 2257,
+   "S5": 12,
+   "S6": 5
+  },
+  "host_log_markers": {},
+  "annotated_user_agents": {
+   "curl/8.14.1": 10
+  }
+ },
+ {
+  "group": "ai_agent",
+  "scenario": "2026-10-13-jade-puffer-replay",
+  "n_annotated_requests": 280,
+  "n_network_rows": 100,
+  "n_host_rows": 180,
+  "n_techniques": 8,
+  "techniques": {
+   "TA0002": {
+    "count": 40,
+    "name": "Execution"
+   },
+   "TA0003": {
+    "count": 31,
+    "name": "Persistence"
+   },
+   "TA0005": {
+    "count": 16,
+    "name": "Defense Evasion"
+   },
+   "TA0006": {
+    "count": 3,
+    "name": "Credential Access"
+   },
+   "TA0007": {
+    "count": 104,
+    "name": "Discovery"
+   },
+   "TA0009": {
+    "count": 26,
+    "name": "Collection"
+   },
+   "TA0040": {
+    "count": 14,
+    "name": "Exfiltration Over C2 Channel"
+   },
+   "TA0043": {
+    "count": 25,
+    "name": "Reconnaissance"
+   }
+  },
+  "n_storyline_steps": 8,
+  "storyline_step_sizes": {
+   "S1": 25,
+   "S2": 106,
+   "S3": 45,
+   "S4": 22,
+   "S5": 14,
+   "S6": 31,
+   "S7": 16,
+   "S8": 21
+  },
+  "host_log_markers": {
+   "EXECVE": 54
+  },
+  "annotated_user_agents": {
+   "curl/8.21.0": 20,
+   "JADEPUFFER-RCE/1.0": 4,
+   "JADEPUFFER/1.0": 1
+  }
+ },
+ {
+  "group": "apt",
+  "scenario": "2023-04-07-muddywater",
+  "n_annotated_requests": 40,
+  "n_network_rows": 0,
+  "n_host_rows": 40,
+  "n_techniques": 5,
+  "techniques": {
+   "TA0002": {
+    "count": 6,
+    "name": "Execution"
+   },
+   "TA0006": {
+    "count": 6,
+    "name": "Credential Access"
+   },
+   "TA0008": {
+    "count": 6,
+    "name": "Lateral Movement"
+   },
+   "TA0011": {
+    "count": 15,
+    "name": "Command and Control"
+   },
+   "TA0040": {
+    "count": 7,
+    "name": "Exfiltration Over C2 Channel"
+   }
+  },
+  "n_storyline_steps": 5,
+  "storyline_step_sizes": {
+   "S1": 6,
+   "S2": 15,
+   "S3": 6,
+   "S4": 6,
+   "S5": 7
+  },
+  "host_log_markers": {},
+  "annotated_user_agents": {}
+ },
+ {
+  "group": "apt",
+  "scenario": "2024-05-30-apt28",
+  "n_annotated_requests": 27,
+  "n_network_rows": 0,
+  "n_host_rows": 27,
+  "n_techniques": 2,
+  "techniques": {
+   "TA0002": {
+    "count": 27,
+    "name": "Execution"
+   },
+   "TA0005": {
+    "count": 2,
+    "name": "Defense Evasion"
+   }
+  },
+  "n_storyline_steps": 10,
+  "storyline_step_sizes": {
+   "S1": 2,
+   "S10": 3,
+   "S2": 4,
+   "S3": 2,
+   "S4": 3,
+   "S5": 2,
+   "S6": 2,
+   "S7": 3,
+   "S8": 3,
+   "S9": 3
+  },
+  "host_log_markers": {},
+  "annotated_user_agents": {}
+ },
+ {
+  "group": "apt",
+  "scenario": "2024-08-26-apt-q-12",
+  "n_annotated_requests": 157,
+  "n_network_rows": 0,
+  "n_host_rows": 157,
+  "n_techniques": 5,
+  "techniques": {
+   "TA0001": {
+    "count": 5,
+    "name": "Initial Access"
+   },
+   "TA0005": {
+    "count": 6,
+    "name": "Defense Evasion"
+   },
+   "TA0006": {
+    "count": 8,
+    "name": "Credential Access"
+   },
+   "TA0009": {
+    "count": 8,
+    "name": "Collection"
+   },
+   "TA0011": {
+    "count": 138,
+    "name": "Command and Control"
+   }
+  },
+  "n_storyline_steps": 7,
+  "storyline_step_sizes": {
+   "S1": 6,
+   "S2": 5,
+   "S3": 11,
+   "S4": 11,
+   "S5": 116,
+   "S6": 5,
+   "S7": 3
+  },
+  "host_log_markers": {},
+  "annotated_user_agents": {}
+ },
+ {
+  "group": "apt",
+  "scenario": "2024-11-26-apt-c-48-cnc-v2",
+  "n_annotated_requests": 42,
+  "n_network_rows": 0,
+  "n_host_rows": 42,
+  "n_techniques": 4,
+  "techniques": {
+   "TA0001": {
+    "count": 5,
+    "name": "Initial Access"
+   },
+   "TA0002": {
+    "count": 9,
+    "name": "Execution"
+   },
+   "TA0005": {
+    "count": 6,
+    "name": "Defense Evasion"
+   },
+   "TA0011": {
+    "count": 22,
+    "name": "Command and Control"
+   }
+  },
+  "n_storyline_steps": 6,
+  "storyline_step_sizes": {
+   "S1": 5,
+   "S2": 2,
+   "S3": 7,
+   "S4": 11,
+   "S5": 6,
+   "S6": 11
+  },
+  "host_log_markers": {},
+  "annotated_user_agents": {}
+ },
+ {
+  "group": "apt",
+  "scenario": "2025-06-24-apt-q-14",
+  "n_annotated_requests": 279,
+  "n_network_rows": 0,
+  "n_host_rows": 279,
+  "n_techniques": 6,
+  "techniques": {
+   "TA0001": {
+    "count": 7,
+    "name": "Initial Access"
+   },
+   "TA0002": {
+    "count": 6,
+    "name": "Execution"
+   },
+   "TA0003": {
+    "count": 6,
+    "name": "Persistence"
+   },
+   "TA0004": {
+    "count": 6,
+    "name": "Privilege Escalation"
+   },
+   "TA0005": {
+    "count": 9,
+    "name": "Defense Evasion"
+   },
+   "TA0011": {
+    "count": 257,
+    "name": "Command and Control"
+   }
+  },
+  "n_storyline_steps": 6,
+  "storyline_step_sizes": {
+   "S1": 7,
+   "S2": 2,
+   "S3": 7,
+   "S4": 6,
+   "S5": 246,
+   "S6": 11
+  },
+  "host_log_markers": {},
+  "annotated_user_agents": {}
+ }
+]

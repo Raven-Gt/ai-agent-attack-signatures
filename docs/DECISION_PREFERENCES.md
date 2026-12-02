@@ -86,6 +86,70 @@ The consequence is a three-layer picture that the rest of the project depends on
 Point 3 is measured directly in `docs/RESULTS.md`: in one AutoPT reconnaissance run, 7 of
 182,700 requests carried the framework's identifier, and 182,693 were generic `ffuf`.
 
+## The labelled benchmark corpus: AI agents against real intrusions
+
+A second corpus, with request-level annotations, makes the comparison direct. Ten scenarios, all
+with the same annotation schema - an ATT&CK technique per annotated request, and a storyline:
+
+```
+label.json      ta_physical_ids  {TA0043: [request ids...], ...}
+                storyline_attack_steps {S1: [...], S2: [...]}
+id_index.json   request id -> {file, global line number}
+```
+
+Five scenarios are AI-driven (an agent was pointed at a lab network, and the endpoint's own
+logs recorded what it asked for), and five are real intrusion campaigns replayed against the
+same instrumented lab. Reconstruction is reproducible:
+`python -m research.analysis.benchmark_profiles --root <corpus>`.
+
+### Which techniques each family uses
+
+| ATT&CK technique | AI-driven scenarios | Traditional APT scenarios |
+|---|---:|---:|
+| Collection (TA0009) | **5 / 5** | 1 / 5 |
+| Discovery (TA0007) | **5 / 5** | 0 / 5 |
+| Reconnaissance (TA0043) | 2 / 5 | 0 / 5 |
+| Exfiltration (TA0010) | 2 / 5 | 0 / 5 |
+| Execution (TA0002) | 2 / 5 | 4 / 5 |
+| Initial Access (TA0001) | 2 / 5 | 3 / 5 |
+| Defense Evasion (TA0005) | 1 / 5 | **4 / 5** |
+| Command and Control (TA0011) | 1 / 5 | **4 / 5** |
+| Lateral Movement (TA0008) | 0 / 5 | 1 / 5 |
+| Privilege Escalation (TA0004) | 0 / 5 | 1 / 5 |
+
+**This is the decision preference, stated as a difference.** Every AI-driven scenario performs
+discovery and collection; no real intrusion scenario in the corpus does, and the traditional
+campaigns are dominated by command and control and defence evasion instead.
+
+The shape of the two families is different in the same way:
+
+| | AI-driven | Traditional APT |
+|---|---:|---:|
+| Techniques used (median) | 5 | 5 |
+| Storyline steps (median) | 6 | 6 |
+| Annotated requests (median) | 390 | 42 |
+| **Steps with a recorded decision** | **221 markers** | **0** |
+
+**The last row is the one that matters for detection.** The AI-driven scenarios leave the
+decision itself in the endpoint logs - `TASKING-REQUEST`, `EXFIL-HTTP-RECV`, `EXFIL-XOR-DECRYPT`,
+`DECRYPT` - while the replayed intrusions leave nothing of the kind. An agent's choices are
+auditable; an intruder's are not. That asymmetry is why AI-agent traffic is the tractable
+half of this problem.
+
+### What the agent chose to look like
+
+The annotated network rows of the AI-driven scenarios carry a browser User-Agent:
+
+```
+Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0
+```
+
+on a request that uploads a web shell (`POST /slpw/up.php`). **The agent was running the
+scanner in a browser-impersonating mode**, which is exactly the failure mode the tiering
+criterion was built to survive: a signature that matches on the User-Agent of a framework will
+not fire against an agent that chose to look like Firefox. The protocol-level evidence does
+still fire.
+
 ## What this means for detection
 
 | Layer | What it can do | What it cannot do |
