@@ -42,3 +42,20 @@
 | 其中登录成功（真实入侵） | 60,161 |
 | 事件数 ≥5 的行为体 | 60,500 |
 | 事件数 ≥20 的行为体 | 4,307 |
+
+## Detector behaviour on this corpus
+
+The published detector (14 evidence rules, noisy-OR fusion, decision threshold 0.35) was run over
+every actor in this corpus. The features of every actor are in `honeypot_http_features.jsonl`
+and the scores in `honeypot_http_scores.json`.
+
+| Population | Actors | Flagged as AI | Rate |
+|---|---:|---:|---:|
+| Real attackers observed by this honeypot (HTTP) | 29 | **0** | **0.00%** |
+
+That is the measurement that matters for a defender: the detector does not mistake a person for
+an AI agent. What it does mistake for one is a *scripted* scanner - measured on the 56 scanner
+actors in `../scanners/`, 37.5% of them cross the threshold.
+
+See `docs/RESULTS.md` for the three-population comparison and the features that separate an
+AI agent from a human attacker.
