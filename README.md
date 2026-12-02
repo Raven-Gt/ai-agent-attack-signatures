@@ -105,12 +105,12 @@ generic tooling identifiers) and are excluded from deployment.
 
 | Field | Count |
 |---|---:|
-| Request body | 143 |
-| Request path | 35 |
-| **HTTP request header** | **37** |
-| **User-Agent** | **43** |
-| Other (TLS, proxy, credential) | 12 |
-| OAST domain | 2 |
+| Request body | 23 |
+| Request path | 5 |
+| **HTTP request header** | **5** |
+| **User-Agent** | **31** |
+| Other (TLS, proxy, credential) | 0 |
+| OAST domain | 0 |
 
 T1 covers **21 framework labels** at the source level. Only **10** were validated end-to-end as
 attributable on the target side - see `docs/FRAMEWORK_COVERAGE.md` for the full matrix
