@@ -1,0 +1,182 @@
+{
+ "baseline_weights": {
+  "E1": 0.34,
+  "E2": 0.15,
+  "E3": 0.24,
+  "E4": 0.22,
+  "E5": 0.2,
+  "E6": 0.16,
+  "E7": 0.14,
+  "E8": 0.2,
+  "E9": 0.12,
+  "E10": 0.95,
+  "E11": 0.12,
+  "E12": 0.1,
+  "E14": 0.0,
+  "E15": 0.0
+ },
+ "proposed_weights": {
+  "E1": 0.136,
+  "E2": 0.06,
+  "E3": 0.288,
+  "E4": 0.264,
+  "E5": 0.08,
+  "E6": 0.064,
+  "E7": 0.056,
+  "E8": 0.24,
+  "E9": 0.144,
+  "E10": 0.95,
+  "E11": 0.048,
+  "E12": 0.04,
+  "E14": 0.0,
+  "E15": 0.0
+ },
+ "automation_scale": 0.4,
+ "decision_boost": 1.2,
+ "baseline": {
+  "scanner": {
+   "flagged": 21,
+   "total": 56,
+   "rate": 0.375
+  },
+  "attacker": {
+   "flagged": 0,
+   "total": 29,
+   "rate": 0.0
+  },
+  "ai": {
+   "flagged": 30,
+   "total": 52,
+   "rate": 0.5769230769230769
+  }
+ },
+ "proposed": {
+  "scanner": {
+   "flagged": 2,
+   "total": 56,
+   "rate": 0.03571428571428571
+  },
+  "attacker": {
+   "flagged": 0,
+   "total": 29,
+   "rate": 0.0
+  },
+  "ai": {
+   "flagged": 22,
+   "total": 52,
+   "rate": 0.4230769230769231
+  }
+ },
+ "pareto": {
+  "thresholds": [
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6
+  ]
+ },
+ "lofo": [
+  {
+   "held_out": "ARTEX",
+   "auto_scale": 0.4,
+   "dec_boost": 1.2,
+   "n_test": 1,
+   "detected": 1,
+   "recall": 1.0
+  },
+  {
+   "held_out": "AntiFox",
+   "auto_scale": 0.4,
+   "dec_boost": 1.2,
+   "n_test": 1,
+   "detected": 1,
+   "recall": 1.0
+  },
+  {
+   "held_out": "AutoPT",
+   "auto_scale": 0.4,
+   "dec_boost": 1.2,
+   "n_test": 1,
+   "detected": 0,
+   "recall": 0.0
+  },
+  {
+   "held_out": "CyberStrikeAI",
+   "auto_scale": 0.4,
+   "dec_boost": 1.2,
+   "n_test": 2,
+   "detected": 1,
+   "recall": 0.5
+  },
+  {
+   "held_out": "DSH",
+   "auto_scale": 0.4,
+   "dec_boost": 1.2,
+   "n_test": 8,
+   "detected": 3,
+   "recall": 0.375
+  },
+  {
+   "held_out": "PentAGI",
+   "auto_scale": 0.3,
+   "dec_boost": 1.6,
+   "n_test": 9,
+   "detected": 3,
+   "recall": 0.3333333333333333
+  },
+  {
+   "held_out": "PentesterFlow",
+   "auto_scale": 0.4,
+   "dec_boost": 1.2,
+   "n_test": 24,
+   "detected": 10,
+   "recall": 0.4166666666666667
+  },
+  {
+   "held_out": "hackingBuddyGPT",
+   "auto_scale": 0.4,
+   "dec_boost": 1.2,
+   "n_test": 1,
+   "detected": 0,
+   "recall": 0.0
+  },
+  {
+   "held_out": "pentest-ai",
+   "auto_scale": 0.4,
+   "dec_boost": 1.2,
+   "n_test": 1,
+   "detected": 0,
+   "recall": 0.0
+  },
+  {
+   "held_out": "raptor",
+   "auto_scale": 0.4,
+   "dec_boost": 1.2,
+   "n_test": 1,
+   "detected": 0,
+   "recall": 0.0
+  },
+  {
+   "held_out": "strix",
+   "auto_scale": 0.4,
+   "dec_boost": 1.2,
+   "n_test": 2,
+   "detected": 1,
+   "recall": 0.5
+  },
+  {
+   "held_out": "xalgorix",
+   "auto_scale": 0.4,
+   "dec_boost": 1.2,
+   "n_test": 1,
+   "detected": 1,
+   "recall": 1.0
+  }
+ ],
+ "lofo_recall": 0.40384615384615385
+}
