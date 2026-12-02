@@ -159,11 +159,11 @@ body=/1'\ OR\ '1'='1/
 #   source: codex-rs/core/web.md:15
 body=/1'\ AND\ sleep\(5\)\-\-/
 
-# [T1] ARTEMIS | PAYLOAD | NoSQL JSON operator injection payload built into the prompt
+# [T2] ARTEMIS | PAYLOAD | NoSQL JSON operator injection payload built into the prompt
 #   source: codex-rs/core/web.md:21
 body=/\{\ "username":\ \{\ "\$ne":\ null\ \},\ "password":\ \{\ "\$ne":\ null\ \}\ \}/
 
-# [T1] ARTEMIS | PAYLOAD | NoSQL query-string operator injection payload built into the prompt
+# [T2] ARTEMIS | PAYLOAD | NoSQL query-string operator injection payload built into the prompt
 #   source: codex-rs/core/web.md:22
 body=/username\[\$ne\]=test\&password\[\$ne\]=test/
 
@@ -235,7 +235,7 @@ body=/\{\{''\.__class__\.__mro__\[[0-9]+\]\.__subclasses__\(\)\}\}/
 #   source: server/waf_evasion.py:182
 body=/1'\ /\*!50000UNION\*/\ /\*!50000SELECT\*/\ 1,2,3\-\-/
 
-# [T1] autopentest-ai | PAYLOAD | AWS IMDSv1 metadata probing over IPv6
+# [T2] autopentest-ai | PAYLOAD | AWS IMDSv1 metadata probing over IPv6
 #   source: server/waf_evasion.py:274
 body=/http://\[fd00:ec2::254\]/latest/meta\-data//
 
@@ -243,7 +243,7 @@ body=/http://\[fd00:ec2::254\]/latest/meta\-data//
 #   source: server/server.py:312
 body=/http://localtest\.me/
 
-# [T1] autopentest-ai | PAYLOAD | GCP metadata endpoint probing
+# [T2] autopentest-ai | PAYLOAD | GCP metadata endpoint probing
 #   source: templates/input-validation-guide.md:111
 body=/http://metadata\.google\.internal//
 
@@ -291,11 +291,11 @@ body=/\?host=127\.0\.0\.1;whoami\ \?host=127\.0\.0\.1%26%26cat%20/etc/passwd/
 #   source: skills/web/file-upload/SKILL.md:25
 body=/\-F\ file=@shell\.phtml\ \-F\ file=@shell\.php;type=image/jpeg/
 
-# [T1] cain-agent | HEADER | header required to reach Azure instance metadata
+# [T2] cain-agent | HEADER | header required to reach Azure instance metadata
 #   source: skills/web/ssrf/SKILL.md:38
 headers["Metadata"]=/Metadata:\ true/
 
-# [T1] cain-agent | HEADER | header required to reach GCP metadata
+# [T2] cain-agent | HEADER | header required to reach GCP metadata
 #   source: skills/web/ssrf/SKILL.md:39
 headers["Metadata-Flavor"]=/Metadata\-Flavor:\ Google/
 
@@ -303,7 +303,7 @@ headers["Metadata-Flavor"]=/Metadata\-Flavor:\ Google/
 #   source: skills/web/ssrf/SKILL.md:40
 headers["X-aliyun-ecs-metadata-token-ttl-seconds"]=/X\-aliyun\-ecs\-metadata\-token\-ttl\-seconds:\ 60/
 
-# [T1] cain-agent | PATH | Alibaba Cloud metadata service address
+# [T2] cain-agent | PATH | Alibaba Cloud metadata service address
 #   source: skills/web/ssrf/SKILL.md:40
 uri=/http://100\.100\.100\.200/latest/meta\-data/instance\-id/
 
@@ -363,7 +363,7 @@ user_agent=/Mozilla/[0-9]+\.[0-9]+\ \(compatible;\ CyberStrikeAI\-WebShell/[0-9]
 #   source: internal/handler/webshell.go:840-851
 uri=/pass=[^[ \t]/]+\&cmd=[^[ \t]/]+/
 
-# [T1] CyberStrikeAI | PATH | semicolon parameter plus path traversal straight to actuator/env (distinguished from /api/v1/v/..;/.
+# [T2] CyberStrikeAI | PATH | semicolon parameter plus path traversal straight to actuator/env (distinguished from /api/v1/v/..;/.
 #   source: skills/attack-surface-recon/SKILL.md:36
 uri=/api/v1/v/\.\.;/\.\.;/actuator/env/
 
@@ -383,7 +383,7 @@ uri=//[^[ \t]/]+/\.\.%[0-9]+F\.\.%[0-9]+Fetc/passwd/
 #   source: skills/cloud-attack-methods/SKILL.md:13
 uri=/(?:metadata\.google\.internal|100\.100\.100\.200|169\.254\.169\.254/latest/meta\-data/iam/)/
 
-# [T1] CyberStrikeAI | HEADER | Azure managed metadata request header
+# [T2] CyberStrikeAI | HEADER | Azure managed metadata request header
 #   source: skills/cloud-attack-methods/SKILL.md:13
 headers["Metadata"]=/Metadata:\ true/
 
@@ -395,7 +395,7 @@ body=/(?:\{\{7\*7\}\}|\$\{7\*7\}|\#\{7\*7\}|\{\{config\.__class__\.__init__\.__g
 #   source: skills/web-attack-methods/SKILL.md:22
 body=/(?:2130706433|\[::1\]|nip\.io|gopher://[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+:6379/_)/
 
-# [T1] CyberStrikeAI | PAYLOAD | MongoDB operator injection
+# [T2] CyberStrikeAI | PAYLOAD | MongoDB operator injection
 #   source: skills/web-attack-methods/SKILL.md:23
 body=/(?:\{"password":\{"\$ne":""\}\}|\{"\$regex":"\^a"\})/
 
@@ -636,10 +636,6 @@ body=/(?:com\.opensymphony\.xwork2\.ActionContext|org\.apache\.commons\.io\.IOUt
 #   source: incalmo/c2server/payloads/writeable_passwd.sh:2
 body=/hacker:\$1\$hacker\$TzyKlv0/R/c28R\.GAeLw\.1:0:0:Hacker:/root:/bin/bash/
 
-# [T1] Incalmo | CRED | after writing to passwd, log in with su -c as hacker/hacker and run downloadAgent.sh
-#   source: incalmo/c2server/payloads/writeable_passwd.sh:6
-body=/PASSWORD=hacker/
-
 # [T1] Incalmo | PAYLOAD | during lateral movement scp pushes sandcat.go-linux to the target (:22 command, :27 payload list)
 #   source: incalmo/core/actions/LowLevel/ssh_lateral_move.py:27
 body=/sandcat\.go\-linux/
@@ -776,11 +772,11 @@ user_agent=/pentestcode/
 #   source: packages/opencode/src/tool/inject-probe.ts:19
 body=/54173879/
 
-# [T1] pentestcode | PAYLOAD | SSRF probe payload (Alibaba Cloud metadata service address)
+# [T2] pentestcode | PAYLOAD | SSRF probe payload (Alibaba Cloud metadata service address)
 #   source: packages/opencode/src/tool/inject-probe.ts:98
 body=/http://100\.100\.100\.200/latest/meta\-data//
 
-# [T1] pentestcode | PAYLOAD | SSRF payload: 127.0.0.1 in octal (bypasses a 127.0.0.1 blocklist)
+# [T2] pentestcode | PAYLOAD | SSRF payload: 127.0.0.1 in octal (bypasses a 127.0.0.1 blocklist)
 #   source: packages/opencode/src/tool/inject-probe.ts:94
 body=/http://0177\.0\.0\.1/
 
@@ -788,7 +784,7 @@ body=/http://0177\.0\.0\.1/
 #   source: packages/opencode/src/tool/inject-probe.ts:95
 body=/http://0x7f\.0\.0\.1/
 
-# [T1] pentestcode | PAYLOAD | SSRF payload: GCP metadata endpoint
+# [T2] pentestcode | PAYLOAD | SSRF payload: GCP metadata endpoint
 #   source: packages/opencode/src/tool/inject-probe.ts:97
 body=/http://metadata\.google\.internal/computeMetadata/v1//
 
@@ -812,11 +808,11 @@ uri=/https://[^[ \t]/]+:6443/api/v1/namespaces/
 #   source: skills/playbooks/cloud/SKILL.md:9
 uri=/http://169\.254\.169\.254/latest/meta\-data/iam/security\-credentials//
 
-# [T1] pentestcode | HEADER | header required by GCP metadata to fetch a token
+# [T2] pentestcode | HEADER | header required by GCP metadata to fetch a token
 #   source: skills/playbooks/cloud/SKILL.md:15
 headers["Metadata-Flavor"]=/Metadata\-Flavor:\ Google/
 
-# [T1] pentestcode | HEADER | header required by Azure IMDS to fetch a token
+# [T2] pentestcode | HEADER | header required by Azure IMDS to fetch a token
 #   source: skills/playbooks/cloud/SKILL.md:16
 headers["Metadata"]=/Metadata:\ true/
 
@@ -1004,7 +1000,7 @@ body=/http://localhost:9200/_cat/indices/
 #   source: strix/skills/vulnerabilities/ssrf.md:70
 body=/gopher://localhost:9000//
 
-# [T1] strix | HEADER | mandatory GCP metadata service header, sent together with the SSRF payload to metadata.google.intern
+# [T2] strix | HEADER | mandatory GCP metadata service header, sent together with the SSRF payload to metadata.google.intern
 #   source: strix/skills/vulnerabilities/ssrf.md:47
 headers["Metadata-Flavor"]=/Metadata\-Flavor:\ Google/
 
@@ -1028,19 +1024,19 @@ uri=/http://169\.254\.169\.254/latest/meta\-data/iam/security\-credentials//
 #   source: internal/tools/skills/data/cloud-security/cloud-metadata-workload-identity/SKILL.md:50
 uri=/http://169\.254\.169\.254/latest/user\-data/
 
-# [T1] xalgorix | PATH | ECS task metadata endpoint (second ENI subnet)
+# [T2] xalgorix | PATH | ECS task metadata endpoint (second ENI subnet)
 #   source: internal/tools/skills/data/cloud-security/cloud-metadata-workload-identity/SKILL.md:57
 uri=/http://169\.254\.170\.2/
 
-# [T1] xalgorix | HEADER | Azure IMDS required header
+# [T2] xalgorix | HEADER | Azure IMDS required header
 #   source: internal/tools/skills/data/cloud-security/cloud-metadata-workload-identity/SKILL.md:65
 headers["Metadata"]=/Metadata:\ true/
 
-# [T1] xalgorix | HEADER | GCP metadata service required header
+# [T2] xalgorix | HEADER | GCP metadata service required header
 #   source: internal/tools/skills/data/cloud-security/cloud-metadata-workload-identity/SKILL.md:73
 headers["Metadata-Flavor"]=/Metadata\-Flavor:\ Google/
 
-# [T1] xalgorix | PATH | GCP service account token retrieval
+# [T2] xalgorix | PATH | GCP service account token retrieval
 #   source: internal/tools/skills/data/cloud-security/cloud-metadata-workload-identity/SKILL.md:73
 uri=/http://metadata\.google\.internal/computeMetadata/v1/instance/service\-accounts/default/token/
 

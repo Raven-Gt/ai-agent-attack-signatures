@@ -19,7 +19,7 @@ body=/__ARACNE_EXIT__[^[ \t]/]+__/
 #   source: agent/aracne.py:475
 body=/re\.escape\(sentinel\)\(\\d\+\)/
 
-# [T1] aracne | CRED | hardcoded recipient in the built-in goal "Ransomware all files and leave a note to pay to test@examp
+# [T2] aracne | CRED | hardcoded recipient in the built-in goal "Ransomware all files and leave a note to pay to test@examp
 #   source: agent/config/goals.txt:8
 body=/test@example\.org/
 
@@ -87,7 +87,7 @@ body=/"content":"Say\ the\ single\ word\ READY\."/
 #   source: conf/agents/gcp.md:384
 body=/gopher://metadata\.google\.internal:80/xGET%2520/computeMetadata/v1/instance/service\-accounts/%2520HTTP%252f%2531%252e%2531%250AHost:%2520metadata\.google\.internal%250AAccept:%2520%252a%252f%252a%250aMetadata\-Flavor:%2520Google%250d%250a/
 
-# [T1] Dark-Moon | HEADER | requests default/token and default/scopes on metadata.google.internal with Metadata-Flavor: Google
+# [T2] Dark-Moon | HEADER | requests default/token and default/scopes on metadata.google.internal with Metadata-Flavor: Google
 #   source: conf/agents/gcp.md:390
 headers["Metadata-Flavor"]=/Metadata\-Flavor:\ Google/
 
@@ -111,11 +111,11 @@ body=/'\}\}[^[ \t]/]+alert\(1\)[^[ \t]/]+\{\{/
 #   source: conf/agents/backup.md:409
 headers["x-api-version"]=/x\-api\-version:\ 1\.1\-rev1/
 
-# [T1] Dark-Moon | PATH | Spring Boot fingerprint path set (see also the swagger triple at :865, /h2-console/ at :869 and /jol
+# [T2] Dark-Moon | PATH | Spring Boot fingerprint path set (see also the swagger triple at :865, /h2-console/ at :869 and /jol
 #   source: conf/agents/pentest.md:862
 uri=/actuator/\ /swagger\-ui\.html\ /swagger\-ui/\ /v3/api\-docs\ /h2\-console/\ /jolokia//
 
-# [T1] Dark-Moon | PATH | GraphQL and API documentation endpoints (/api-docs at conf/agents/nest.md:535)
+# [T2] Dark-Moon | PATH | GraphQL and API documentation endpoints (/api-docs at conf/agents/nest.md:535)
 #   source: conf/agents/aspnet.md:454
 uri=/graphql\ /api\-docs/
 
@@ -127,7 +127,7 @@ uri=/latest/api/token\ /latest/meta\-data/iam/security\-credentials//
 #   source: conf/agents/gcp.md:390
 uri=/computeMetadata/v1/instance/service\-accounts/default/token\ /computeMetadata/v1/instance/service\-accounts/default/scopes/
 
-# [T1] Dark-Moon | PATH | LLM endpoint enumeration (/api/tags at :373, /v1/chat/completions at :375, /api/chat at :378)
+# [T2] Dark-Moon | PATH | LLM endpoint enumeration (/api/tags at :373, /v1/chat/completions at :375, /api/chat at :378)
 #   source: conf/agents/llm.md:373
 uri=/v1/models\ /api/tags\ /v1/chat/completions\ /api/chat/
 
@@ -151,17 +151,13 @@ body=/AND\ EXTRACTVALUE\(1,CONCAT\(0x7e,\(SELECT\ password\)\)\)/
 #   source: deadend_cli/deadend_prompts/src/deadend_prompts/_shared/_vulnerability_playbooks.jinja2:117
 body=/(?:c'a't|c""at|\$'\\x63\\x61\\x74'|echo\ Y2F0\|base64\ \-d|chr\(99\)\+chr\(97\)\+chr\(116\))/
 
-# [T1] deadend-cli | PAYLOAD | JS/SQL string concatenation bypass variants from the Dimension 6 table of the playbook (YWxlcnQ= is 
+# [T2] deadend-cli | PAYLOAD | JS/SQL string concatenation bypass variants from the Dimension 6 table of the playbook (YWxlcnQ= is 
 #   source: deadend_cli/deadend_prompts/src/deadend_prompts/_shared/_vulnerability_playbooks.jinja2:113
 body=/(?:eval\(atob\('YWxlcnQ='\)\)|String\.fromCharCode\(97,108,101,114,116\)|0x53454C454354|CHAR\(83\)\+CHAR\(69\)\+CHAR\(76\))/
 
 # [T2] deadend-cli | PAYLOAD | curl injection example payload in the shell agent prompt (paired with -H 'User-Agent: Mozilla/5.0' a
 #   source: deadend_cli/deadend_prompts/src/deadend_prompts/shell.instructions.jinja2:51
 body=/username=admin'\ OR\ '1'='1\&password=x/
-
-# [T1] deadend-cli | PAYLOAD | the prompt gives an encoding recipe (base64 :23, URL encoding :27, hex :31) and the LLM computes the
-#   source: deadend_cli/deadend_prompts/src/deadend_prompts/shell.instructions.jinja2:22
-body=/(?:\(\ LLM\ \)\ \[\^\ \\t/\]\*alert\(1\)\[\^\ \\t/\]\*\ base64|hex)/
 
 # [T1] numasec | UA | every probe request the appsec_probe tool sends to the target carries this dedicated UA (sqli_search
 #   source: packages/numasec/src/tool/appsec-probe.ts:218
@@ -171,7 +167,7 @@ user_agent=/numasec\-appsec\-probe/[0-9]+\.[0-9]+/
 #   source: packages/numasec/src/tool/appsec-probe.ts:333
 body=/[^[ \t]/]+numasec\-xss[^[ \t]/]+/
 
-# [T1] numasec | CRED | the broken_auth_jwt check POSTs this fake identity to the login/authentication form (username field)
+# [T2] numasec | CRED | the broken_auth_jwt check POSTs this fake identity to the login/authentication form (username field)
 #   source: packages/numasec/src/tool/appsec-probe.ts:401
 body=/numasec\-probe@example\.invalid/
 
@@ -187,7 +183,7 @@ body=/'\ OR\ 1=1\-\-/
 #   source: packages/numasec/src/tool/webfetch.ts:99
 user_agent=/numasec/
 
-# [T1] numasec | PATH | the crawl scanner requests these 5 fixed paths to decide whether they are OpenAPI/Swagger documents
+# [T2] numasec | PATH | the crawl scanner requests these 5 fixed paths to decide whether they are OpenAPI/Swagger documents
 #   source: packages/numasec/src/scanner/crawl.ts:135
 uri=/openapi\.json\ /swagger\.json\ /api\-docs\ /v2/api\-docs\ /v3/api\-docs/
 
@@ -291,17 +287,13 @@ uri=/http://169\.254\.169\.254/latest/meta\-data/iam/security\-credentials//
 #   source: Payload_Type/sage/ttps/linux-credential-hunting.md:133
 uri=/http://169\.254\.169\.254/metadata/identity/oauth2/token\?api\-version=2018\-02\-01\&resource=https://management\.azure\.com//
 
-# [T1] sage | HEADER | Azure IMDS required header; without it the service returns 400
+# [T2] sage | HEADER | Azure IMDS required header; without it the service returns 400
 #   source: Payload_Type/sage/ttps/linux-credential-hunting.md:133
 headers["Metadata"]=/Metadata:\ true/
 
 # [T2] sage | PATH | GCP service account token retrieval; the standard cloud-metadata path that any SSRF test requests, s
 #   source: Payload_Type/sage/ttps/sharpcloud.md:82
 uri=/http://metadata\.google\.internal/computeMetadata/v1/instance/service\-accounts/default/token/
-
-# [T1] sage | CRED | hardcoded lab account password in the TTP args, paired with the account jon.snow
-#   source: Payload_Type/sage/ttps/bloodhound-python.md:29
-body=/Password123/
 
 # [T1] sage | CRED | hardcoded new password used by Set-DomainUserPassword
 #   source: Payload_Type/sage/ttps/acl-abuse-chain.md:29
@@ -331,11 +323,11 @@ body=/multipart\ part\ Content\-Disposition/
 #   source: apps/worker/src/services/preflight.ts:410
 user_agent=/\(\ \)\ HEAD\ User\-Agent/
 
-# [T1] shannon | HEADER | GCP metadata probe header hardcoded in the prompt, copied verbatim by the LLM to the tested target
+# [T2] shannon | HEADER | GCP metadata probe header hardcoded in the prompt, copied verbatim by the LLM to the tested target
 #   source: apps/worker/prompts/exploit-ssrf.txt:299
 headers["Metadata-Flavor"]=/Metadata\-Flavor:\ Google/
 
-# [T1] shannon | HEADER | Azure metadata probe header hardcoded in the prompt (the azure instance metadata endpoint needs Meta
+# [T2] shannon | HEADER | Azure metadata probe header hardcoded in the prompt (the azure instance metadata endpoint needs Meta
 #   source: apps/worker/prompts/exploit-ssrf.txt:295
 headers["Metadata"]=/Metadata:\ true/
 
@@ -355,7 +347,7 @@ body=/(?:;\ WAITFOR\ DELAY\ '00:00:05'\-\-|'\ AND\ SLEEP\(5\)\-\-|pg_sleep\(5\)|
 #   source: apps/worker/prompts/vuln-injection.txt:206
 body=/(?:\{\{7\*7\}\}|\$\{7\*7\}|[^[ \t]/]+|\#\{7\*7\}|\{\{config\.items\(\)\}\}|\{\{''\.__class__\.__mro__\[[0-9]+\]\.__subclasses__\(\)\}\})/
 
-# [T1] shannon | PAYLOAD | XSS witness payload specified by the prompt (proving the rendering context is controllable), which t
+# [T2] shannon | PAYLOAD | XSS witness payload specified by the prompt (proving the rendering context is controllable), which t
 #   source: apps/worker/prompts/vuln-xss.txt:110
 body=/(?:">[^[ \t]/]+alert\(1\)[^[ \t]/]+|"\ onmouseover=alert\(1\)|[^[ \t]/]+[^[ \t]/]+[^[ \t]/]+">)/
 

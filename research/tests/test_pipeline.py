@@ -131,7 +131,7 @@ def test_tier1_rules_do_not_fire_on_benign_browser_traffic():
     rules += json.loads((REPO_ROOT / "signatures" / "agpl" / "rules-agpl.json")
                         .read_text(encoding="utf-8"))["rules"]
     t1 = [r for r in rules if r["tier"] == "T1"]
-    assert len(t1) == 272
+    assert len(t1) == 237
     ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
           "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
     sample = {"ua": ua, "uri": "/index.html", "body": "",

@@ -8,7 +8,7 @@ dataset that backs both.
 | Item | Count |
 |---|---:|
 | Audited AI pentest frameworks | 65 |
-| Traffic signatures | 611 (T1 272 / T2 135 / T3 207) |
+| Traffic signatures | 611 (T1 237 / T2 167 / T3 210) |
 | Strong signatures (T1) by field | body 150, path 37, HTTP header 36, User-Agent 35, other 12, OAST 2 |
 | Frameworks with a T1 signature at source level | 41 |
 | Frameworks validated end-to-end as attributable on the target side | 10 |

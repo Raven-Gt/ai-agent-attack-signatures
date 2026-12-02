@@ -258,7 +258,8 @@ def check_rule_validation_provenance(root):
             shipped += sum(1 for r in json.loads(open(fp, encoding="utf-8").read())["rules"]
                            if r.get("tier") == "T1")
     if shipped and d.get("tier1_rules") is not None and d["tier1_rules"] < shipped:
-        problems.append("rule_validation_stats covers %d tier-1 rules but the shipped set has %d"
+        problems.append("rule_validation_stats covers %d tier-1 rules but the shipped set has %d; "
+                        "re-run research/validation/scan_real_traffic.py against the published set"
                         % (d["tier1_rules"], shipped))
     return problems
 

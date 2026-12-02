@@ -13,7 +13,7 @@ It is written to be read before deploying anything from this repository.
 
 The tier-1 rules are, by construction, exact strings that appear in the framework's own HTTP
 requests: user agents, header names, path fragments, payload templates. Publishing them makes
-them public, and a public literal is a literal that can be changed. The 272 tier-1 rules cover
+them public, and a public literal is a literal that can be changed. The 237 tier-1 rules cover
 39 framework labels across 6 observable fields:
 
 | Field | Rules | What an adversary learns |

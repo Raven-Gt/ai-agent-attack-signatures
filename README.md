@@ -8,7 +8,7 @@
 
 > Paper: `docs/PAPER.md` (LaTeX source in `paper/`)
 
-**614 validated traffic signatures for AI-powered penetration-testing agents,
+**614 traffic signatures, 237 of them deployable for AI-powered penetration-testing agents,
 extracted from 65 audited frameworks.**
 
 They match **zero** rules across 9,905,794 real internet requests and 142,705 real WAF
@@ -56,8 +56,8 @@ This repository therefore ships **both** the signatures that hold up under real 
 
 | Path | Contents |
 |---|---|
-| `signatures/` | The MIT-licensed subset: 448 rules (T1 197 / T2 102 / T3 149) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the full metadata JSON |
-| `signatures/agpl/` | The copyleft-derived subset: 166 rules from AGPL/GPL upstream frameworks (T1 75), independently deployable, AGPL-3.0-or-later |
+| `signatures/` | The MIT-licensed subset: 448 rules (T1 176 / T2 122 / T3 150) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the full metadata JSON |
+| `signatures/agpl/` | The copyleft-derived subset: 166 rules from AGPL/GPL upstream frameworks (T1 61), independently deployable, AGPL-3.0-or-later |
 | `docs/` | Methodology, experiment protocol, results, framework coverage matrix, limitations, threat model, **deployment guide** |
 | `data/` | 15 AI-agent attack captures (211,547 requests, 12 frameworks), 6 scanner hard-negative captures (999 requests), pseudonymised feature vectors for 1,582 real attackers (103 features each), 15 aggregate tables, checksums, dataset card |
 | `research/` | Reproducible pipeline and evaluation code |
@@ -101,7 +101,7 @@ generic tooling identifiers) and are excluded from deployment.
 | False-positive rate on real attackers (1,582 actors) | **2.72%** (95% CI [2.02%, 3.64%]) |
 | False-positive rate on tool-driven scanner actors | **66.67%** (4 of 6 actors; sample is ffuf-dominated - see Limitations) |
 
-### Rule tier composition (T1 = 272 across both licensed subsets)
+### Rule tier composition (T1 = 237 across both licensed subsets)
 
 | Field | Count |
 |---|---:|
