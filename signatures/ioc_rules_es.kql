@@ -1171,3 +1171,19 @@ url.original : //nrsplt_baseline_404_check_9x7/
 # [T1] NeuroSploit | HEADER | CORS reflection probe: Origin header set to https://evil.neurosploit.test (contributed by the upstre
 #   source: neurosploit-rs/crates/harness/src/probe.rs:406
 http.request.headers.origin : /Origin:\ https://evil\.neurosploit\.test/
+
+# [T1] internet-census-mcp-scanner | PAYLOAD | MCP client identity carried in the initialize handshake; a target that never exposes an MCP endpoint
+#   source: observed in our own honeypot: 10 MCP initialize requests, 2026-11-21..2026-12-01, clientInfo.name=internet-cen
+http.request.body.content : /"clientInfo":\{"name":"internet\-census\-mcp\-scanner"/
+
+# [T1] mcp-fingerprint-probe | PAYLOAD | MCP client identity carried in the initialize handshake
+#   source: observed in our own honeypot: 4 MCP initialize requests, protocolVersion 2025-03-26
+http.request.body.content : /"clientInfo":\{"name":"mcp\-fingerprint\-probe"/
+
+# [T2] MCP | HEADER | MCP requires the client to accept both JSON and an event stream; ordinary business traffic does not 
+#   source: observed in our own honeypot: Accept header of every MCP initialize request
+http.request.headers.application/json, text/event_stream : /application/json,\ text/event\-stream/
+
+# [T2] MCP | PAYLOAD | MCP protocol version in an initialize request; version-scoped, so it decays when the protocol moves 
+#   source: observed in our own honeypot: MCP initialize protocolVersion field
+http.request.body.content : /"protocolVersion":"2025\-06\-18"/

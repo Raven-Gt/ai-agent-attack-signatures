@@ -1,0 +1,72 @@
+[
+ {
+  "id": "MCP-HDR-001",
+  "field": "header",
+  "pattern": "text/event-stream",
+  "match": "exact",
+  "note": "MCP handshake Accept header",
+  "status": "ok",
+  "hits": 0,
+  "N": 9905794,
+  "p_upper_95": 3.0285305751361273e-07,
+  "fields_searched": [
+   "Header"
+  ]
+ },
+ {
+  "id": "MCP-BODY-001",
+  "field": "body",
+  "pattern": "\"protocolVersion\":\"2025-06-18\"",
+  "match": "exact",
+  "note": "MCP initialize protocolVersion",
+  "status": "ok",
+  "hits": 0,
+  "N": 9905794,
+  "p_upper_95": 3.0285305751361273e-07,
+  "fields_searched": [
+   "Body"
+  ]
+ },
+ {
+  "id": "MCP-BODY-002",
+  "field": "body",
+  "pattern": "\"clientInfo\":{\"name\":\"internet-census-mcp-scanner\"",
+  "match": "exact",
+  "note": "internet-census client identity",
+  "status": "ok",
+  "hits": 0,
+  "N": 9905794,
+  "p_upper_95": 3.0285305751361273e-07,
+  "fields_searched": [
+   "Body"
+  ]
+ },
+ {
+  "id": "MCP-BODY-003",
+  "field": "body",
+  "pattern": "\"clientInfo\":{\"name\":\"mcp-fingerprint-probe\"",
+  "match": "exact",
+  "note": "fingerprint probe identity",
+  "status": "ok",
+  "hits": 0,
+  "N": 9905794,
+  "p_upper_95": 3.0285305751361273e-07,
+  "fields_searched": [
+   "Body"
+  ]
+ },
+ {
+  "id": "MCP-BODY-004",
+  "field": "body",
+  "pattern": "\"capabilities\":{\"sampling\":{},\"elicitation\":{}",
+  "match": "exact",
+  "note": "MCP capability handshake",
+  "status": "ok",
+  "hits": 0,
+  "N": 9905794,
+  "p_upper_95": 3.0285305751361273e-07,
+  "fields_searched": [
+   "Body"
+  ]
+ }
+]
