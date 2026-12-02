@@ -237,6 +237,31 @@ def build_checks(args):
     return checks
 
 
+def check_rule_validation_provenance(root):
+    """The rule-validation artefact must name the repository rule set as its source.
+
+    A validation result produced against a stale copy of the rules is worthless: the published
+    artefact and the validated artefact must be the same object by construction.
+    """
+    p = os.path.join(root, "data", "aggregate", "rule_validation_stats.json")
+    if not os.path.exists(p):
+        return []
+    d = json.loads(open(p, encoding="utf-8").read())
+    src = d.get("rule_set_source", "")
+    problems = []
+    if "signatures/rules.json" not in src or "rules-agpl.json" not in src:
+        problems.append("rule_validation_stats.rule_set_source is %r, expected the repository rule set" % src)
+    shipped = 0
+    for f in ("signatures/rules.json", "signatures/agpl/rules-agpl.json"):
+        fp = os.path.join(root, f.replace("/", os.sep))
+        if os.path.exists(fp):
+            shipped += sum(1 for r in json.loads(open(fp, encoding="utf-8").read())["rules"]
+                           if r.get("tier") == "T1")
+    if shipped and d.get("tier1_rules") is not None and d["tier1_rules"] < shipped:
+        problems.append("rule_validation_stats covers %d tier-1 rules but the shipped set has %d"
+                        % (d["tier1_rules"], shipped))
+    return problems
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Recompute the documented headline numbers.")
     ap.add_argument("--readme", default=str(DEFAULT_README))
@@ -257,6 +282,7 @@ def main(argv=None) -> int:
     for name, documented, recomputed, tol in checks:
         ok = abs(float(documented) - float(recomputed)) <= tol
         if not ok:
+            problems += check_rule_validation_provenance(ROOT)
             problems.append("%s: documented %s, recomputed %s" % (name, documented, recomputed))
         print("%-42s %-18s %-18s %s" % (name, documented, recomputed, "OK" if ok else "MISMATCH"))
 
