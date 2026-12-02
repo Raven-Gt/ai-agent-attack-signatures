@@ -11,6 +11,33 @@ Decision threshold used throughout: **0.35**. Source of truth for the per-actor 
 ---
 
 
+
+## How much of an agent's traffic carries its own name
+
+One AutoPT reconnaissance run against the lab, segmented into behavioural actors:
+
+| | Requests | Share |
+|---|---:|---:|
+| Carrying the framework's own identifier (`AutoPT/1.0`) | **7** | **0.004%** |
+| Delegated to a generic tool (`ffuf`) | 182,693 | 99.996% |
+| Total | 182,700 | |
+
+**This is the sharpest measurement of the delegation problem we have.** A real AI pentesting
+framework, on a real reconnaissance task, left its own mark on fewer than one request in ten
+thousand. Everything else came from a generic scanner, whose User-Agent says nothing about
+which framework invoked it.
+
+The consequence for detection is exact rather than rhetorical: **an attribution rule built on
+framework identity can cover at most 0.004% of the traffic of a delegation-heavy framework.**
+The behavioural layer has to carry the rest, and - as the three-population comparison above
+shows - it cannot separate the framework from any other automation.
+
+This is also why the coverage matrix distinguishes `executed-captured` from
+`executed-ok-no-framework-fingerprint`: *a framework that runs* is not the same thing as *a
+framework whose traffic can be attributed*.
+
+Source: `data/positive/autopt-2026-12/`.
+
 ## Three populations, one detector
 
 The same detector (14 evidence rules, noisy-OR fusion, decision threshold 0.35) was run over three
