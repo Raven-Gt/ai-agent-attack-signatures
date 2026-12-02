@@ -10,6 +10,66 @@ Decision threshold used throughout: **0.35**. Source of truth for the per-actor 
 
 ---
 
+
+## Three populations, one detector
+
+The same detector (14 evidence rules, noisy-OR fusion, decision threshold 0.35) was run over three
+populations that were never mixed: AI agents we ran ourselves, real attackers our honeypot
+observed, and scripted scanners we ran ourselves.
+
+Source: `data/aggregate/population_comparison.json`, per-actor features in
+`data/aggregate/population_features.jsonl`.
+
+| Population | Behavioural actors | Flagged as AI | Rate | Mean score |
+|---|---:|---:|---:|---:|
+| AI attack agents (our runs) | 52 | 30 | 57.69% | 0.402 |
+| Real attackers (our honeypot) | 29 | 0 | 0.00% | 0.067 |
+| Scripted scanners (our lab) | 56 | 21 | 37.50% | 0.333 |
+
+**The measurement that decides how the detector may be used: it does not mistake a person for an
+AI agent.** Against real attackers observed by the honeypot the false-positive rate is 0%. What it
+does mistake for an AI agent is a *scripted* scanner - 37.5% of them cross the threshold. An
+earlier measurement of 66.67% came from six scanner runs; with 56 actors the rate is 37.50%,
+and the earlier figure was therefore an over-estimate from a small sample.
+
+### Which features actually separate an AI agent from a human attacker
+
+Largest difference in mean feature value between the AI-agent actors and the real-attacker
+actors (both populations scored with the same code):
+
+| Feature | AI agents | Real attackers |
+|---|---:|---:|
+| `f7_identity_churn` | 2307692308.294 | **0.000** |
+| `f9_ua_switches` | 141.981 | **0.000** |
+| `f1_identity_switches` | 147.558 | **0.000** |
+| `f1_real_switches` | 94.519 | **0.000** |
+| `f11_payload_total` | 128.731 | **0.000** |
+| `f5_distinct_templates` | 1316.981 | 1.000 |
+| `f6_retry_templates` | 725.519 | 1.000 |
+| `f5_family_count` | 665.000 | 1.000 |
+| `f3_distinct_err_families` | 661.288 | 0.069 |
+| `f4_burst_max_10s` | 644.846 | 53.862 |
+| `f5_duration_s` | 584.577 | 299.172 |
+| `f4_burst_max_1s` | 308.615 | 31.379 |
+| `f6_top_repeat` | 323.308 | 144.034 |
+| `f5_discovery_rate` | 51.926 | 1.765 |
+
+**Reading this table correctly matters.** The features that separate an AI agent from a *human*
+are identity rotation (`f7_identity_churn`, `f1_identity_switches`, `f1_real_switches`),
+User-Agent rotation (`f9_ua_switches`) and endpoint-family diversity (`f5_family_count`,
+`f3_distinct_err_families`). Real attackers show exactly zero of these: a person attacking by
+hand keeps one identity, one User-Agent and stays inside one endpoint family.
+
+Scripted scanners *do* all of this, which is why they are what the detector mistakes for an AI
+agent. So the accurate statement is not "AI agents look like good scripts" but "**AI agents and
+scripted scanners both rotate identity and enumerate many endpoint families, while human
+attackers do neither**".
+
+This also sharpens the deployment guidance: the behavioural detector separates **automation from
+a person**, and it separates **AI from a person** very well - but it cannot separate **AI from a
+script**. Attribution to a specific framework remains the job of the tier-1 signatures, which is
+exactly the boundary the two halves of this repository cover.
+
 ## 1. Behavioural detection, per actor capture
 
 Source: `data/aggregate/framework_detection.json`, `data/positive/_index.json`.
