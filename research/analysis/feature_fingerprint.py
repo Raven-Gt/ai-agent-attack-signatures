@@ -180,7 +180,7 @@ def main(argv=None):
     for k in sorted(counts):
         print("  %-22s %d" % (k, counts[k]))
 
-    out = Path("/mnt/f/UserData/Desktop/北京中关村/数据文件/校准/feature_fingerprint.json")
+    out = Path("/mnt/f/UserData/Desktop/\u5317\u4eac\u4e2d\u5173\u6751/\u6570\u636e\u6587\u4ef6/\u6821\u51c6/feature_fingerprint.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"table": {k: {s: {"requests": v["requests"], "score": v["score"],
                                              "verdict": v["verdict"], "fired": v["fired"]}
