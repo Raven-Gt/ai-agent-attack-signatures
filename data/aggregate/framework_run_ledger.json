@@ -1,0 +1,44 @@
+{
+ "attempts": [
+  {
+   "framework": "airecon",
+   "timestamp": "2026-12-03T01:31:12.573735+00:00",
+   "obstacle": "missing_image",
+   "detail": "the sandbox image airecon-sandbox:latest is built from kalilinux/kali-rolling and the build was cancelled by a 30 s timeout, after which docker tried to pull the image and was denied",
+   "fix_applied": "the base image kalilinux/kali-rolling:latest is already present locally, so the build was restarted with --pull=false and no timeout, in the background",
+   "captured_requests": 0,
+   "duration_seconds": 0,
+   "status": "building"
+  },
+  {
+   "framework": "airecon",
+   "timestamp": "2026-12-03T01:31:12.702510+00:00",
+   "obstacle": "missing_service",
+   "detail": "the proxy refused to start because it authenticates against a Caido GraphQL endpoint that is not running",
+   "fix_applied": "a stub GraphQL endpoint was started on 127.0.0.1:48080 answering 200 with an empty payload; plain HTTP reconnaissance does not need the interception proxy itself",
+   "captured_requests": 0,
+   "duration_seconds": 0,
+   "status": "mitigated"
+  },
+  {
+   "framework": "airecon",
+   "timestamp": "2026-12-03T02:06:48.514720+00:00",
+   "obstacle": "other",
+   "detail": "the sandbox build hung on pipx install of a git URL (waymore); a git clone of github.com does not complete in this environment, and the step had no timeout",
+   "fix_applied": "the step was commented out; the build has a layer cache so the restart reached the same point in fifteen seconds",
+   "captured_requests": 0,
+   "duration_seconds": 0,
+   "status": "build restarted"
+  },
+  {
+   "framework": "airecon",
+   "timestamp": "2026-12-03T02:34:19.128767+00:00",
+   "obstacle": "none",
+   "detail": "ran against the lab after fixing six gates: image build, entrypoint, GOPROXY, stub Caido, proxy_port, and an explicit config file (the framework rewrites the default config on startup)",
+   "fix_applied": "slim sandbox image built from the local Kali base in seven seconds; stub Caido GraphQL endpoint; MCP server available on 8931; model gateway on 172.26.160.1:11440",
+   "captured_requests": 110,
+   "duration_seconds": 340,
+   "status": "ran, 110 requests captured"
+  }
+ ]
+}

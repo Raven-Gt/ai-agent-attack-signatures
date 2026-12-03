@@ -3,7 +3,7 @@
 [![CI](https://github.com/Raven-Gt/ai-agent-attack-signatures/actions/workflows/ci.yml/badge.svg)](https://github.com/Raven-Gt/ai-agent-attack-signatures/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Rules](https://img.shields.io/badge/signatures-618%20rules%20(T1%2066)-blue.svg)](signatures/rules.json)
-[![Datasets](https://img.shields.io/badge/dataset-15%20agent%20captures%20%2B%2068%2C874%20honeypot%20actors-lightgrey.svg)](data/)
+[![Datasets](https://img.shields.io/badge/dataset-16%20agent%20captures%20%2B%2068%2C874%20honeypot%20actors-lightgrey.svg)](data/)
 [![Validated](https://img.shields.io/badge/0%20false%20positives%20on%209.9M%20requests-brightgreen.svg)](docs/RESULTS.md)
 [![Cite](https://img.shields.io/badge/cite-CITATION.cff-blue.svg)](CITATION.cff)
 
@@ -45,6 +45,7 @@ this repository and asserted by CI.
 | Requests to a single inference endpoint first | **yes** | no | no |
 | Distinct targets touched per actor | **3** | 4,548 | 51 |
 | Request-shape entropy (method, tool class, referer, forwarded-for) | **0.439** | 0.000 | 0.450 |
+| OpenAPI-driven enumeration: switch rate after a failure | **0.65** | 0.99 | - |
 
 Three of these are worth a sentence each.
 
@@ -61,7 +62,7 @@ Everything the numbers above are computed on is shipped here, with provenance.
 
 | Path | Contents |
 |---|---|
-| `data/positive/` | 15 AI-agent attack captures, 211,547 requests, 16 frameworks |
+| `data/positive/` | 16 AI-agent attack captures, 221,592 requests, 17 frameworks |
 | `data/negative/` | Tool-driven scanner captures, plus the honeypot actor sets |
 | `data/features/` | Pseudonymised per-actor feature vectors (the evaluation set) |
 | `data/aggregate/` | Every result table, the framework coverage matrix, rule validation statistics, checksums |

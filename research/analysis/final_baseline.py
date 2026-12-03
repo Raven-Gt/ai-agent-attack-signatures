@@ -15,6 +15,7 @@ import argparse
 import gzip
 import io
 import json
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -29,7 +30,29 @@ from research.engine.ground_truth import label_for_request
 from research.pipeline import feature_extraction as fx
 from research.engine import evidence as ev
 
-DATA = "F:/UserData/Desktop/\u5317\u4eac\u4e2d\u5173\u6751/\u6570\u636e\u6587\u4ef6"
+def _resolve_data_root() -> str:
+    """Locate the data directory whether the script runs on Windows or inside WSL.
+
+    The corpora live under a path whose name is Chinese, so the script cannot rely on a
+    relative path; it needs the drive letter form on Windows and the /mnt/f form inside WSL.
+    """
+    override = os.environ.get("WP14_DATA_ROOT")
+    if override:
+        return override
+    candidates = [
+        "/mnt/f/UserData/Desktop/\u5317\u4eac\u4e2d\u5173\u6751/\u6570\u636e\u6587\u4ef6",
+        "F:/UserData/Desktop/\u5317\u4eac\u4e2d\u5173\u6751/\u6570\u636e\u6587\u4ef6",
+    ]
+    for c in candidates:
+        if Path(c).is_dir():
+            return c
+    return candidates[-1]
+
+
+DATA = _resolve_data_root()
+
+
+
 
 
 def mkreq(o):
@@ -139,7 +162,7 @@ def clean_actor_actors(path):
             continue
         uris = a.get("request_uris") or []
         uas = list((a.get("user_agents") or {}).keys())
-        if not uris:
+        if len(uris) < MIN_CLEAN_REQUESTS:
             continue
         ua = uas[0] if uas else ""
         t0 = a.get("t_start")
