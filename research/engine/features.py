@@ -327,6 +327,42 @@ def endpoint_class(uri):
     return "other"
 
 
+def base_endpoint(uri):
+    """The endpoint a request addresses, without an identifier segment."""
+    p = (uri or "").split("?")[0].rstrip("/") or "/"
+    parts = p.split("/")
+    if len(parts) > 2 and parts[-1].isdigit():
+        return "/".join(parts[:-1])
+    return p
+
+def _template_budget(reqs) -> dict:
+    """How the actor spends its requests across the endpoints it touches.
+
+    A word list visits many endpoints once each.  A directed actor iterates over a few
+    endpoints and varies the argument, so it returns to the same endpoint again and
+    again.  This is the quantity that separates the two without relying on the switch
+    ratio, which the airecon capture showed to be misleading for an actor that works
+    from an endpoint list.
+    """
+    if not reqs:
+        return {}
+    tmpl = Counter()
+    arg_pairs = Counter()
+    for r in reqs:
+        t = base_endpoint(r.uri)
+        tmpl[t] += 1
+        arg_pairs[(t, r.args)] += 1
+    per_tmpl = Counter()
+    for (t, a), c in arg_pairs.items():
+        per_tmpl[t] += 1
+    n = len(reqs)
+    return {
+        "f6_reqs_per_template": n / max(1, len(tmpl)),
+        "f6_templates": float(len(tmpl)),
+        "f6_args_per_template": sum(per_tmpl.values()) / max(1, len(per_tmpl)),
+        "f6_arg_variety": len(arg_pairs) / max(1, n),
+    }
+
 def f5_budget(reqs, tmpl, cfg) -> dict:
     """How the actor spent its requests, and how concentrated that spending was.
 
@@ -530,6 +566,7 @@ def f6_repetition(reqs, tmpl, fam, stc, t, cfg) -> dict:
         "f6_verify_backtrack": safe_div(verify, max(1, sum(1 for s in stc if s == "2xx"))),
         "f6_arg_variant_max": float(max([len(v) for v in arg_variants.values()] or [0])),
         "f6_top_repeat": float(max(c_t.values()) if c_t else 0),
+        **_template_budget(reqs),
         **_same_endpoint_run(reqs),
         **_post_failure_behaviour(reqs),
     }
