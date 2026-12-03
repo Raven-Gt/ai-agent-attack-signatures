@@ -433,7 +433,7 @@ Tier-1 field distribution:
 | OAST domain | 2 |
 | **Total** | **272** |
 
-**The rule set references 44 distinct framework labels; the coverage matrix lists 64 audited
+**The rule set references 47 distinct framework labels; the coverage matrix lists 64 audited
 repositories.** These are different populations and the difference is deliberate. The rule set
 only names a framework when the source audit produced at least one deployable literal for it;
 the other 20 audited repositories contributed no rule that survived the usability screen or the
