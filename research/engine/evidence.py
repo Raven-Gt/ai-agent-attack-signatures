@@ -242,6 +242,15 @@ def build_rules(p: dict = None, profile: str = None, overrides: dict = None) -> 
              lambda f: _g(f, "f5_path_depth_mean") >= P["e18_depth"]
              or _g(f, "f5_budget_auth_share") >= P["e18_auth"],
              "{f5_budget_auth_share:.0%} of the requests went to authentication endpoints and the mean path depth was {f5_path_depth_mean:.1f} - it is working through an interface rather than sweeping top level paths"),
+        # A measured attempt to also exempt deep-drilling agents from this rule was reverted.
+        # An agent that reads an endpoint list from the target fails often but moves on only
+        # about two thirds of the time, so the switch ratio alone does not veto it - and that is
+        # how the measured airecon capture scored 0.3347 and escaped detection. Adding a
+        # requests-per-template condition to keep such agents out of the veto was measured and
+        # rejected: it let word lists through as well, and the false positive rate on scanner
+        # actors rose from 3% to 19%. The rule therefore keeps its original condition. The
+        # deep-drilling case is not a veto problem but a missing positive signal, and is
+        # recorded in the notes as such.
         Rule("E17", "post-failure word list signature (reverse evidence)", "F6", 0.0,
              lambda f: _g(f, "f6_failure_rate") >= P["e17_failrate"]
              and _g(f, "f6_fail_switch_ratio") >= P["e17_switch"]

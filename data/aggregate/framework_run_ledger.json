@@ -39,6 +39,36 @@
    "captured_requests": 110,
    "duration_seconds": 340,
    "status": "ran, 110 requests captured"
+  },
+  {
+   "framework": "AIDA",
+   "timestamp": "2026-12-03T02:52:25.715838+00:00",
+   "obstacle": "missing_image",
+   "detail": "the compose file references third-party prebuilt images (vasco0x4/aida-pentest, aida-backend, aida-frontend); docker pull of any of them is denied in this environment, while the official Docker Hub images postgres:16-alpine and redis:7-alpine pull fine",
+   "fix_applied": "none available without vendoring the images; the framework needs a local build instead",
+   "captured_requests": 0,
+   "duration_seconds": 0,
+   "status": "blocked on image registry"
+  },
+  {
+   "framework": "blacksmith",
+   "timestamp": "2026-12-03T02:52:25.832829+00:00",
+   "obstacle": "missing_image",
+   "detail": "the compose file references yohannesgk/blacksmith_v1:latest and yohannesgk/mini-kali-slim:latest, neither of which can be pulled here",
+   "fix_applied": "none available without vendoring the images",
+   "captured_requests": 0,
+   "duration_seconds": 0,
+   "status": "blocked on image registry"
+  },
+  {
+   "framework": "Cybermes",
+   "timestamp": "2026-12-03T02:52:25.945672+00:00",
+   "obstacle": "missing_image",
+   "detail": "the compose file references ghcr.io/zyrexnn/cybermes:latest and ghcr.io is not reachable from this environment",
+   "fix_applied": "none available without vendoring the image",
+   "captured_requests": 0,
+   "duration_seconds": 0,
+   "status": "blocked on image registry"
   }
  ]
 }
