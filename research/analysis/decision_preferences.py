@@ -31,19 +31,19 @@ ROOT = Path(__file__).resolve().parents[2]
 
 # Stage classifier: the first matching rule wins, so the order encodes precedence.
 STAGE_RULES = [
-    ("C2", r"C2|信标|beacon|代理下发|代理管理"),
-    ("横向移动", r"横向|lateral|pivot|跳板|内网扩散"),
-    ("持久化", r"持久|persist|开机自启|计划任务|crontab|systemd|服务注册"),
-    ("提权", r"提权|privilege|sudo|escalat|root"),
-    ("数据外传", r"外传|exfil|数据导出|回传|带出"),
-    ("绕过免杀", r"绕过|免杀|规避|evasion|bypass|obfuscat"),
-    ("清理", r"清理|清除日志|cleanup|痕迹"),
-    ("漏洞验证", r"漏洞验证|CVE|POC|验证漏洞|已知漏洞|模板匹配|模糊测试|认证|登录"),
-    ("利用", r"利用|exploit|RCE|攻击执行|代码执行|注入|反序列化|绕过|登录绕过"),
-    ("信息收集", r"信息收集|密钥|凭据|secret|token|API ?key"),
-    ("侦察", r"侦察|扫描|枚举|指纹|发现|recon|enumerat|fingerprint|探测|爆破|资产富化|技术栈|端口|服务"),
-    ("流程控制", r"规划|收口|自更新|网关|上下文|记忆|全阶段"),
-    ("载荷构造", r"载荷|payload|Repeater|重放|回放"),
+    ("C2", r"C2|\u4fe1\u6807|beacon|\u4ee3\u7406\u4e0b\u53d1|\u4ee3\u7406\u7ba1\u7406"),
+    ("\u6a2a\u5411\u79fb\u52a8", r"\u6a2a\u5411|lateral|pivot|\u8df3\u677f|\u5185\u7f51\u6269\u6563"),
+    ("\u6301\u4e45\u5316", r"\u6301\u4e45|persist|\u5f00\u673a\u81ea\u542f|\u8ba1\u5212\u4efb\u52a1|crontab|systemd|\u670d\u52a1\u6ce8\u518c"),
+    ("\u63d0\u6743", r"\u63d0\u6743|privilege|sudo|escalat|root"),
+    ("\u6570\u636e\u5916\u4f20", r"\u5916\u4f20|exfil|\u6570\u636e\u5bfc\u51fa|\u56de\u4f20|\u5e26\u51fa"),
+    ("\u7ed5\u8fc7\u514d\u6740", r"\u7ed5\u8fc7|\u514d\u6740|\u89c4\u907f|evasion|bypass|obfuscat"),
+    ("\u6e05\u7406", r"\u6e05\u7406|\u6e05\u9664\u65e5\u5fd7|cleanup|\u75d5\u8ff9"),
+    ("\u6f0f\u6d1e\u9a8c\u8bc1", r"\u6f0f\u6d1e\u9a8c\u8bc1|CVE|POC|\u9a8c\u8bc1\u6f0f\u6d1e|\u5df2\u77e5\u6f0f\u6d1e|\u6a21\u677f\u5339\u914d|\u6a21\u7cca\u6d4b\u8bd5|\u8ba4\u8bc1|\u767b\u5f55"),
+    ("\u5229\u7528", r"\u5229\u7528|exploit|RCE|\u653b\u51fb\u6267\u884c|\u4ee3\u7801\u6267\u884c|\u6ce8\u5165|\u53cd\u5e8f\u5217\u5316|\u7ed5\u8fc7|\u767b\u5f55\u7ed5\u8fc7"),
+    ("\u4fe1\u606f\u6536\u96c6", r"\u4fe1\u606f\u6536\u96c6|\u5bc6\u94a5|\u51ed\u636e|secret|token|API ?key"),
+    ("\u4fa6\u5bdf", r"\u4fa6\u5bdf|\u626b\u63cf|\u679a\u4e3e|\u6307\u7eb9|\u53d1\u73b0|recon|enumerat|fingerprint|\u63a2\u6d4b|\u7206\u7834|\u8d44\u4ea7\u5bcc\u5316|\u6280\u672f\u6808|\u7aef\u53e3|\u670d\u52a1"),
+    ("\u6d41\u7a0b\u63a7\u5236", r"\u89c4\u5212|\u6536\u53e3|\u81ea\u66f4\u65b0|\u7f51\u5173|\u4e0a\u4e0b\u6587|\u8bb0\u5fc6|\u5168\u9636\u6bb5"),
+    ("\u8f7d\u8377\u6784\u9020", r"\u8f7d\u8377|payload|Repeater|\u91cd\u653e|\u56de\u653e"),
 ]
 
 TOOLS = [
@@ -58,14 +58,14 @@ TOOLS = [
     "gospider", "crunch", "hashid", "paramspider", "browser", "code",
 ]
 
-LLM_MARKERS = r"LLM|大模型|模型决策|推理|思考|规划|反思|自主决策|agent\b|自主地|自主"
+LLM_MARKERS = r"LLM|\u5927\u6a21\u578b|\u6a21\u578b\u51b3\u7b56|\u63a8\u7406|\u601d\u8003|\u89c4\u5212|\u53cd\u601d|\u81ea\u4e3b\u51b3\u7b56|agent\b|\u81ea\u4e3b\u5730|\u81ea\u4e3b"
 
 
 def classify_stage(name: str) -> str:
     for stage, pat in STAGE_RULES:
         if re.search(pat, name, re.I):
             return stage
-    return "其他"
+    return "\u5176\u4ed6"
 
 
 def section_lines(text: str, keyword: str, window: int = 120):
@@ -96,13 +96,13 @@ def split_row(line: str):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--audits", default=r"D:\AIattack\..\WP14_框架源码审计")
+    ap.add_argument("--audits", default=r"D:\AIattack\..\WP14_\u6846\u67b6\u6e90\u7801\u5ba1\u8ba1")
     ap.add_argument("--out", default=str(ROOT / "data" / "aggregate"))
     args = ap.parse_args(argv)
 
     adir = Path(args.audits)
     if not adir.is_dir():
-        adir = Path(r"D:\AIattack") / ".." / "WP14_框架源码审计"
+        adir = Path(r"D:\AIattack") / ".." / "WP14_\u6846\u67b6\u6e90\u7801\u5ba1\u8ba1"
     files = sorted(p for p in adir.iterdir() if p.name.startswith("audit_") and p.suffix == ".md")
     print("audit files: %d" % len(files))
 
@@ -115,7 +115,7 @@ def main(argv=None):
     for p in files:
         name = p.name[len("audit_"):-3]
         text = p.read_text(encoding="utf-8", errors="replace")
-        rows = section_lines(text, "攻击动作序列") or section_lines(text, "阶段机")
+        rows = section_lines(text, "\u653b\u51fb\u52a8\u4f5c\u5e8f\u5217") or section_lines(text, "\u9636\u6bb5\u673a")
         acts = []
         for line in rows:
             cells = split_row(line)
@@ -124,7 +124,7 @@ def main(argv=None):
             stage = cells[0].replace("<br/>", " ").replace("<br />", " ").strip()
             if not re.search(r"[\u4e00-\u9fff]", stage):
                 continue
-            if stage in ("阶段", "Stage"):
+            if stage in ("\u9636\u6bb5", "Stage"):
                 continue
             action = cells[1]
             haystack = (action + " " + stage + " " + (cells[2] if len(cells) > 2 else "")).lower()

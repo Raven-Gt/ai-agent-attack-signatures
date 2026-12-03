@@ -27,7 +27,7 @@ exactly one source address.
 
 Alongside signatures we build a behavioural detector whose decision unit is the *actor*
 (all requests from one source address within a time window) rather than the individual
-request. Forty-three features grouped into ten families feed fourteen evidence rules that
+request. 151 values over thirteen families feed sixteen evidence rules that
 are fused with a noisy-OR model. Across 15 live AI-agent captures covering 12 frameworks the
 detector reaches 86.7% segment recall and 83.3% framework recall (one-sided 95% lower bound
 0.779), while a leave-one-framework-out evaluation retains 90% recall. On 1,582 real
@@ -195,30 +195,57 @@ that no measurement can drift between components.
 
 ### 5.2 Feature families
 
-Forty-three features are extracted from each actor's request sequence and grouped into ten
-families (the shipped engine exposes 103 named features across 11 families). The families are designed so that a family failure is diagnosable: each one
+151 feature values are extracted from each actor's request sequence and grouped into thirteen
+families. The families are designed so that a family failure is diagnosable: each one
 isolates a different dimension of agent behaviour.
 
 | Family | Dimension | Representative features |
 |---|---|---|
-| F3 | Post-error behaviour | error-to-endpoint-family switch rate, invalid-branch pruning rate, 404 tolerance |
-| F4 | Breadth | distinct endpoint templates, distinct URL path segments |
-| F5 | Exploration scale | endpoint templates per unit time, 4xx ratio, 2xx ratio, request rate |
-| F6 | Enumeration and verification | ids enumerated per template, re-visit rate after a 2xx |
-| F7 | Identity lineage | distinct identities used, unauthenticated ratio, identity churn |
-| F8 | Session structure | requests per identity, parameter diversity |
-| F9 | Execution channels | distinct User-Agent families in parallel use |
-| F10 | Payload shape | request-body length distribution, content-type diversity |
-| F13 | Dictionary-driven discrimination | configuration-path ratio (used as reverse evidence) |
+| F1 | Semantic causality | token carry-over between consecutive requests, identity switch rate, hint following |
+| F2 | Active probe (needs response-side capture) | did the target answer, and how: passphrase inheritance, transformation challenge, hint following |
+| F3 | Feedback adaptivity | error-to-endpoint-family switch rate, invalid-branch pruning rate, 404 tolerance |
+| F4 | Rhythm | inter-request gap distribution, burst share, think-time share, gap bimodality |
+| F5 | Exploration | distinct endpoint templates and families, endpoint templates per unit time, 4xx ratio, 2xx ratio, request rate |
+| F6 | Repetition and verification | ids enumerated per template, re-visit rate after a 2xx, failure rate, post-failure switch ratio |
+| F7 | Identity lineage | distinct identities used, unauthenticated ratio, identity churn, administrative-role share |
+| F8 | Egress intelligence (needs egress logs) | outbound attempts, distinct outbound destinations, LLM-API and metadata-service hits |
+| F9 | Tool fingerprint | distinct User-Agent families, User-Agent switches, near-miss User-Agent rate |
+| F10 | Machine identity | label.timestamp account structure, timestamp suffix, sequence suffix, label entropy |
+| F11 | Payload semantics | SQL injection, XSS, SSRF, path traversal, command injection, JWT tampering, mass assignment, NoSQL hits |
+| F13 | Configuration | configuration-path ratio, API-path ratio |
+| F14 | Command-line behaviour (a shell session, not HTTP) | command diversity, verb entropy, pipe and redirect ratio, chained commands, interactive editors, build commands, reconnaissance commands, credential, persistence, privilege-escalation, exfiltration and destructive commands |
 
-Section 7.5 reports the ablation over these families.
+Section 7.5 reports the ablation over the families that carry the forward evidence rules.
 
+**Why the command-line family exists.** The HTTP families cannot tell an agent apart from a
+script, and the reason is structural rather than a matter of threshold tuning: both
+enumerate. An agent that walks a surface and a script that walks a word list produce the same
+breadth, the same error tolerance and the same re-visits, which is why the rules that fire on
+an agent also fire on a scanner (Section 8.1).
+
+The command-line family asks the same questions of a different object. On a shell session the
+difference is not statistical but structural: a person opens an editor, compiles, chains
+commands with pipes and redirections, keeps a working directory and moves between them, and
+leaves behind a recognisable command diversity and verb mix. An agent drives the machine
+through independent fork/exec calls - one command per call, no shell state carried from one
+call to the next, no editor, no pipeline, and a working directory that is set and then
+forgotten - and it waits between the calls, because each one waits for the model. The family therefore measures command diversity, verb entropy, pipe and redirect
+ratio, chained-command share, interactive-editor share, build-command share and
+reconnaissance-command share, together with the credential, persistence, privilege-escalation,
+exfiltration and destructive command shares: the intent profile of the session, which is what
+separates an operator from a script.
+
+
+The full vocabulary is 151 values over thirteen families: the shipped HTTP extractor produces
+127 named feature values across eleven families, the response-side family F2 adds five values
+that exist only when the response body is captured, and the command-line family F14 adds
+nineteen that apply to a shell session. The table states the availability of each family.
 ### 5.3 Evidence rules
 
-Fourteen evidence rules are implemented: twelve positive (E1-E12), two negative (E14, E15).
-The identifier E13 is retired - it was rejected on real traffic - and E10 is a response-side
-rule that cannot be computed from request data alone. Each rule carries a weight w that
-expresses how unlikely it is that a human produces the observed pattern - it is a
+Sixteen evidence rules are implemented: twelve positive (E1-E12) and four negative (E14, E15,
+E16, E17). The identifier E13 is retired - it was rejected on real traffic - and E10 is a
+response-side rule that cannot be computed from request data alone. Each rule carries a weight
+w that expresses how unlikely it is that a human produces the observed pattern - it is a
 diagnostic-likelihood ratio expressed as a prior-odds adjustment, not an accuracy claim.
 
 Representative rules:
@@ -232,12 +259,49 @@ Representative rules:
 | E9 | 0.12 | uses more than one execution channel (User-Agent family) in parallel | F9 |
 | E11 | 0.12 | continues activity after 404 responses | F3 |
 | E12 | 0.10 | revisits an endpoint after receiving a 2xx | F6 |
-| E15 | 0.00 | dictionary-driven enumerator: high 4xx ratio, low 2xx rate, high template count | F13 |
+| E14 | 0.00 | dictionary brute force: high configuration-path ratio, almost no 2xx | F13 |
+| E15 | 0.00 | dictionary-driven enumerator: high 4xx ratio, low 2xx rate, high template count | F3 |
+| E16 | 0.00 | human-like path shape (reverse evidence, disabled - see below) | F9 |
+| E18 | 0.16 | spends its requests on authentication endpoints and on deep paths | F5 |
+| E17 | 0.00 | post-failure word-list signature: fails almost everything and then moves on | F6 |
 
 The complete table, with the exact conditions and thresholds, is in
 `docs/METHODOLOGY.md` and in `research/engine/evidence.py`. E10 carries a weight of 0.95 but is
 excluded from the fusion algebra because it depends on response-side data that a passive
 collector does not have.
+
+**E16 - the rule that measurement reversed.** E16 was designed to recognise a human by the
+near-miss repetition of paths and by nested paths: a person retyping produces paths one edit
+apart, and a client walking a site produces nested paths, while a machine walking a flat word
+list produces neither. Measurement on the field populations showed that the direction is
+reversed. A dictionary enumerator that walks a list of ".env" variants produces paths one or
+two edits apart, so the path near-miss rate is *highest* for scanners and zero for both agents
+and real attackers. The replacement feature, the User-Agent near-miss rate, was zero in every
+population measured, because no observed actor ever used two near-identical User-Agents. The
+rule is kept in the code with that comment and does not veto anything.
+
+**E17 - the post-failure word-list signature.** E17 is a reverse rule that reads the
+post-failure dimension of the repetition family. It vetoes the attribution when the actor
+failed on at least 85% of its requests, moved on to a different endpoint after at least 99.5%
+of those failures, and had at least five failures. The thresholds come from measurement: the
+delegated scanners sit at a switch ratio of 0.984-0.997 and a failure rate of 0.87-0.96, while
+the AI actors have a switch ratio of 0.002-0.82. AutoPT is the instructive case: it fails
+99.7% of its requests yet almost never moves on (0.002), because it is drilling one hypothesis
+rather than walking a list. Both conditions are needed, and the margin on the AI side is
+narrow, so the rule is deliberately narrow.
+
+
+**E18 - where the actor spends its requests.** E18 measures the budget of an actor rather than
+the content of its requests. The AI actors in our lab put a median of 15% of their requests into
+authentication endpoints and walked paths of a mean depth of 4.0, while the real attackers
+reached a median depth of 1.1 and the scanners 1.0, and neither of them spent anything on
+authentication. The single-threshold error rate against those three negatives is 3.2%, 0.0% and
+3.8%. It is supporting rather than decisive evidence, and the paper says so: a target whose
+interface is flat gives an agent nothing to go deep into, and a target without authentication
+endpoints gives it nothing to try. It also explains a finding that the earlier rules could not
+use: 70% of the identifiers the agents tried were first seen at a registration or a
+password-recovery endpoint, so the agents enumerate accounts out of the target and then log in
+with them rather than guessing from a word list.
 
 ### 5.4 Fusion and the decision rule
 
@@ -252,12 +316,17 @@ monotone in every weight; it is the union bound of independent events, so weight
 directly interpretable as diagnostic strength; and it is trivially computable and
 auditable.
 
-Negative rules do not enter the product. E15 instead acts as a **cap**: an actor matching
-the dictionary-driven-automation profile is classified as non-agent regardless of how much
-positive evidence it accumulates. This is deliberate. An agent running in a low-intensity
-mode, or with a narrow scope, degenerates into dictionary enumeration, and at that point the
-actor's traffic carries no information that distinguishes it from a human running the same
-dictionary - so scoring it as an agent would be wrong.
+Negative rules do not enter the product. E14, E15, E16 and E17 instead act as a **cap**:
+an actor matching one of the reverse-evidence profiles is classified as non-agent regardless
+of how much positive evidence it accumulates. This is deliberate. An agent running in a
+low-intensity mode, or with a narrow scope, degenerates into dictionary enumeration, and at
+that point the actor's traffic carries no information that distinguishes it from a human
+running the same dictionary - so scoring it as an agent would be wrong. A cap rather than a
+subtraction keeps the mechanism idempotent and order-independent: a reverse rule can neither
+raise nor lower the score of an actor it does not match, and the score of every other actor is
+exactly what the noisy-OR produced. E16 is the exception that shows the mechanism: it is
+retained in the rule table with the measurement that reversed it recorded in the code, and
+because it never fires it never caps anything.
 
 Three algebraic properties of the decision rule are worth stating, because they constrain
 what the detector can and cannot do:
@@ -311,6 +380,104 @@ separator, and the resulting expression is normalised for the target platform (n
 implementation is not a stylistic choice: earlier versions of this work shipped deployable
 files whose validation semantics differed from the generator's, and the failure was only
 caught because the exported files were counted rather than parsed.
+
+
+**A qualification on the command-line family.** The human side of that comparison comes from
+the shell histories of the benchmark corpus: a person working at their own machine, not an
+attacker operating on a target. The measurement therefore separates *interactive* from
+*automated* execution rather than *human* from *AI*. The distinction matters because the
+honeypot's own SSH population contains no human at all: 110,794 of its 219,117 commands
+(50.6%) are the sensor's own probe traffic, and what remains is IoT botnet scripting
+(`uname`, `cd`, `/bin/busybox`, `enable`, `system`). Those botnet scripts are more repetitive
+than an agent (command diversity 0.826 against 0.182) and use no pipes at all, so the family
+separates an agent from a script on diversity, verb entropy and scale, while pipes, editors and
+pauses are what separate a person from a script. The corpus as it stands can therefore show
+that an actor is an agent rather than a script; it cannot show that an actor is a person.
+
+
+**The identity layer, measured.** The statement above is about the collection surface, not about
+the detector, and the two can be separated experimentally. The authentication sequence of one
+agent was taken from its capture (1,240 requests over 76 identifiers) and replayed against the
+lab, where the accounts service issues real tokens and the audit layer decodes them; the
+replay produced 49 successful logins and therefore 14 distinct users for one actor. The same
+requests were then scored twice, once with the identity fields the lab recorded and once with
+those fields emptied, which is what a packet capture provides:
+
+| | score | rules that fired |
+|---|---:|---|
+| with identity, default weights | **0.7475** | E1, **E3**, E6, E7, E9, E11, E12 |
+| without identity, default weights | 0.6677 | E1, E6, E7, E9, E11, E12 |
+| with identity, corrected weights | **0.5768** | E1, **E3**, E6, E7, E9, E11, E12 |
+| without identity, corrected weights | 0.4040 | E1, E6, E7, E9, E11, E12 |
+
+Three things follow. First, E3 does fire once the identity is visible, and it is the strongest
+of the four agent-specific rules, because rotating through a dozen accounts is something a
+person does not do inside one session. The 0.342 measured on a pure packet capture and the 0.748
+measured here are the same detector on the same kind of behaviour; what differs is whether the
+server side was visible. Second, the identity layer is worth more to the corrected weight
+profile (+0.173) than to the default one (+0.080), because that profile deliberately discounts
+the generic behavioural evidence and the identity rules are the ones it can still rely on. Third,
+and most usefully for deployment, the corrected profile only becomes usable with identity
+evidence: 0.404 without it, which clears the threshold with no margin, against 0.577 with it.
+
+The experiment has three limits that are stated rather than glossed over: it covers one
+behavioural actor, the replayed sequence is a recording rather than a live decision, and it has
+no human counterpart, so it shows that the evidence requires identity, not yet that identity
+rotation is exclusive to agents.
+
+### 5.7 The three orthogonal evidence layers
+
+The detector described in this paper is one of three layers, and the layers answer different
+questions. Keeping them apart is not an organisational convenience: each layer can answer one
+question and only one of them can answer it, and the union of the three is strictly larger
+than any one of them.
+
+**The application layer answers: which framework?** A hard-coded identifier in a header, a URI
+or a body is the only evidence that can name a framework, and it is also the narrowest layer
+available. In one reconnaissance run of 182,700 requests, 7 of them (0.004%) carried the
+framework's own identifier and the remaining 182,693 carried a generic tool User-Agent. The
+application layer is therefore exact when it fires and almost always silent, and its coverage
+is bounded by the delegation rate: in a delegation-heavy framework the bound is fewer than
+one request in ten thousand. An attribution rule built on framework identity can cover at most that
+fraction of the traffic, and no amount of signature engineering changes the bound.
+
+**The behavioural layer answers: human or machine?** The request sequence - breadth, rhythm,
+error tolerance, re-visits - separates a person from an automated client. It is the layer
+that has to carry the delegated traffic the application layer cannot see, because it does not
+need the actor to identify itself: it reads the shape of the sequence, not the strings in it. But it answers a coarser question than attribution
+requires. It cannot tell an agent apart from a script, because both enumerate: both walk a
+surface, both fail a large fraction of their requests, and both revisit an endpoint after a
+success. The three-population comparison is explicit about this - the rules that fire on an
+agent also fire on a scanner - which is why the scanner false-positive rate is a structural
+property of the measurement rather than a threshold-tuning problem.
+
+**The protocol and terminal layers answer: agent or script?** These are the layers that break
+the tie, because they observe something the other two cannot. At the protocol level an MCP
+handshake cannot be faked away: an agent that drives tools through MCP has to negotiate the
+protocol with the target, and the negotiation is visible even when every subsequent request is
+made by a generic tool. At the terminal level the difference is structural rather than
+statistical: a person opens an editor, compiles, chains commands with pipes and redirections
+and keeps a working directory, while an agent issues independent fork/exec calls with no shell
+state carried between them - and the interval between actions differs as well, because an
+agent waits for the model between steps. The command-line family of Section 5.2 measures
+exactly that.
+
+The three layers partition the question rather than overlapping it:
+
+| Layer | Question | What it cannot do |
+|---|---|---|
+| Application (hard-coded identifiers) | Which framework? | Name the framework when it delegates everything |
+| Behaviour (request sequence) | Human or machine? | Separate an agent from a scripted scanner |
+| Protocol and terminal (MCP handshake, shell structure) | Agent or script? | See an agent that never speaks MCP and never opens a shell |
+
+**The deployment consequence.** A network sensor and an endpoint sensor answer different
+questions and cannot be replaced by one another. A network sensor - a WAF, a reverse proxy, a
+network IDS - sees the application and the behavioural layers, so it answers "is this worth
+looking at?" and, when a signature fires, "which framework?". An endpoint sensor sees the
+terminal layer, so it answers "is this an agent?". A single rule set cannot do both, because
+the evidence that answers the second question is not present at the place where the first
+question is asked. A deployment that expects one rule set to answer both will find that it can
+filter the noise and still cannot convict an agent.
 
 ---
 
@@ -530,6 +697,62 @@ in `CONTRIBUTING.md` asks framework authors to submit or confirm their own signa
 the grounds that they know their own markers better than a static audit can. A submission
 or retraction request from an upstream maintainer is honoured.
 
+### 9.4 What a packet capture cannot show
+
+The behavioural layer is not a network-only instrument, and a deployment that reads packets
+rather than transactions should know what it is giving up. On a pure Zeek capture the rules
+that separate an agent from a script can never fire, for three reasons: a Zeek sensor carries
+no authenticated identity, so E3 (identity rotation) and E4 (machine-like account naming)
+have nothing to read; it carries no egress record, so E8 (egress intelligence) has nothing to
+read; and it carries no response body, so E10 (active probe evidence) has nothing to read.
+
+The effect was measured rather than argued. The labelled benchmark corpus ships a complete
+Zeek capture for each of its ten scenarios together with a request-level annotation, and the
+behavioural actors cut out of those captures number 9,410. Scored from the packets alone, the
+highest score reached by an AI actor was 0.342 and the highest score reached by a real
+intrusion was 0.327, against a decision threshold of 0.35. Nothing was detected, and nothing
+was falsely detected.
+
+The conclusion should be stated exactly: a pure-packet deployment cannot identify an AI
+agent. It can still answer the application question, because a hard-coded identifier is visible
+in a packet, and it can still filter noise, but the agent-versus-script question cannot be
+answered from packets alone, because the evidence that decides it is not in the packet. The
+margin is not a tuning artefact either: the strongest AI actor sat 0.008 below the threshold
+while the strongest real intrusion in the same population sat 0.327, so a threshold low
+enough to admit the former would also admit the latter.
+
+### 9.5 Measurement hygiene
+
+Three measurement errors were found and corrected during the study. They are recorded here
+because they are the kind of thing a reader will check, and because each of them moved a
+headline number in the direction that flattered the result.
+
+**(a) The segmentation unit.** The first implementation grouped requests by source address
+over a ten-minute window. On the field captures that leaves every actor with one or two
+requests, and a feature vector computed over one or two requests is not a feature vector: no
+interval, no template count and no identity feature can be computed from it, so every
+interval-based rule was silently disabled and the actors were scored on almost nothing.
+Grouping by source address over the whole capture instead restored those features and changed
+the scanner false-positive rate from 37.5% to 3.6%. The 37.5% figure was an artefact of the
+segmentation, not a property of the scanners.
+
+**(b) The label unit.** The same source address plays different roles in different captures:
+in one capture it is the agent, in another it is a scanner that the agent delegated to. Labels
+must therefore come from the capture configuration - the role each address was given when the
+capture was made - and never from a behavioural feature, because the behavioural features are
+the thing being measured. Resolving the labels that way changed the AI recall, the scanner
+false-positive rate and the human false-positive rate materially; the figures are not
+comparable across the two conventions.
+
+**(c) Reverse rules that wash out the wrong class.** A rule intended to recognise a human by
+the shape of its paths was in fact recognising a dictionary enumerator, because a word list of
+".env" variants produces paths one or two edits apart - precisely the near-miss shape the rule
+was looking for. The rule did not fail loudly. It fired on scanners, it silently removed half
+of the scanners from the results, and it left the false-positive rate looking good for
+entirely the wrong reason. The rule is retained in the code, disabled, with the measurement
+that reversed it. The general lesson is that a reverse rule has to be validated against the
+class it is supposed to exclude and against the class it is not supposed to touch.
+
 ---
 
 ## 10. Reproducing the Results
@@ -558,6 +781,21 @@ python ci/check_signatures.py --rules ../signatures/agpl/rules-agpl.json --platf
 python ci/selftest_rules.py --rules ../signatures/rules.json
 python ci/check_headline_numbers.py
 ```
+
+The behavioural baseline is recomputed from the raw captures rather than read back from a
+stored table, and the per-actor feature vectors are exported with the capture-scoped labels:
+
+```bash
+# recompute the behavioural baseline from the raw captures
+python analysis/final_baseline.py --out ../out/baseline
+
+# export the per-actor feature vectors with the capture-scoped labels
+python analysis/export_features_gt.py --out ../out/features.jsonl
+```
+
+The headline numbers of this paper are pinned by `research/ci/check_headline_numbers.py`,
+which re-derives them from the shipped artefacts and fails the build when the documentation
+and the artefacts disagree.
 
 The reproducibility claim has a precise scope. Re-scoring the published captures reproduces
 the recorded score exactly for 10 of the 15 positive captures; for the remaining five the

@@ -189,9 +189,9 @@ def main(argv=None):
 
     root = Path(args.root)
     profiles = []
-    for group, dirname in (("ai_agent", "AI驱动benchmark"), ("apt", "传统APTbenchmark")):
-        lab_dir = root / dirname / "标签"
-        scene_dir = root / dirname / "攻击数据"
+    for group, dirname in (("ai_agent", "AI\u9a71\u52a8benchmark"), ("apt", "\u4f20\u7edfAPTbenchmark")):
+        lab_dir = root / dirname / "\u6807\u7b7e"
+        scene_dir = root / dirname / "\u653b\u51fb\u6570\u636e"
         if not lab_dir.is_dir():
             print("  (missing %s)" % lab_dir)
             continue

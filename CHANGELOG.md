@@ -8,6 +8,71 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Seventeen evidence rules.** E17 is a reverse rule that vetoes the attribution of a
+  dictionary enumerator: it fires when an actor failed on at least 85% of its requests, moved
+  on to a different endpoint after at least 98% of those failures and produced at least five
+  failures. The thresholds come from the measured populations, where the delegated scanners
+  sit at a switch ratio of 0.984-0.997 and a failure rate of 0.87-0.96, while the AI actors
+  sit at a switch ratio of 0.002-0.82. E17 fires on 30 of 31 scanner actors and on no AI actor.
+- **E18, a supporting rule on where the actor spends its requests.** The AI actors put a
+  median of 15% of their requests into authentication endpoints and walked paths of a mean
+  depth of 4.0, against 1.1 for real attackers and 1.0 for scanners. The single-threshold
+  error rate against those three negatives is 3.2%, 0.0% and 3.8%.
+- **Twenty-seven features**, taking the HTTP extractor to 127 values in eleven families, and
+  the command-line family F14 to 19 values: the request budget over endpoint classes, the
+  shape of the request beyond its User-Agent, the duty cycle and activity epochs of a session,
+  and the structure of a shell session (command diversity, verb entropy, pipes, redirections,
+  chained commands, interactive editors, build commands, reconnaissance, credentials,
+  persistence, privilege escalation, exfiltration and destructive commands).
+- **`research/ci/readme_numbers.py`**, which computes every number quoted in the README from
+  the shipped artefacts, so the README cannot drift silently.
+
+### Fixed
+
+- **E16 is disabled.** It was designed to recognise a human by the near-miss repetition of
+  paths, but measurement on the field populations showed the direction is reversed: a
+  dictionary enumerator that walks a list of `.env` variants produces paths one or two edits
+  apart, so the path near-miss rate is highest for scanners (median 0.41) and zero for both AI
+  actors and real attackers. The replacement feature, the User-Agent near-miss rate, was zero
+  in every population measured. The rule is kept in the code with that comment and no longer
+  vetoes anything.
+- **The rhythm family no longer raises on unsorted input.** A sensor capture is not
+  guaranteed to be time-ordered, and the difference between consecutive requests could be
+  negative, which made the logarithm fail. The extractor now sorts by timestamp and the
+  difference is floored at zero.
+- **The extractor is about twice as fast on large actors**: the near-miss comparison now uses
+  a character-pair filter and stops the edit-distance computation as soon as the distance is
+  known to exceed the limit. The values are unchanged.
+- **The end-to-end reproduction skips directories that hold a derived corpus rather than a
+  capture.**
+
+### Changed
+
+- **The README is shorter and states the limits of the negative set.** The honeypot set of
+  68,874 actors was exported before the collector learned to tag events with an
+  `actor_class`; re-aligning it shows that none of them contains a real attacker, because the
+  population is almost entirely automated enumeration and our own synthetic traffic. A clean
+  re-export yields 2,016 actors over 1,552 source addresses, of which only 23 carry enough
+  requests to have every feature computed, so a false-positive rate quoted on real attackers
+  rests on a small sample and has to be quoted with its interval. Half of the SSH command
+  population (110,794 of 219,117 commands) is the honeypot sensor's own probe traffic; what
+  remains is IoT botnet scripting, and there is no human at a shell in the honeypot at all.
+- **The README now carries a section on what was measured about agent behaviour**, with the
+  quantities recomputed by scripts in this repository.
+
+### Measurements
+
+- **A controlled comparison of the identity layer.** Replaying an agent's own recorded
+  authentication sequence against the lab produced 49 successful logins and 14 distinct
+  users for one actor. Scored with the identity the lab recorded, the actor reaches 0.748 and
+  rule E3 fires; scored with the identity fields emptied, which is what a packet capture
+  provides, it reaches 0.668 and E3 cannot fire. Under the re-weighted profile the two are
+  0.577 and 0.404. The conclusion is that the ceiling on agent detection is set by what the
+  collector can see, not by how the rules are written.
+
+
 ### Changed
 
 - **Upstream maintainer confirmations** (issue #1): four framework maintainers reviewed their own
