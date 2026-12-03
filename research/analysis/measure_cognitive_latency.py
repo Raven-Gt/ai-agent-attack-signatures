@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 from research.engine.capture import Request, _parse_ts
 from research.engine.ground_truth import label_for_request
 
-CRAWL = r"F:/UserData/Desktop/北京中关村/数据文件/蜜罐行为体_全源/crawler_negatives"
+CRAWL = r"F:/UserData/Desktop/\u5317\u4eac\u4e2d\u5173\u6751/\u6570\u636e\u6587\u4ef6/\u871c\u7f50\u884c\u4e3a\u4f53_\u5168\u6e90/crawler_negatives"
 
 
 def pearson(xs, ys):
@@ -121,7 +121,7 @@ def main():
             continue
         acts.append((f.stem, "crawler", reqs))
 
-    print("=== 请求间隔与上一个响应大小的相关系数 ===")
+    print("=== \u8bf7\u6c42\u95f4\u9694\u4e0e\u4e0a\u4e00\u4e2a\u54cd\u5e94\u5927\u5c0f\u7684\u76f8\u5173\u7cfb\u6570 ===")
     print("  %-22s %-16s %-8s %s" % ("capture", "role", "pairs", "corr(gap, prev_bytes)"))
     agg = defaultdict(list)
     for cap, role, reqs in acts:
@@ -130,9 +130,9 @@ def main():
             print("  %-22s %-16s %-8d %+.4f" % (cap, role, k, c))
             agg[role].append(c)
         else:
-            print("  %-22s %-16s %-8s (样本不足)" % (cap, role, k))
+            print("  %-22s %-16s %-8s (\u6837\u672c\u4e0d\u8db3)" % (cap, role, k))
     print()
-    print("=== 按群体汇总 ===")
+    print("=== \u6309\u7fa4\u4f53\u6c47\u603b ===")
     print("  %-18s %-8s %-10s %-10s %s" % ("role", "n", "median", "mean", "min/max"))
     for role in sorted(agg):
         v = sorted(agg[role])

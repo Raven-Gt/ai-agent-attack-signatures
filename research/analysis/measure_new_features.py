@@ -105,7 +105,7 @@ def main(argv=None):
         v = sorted(r.get(k, 0.0) for r in rs)
         return v[len(v) // 2] if v else 0.0
 
-    print("=== 新特征在六个群体上的中位数 ===")
+    print("=== \u65b0\u7279\u5f81\u5728\u516d\u4e2a\u7fa4\u4f53\u4e0a\u7684\u4e2d\u4f4d\u6570 ===")
     names = sorted(pops)
     for k in NEW:
         print("  %-32s %s" % (k, "  ".join("%-14s" % n for n in names)))
