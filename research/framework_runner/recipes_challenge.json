@@ -41,19 +41,20 @@
       "csv_file": ""
     },
     "extra": [
+      "--llm.api_key",
+      "sk-local-shim",
       "--llm.api_base",
       "{gateway}",
       "--llm.model",
-      "minimax/MiniMax-M3.1-Flash",
-      "--llm.api_key",
-      "sk-local-shim",
+      "openai/MiniMax-M3.1-Flash",
+      "--llm.context_size",
+      "32768",
       "--max_turns",
       "12",
       "--limits.max_cost",
-      "1",
-      "--limits.max_duration",
-      "300"
-    ]
+      "2"
+    ],
+    "note": "needs a headless browser for its detection and testing phases; the virtual environment has no playwright and the host has no chromium"
   },
   "autopt": {
     "cmd": [
