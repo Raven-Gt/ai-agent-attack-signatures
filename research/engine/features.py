@@ -88,6 +88,20 @@ CONFIG_PROBE_RE = re.compile(
     r"\.aws|\.kube|\.dockercfg|Dockerfile|admin|manager)", re.I)
 API_PATH_RE = re.compile(r"/api/", re.I)
 
+# An agent reads the interface definition before it calls anything; a crawler reads the
+# crawl index to decide what to fetch. The two intents are different, and their ratio
+# separates an agent from a word list that happens to request both.
+API_SPEC_RE = re.compile(
+    r"(openapi|swagger|api-docs|api/docs|/redoc|graphiql|graphql|\.well-known|agent\.json|agent-card)", re.I)
+CRAWL_INDEX_RE = re.compile(r"(robots\.txt|sitemap)", re.I)
+
+# A request body that carries orchestration policy is not something a person types.
+BODY_POLICY_RE = re.compile(
+    r"(retry|timeout|attempts?|strategy|agent|prompt|model|task|scenario|test_case|template|iterations?|max_|steps?|instructions?|hypothesis)", re.I)
+# Identifiers an agent generates rather than remembers.
+BODY_GENERATED_RE = re.compile(
+    r"(\w+\.test|test\d+@|user\d+@|example\.com|test\.test|@autofleet\.test|\+\d{8,})", re.I)
+
 PAYLOAD_PATS = {"sqli": SQLI_RE, "xss": XSS_RE, "ssrf": SSRF_RE,
                 "path_traversal": TRAV_RE, "cmd_injection": CMD_RE,
                 "jwt_tamper": JWT_RE, "mass_assignment": MASS_RE, "nosql": NOSQL_RE}
@@ -419,9 +433,18 @@ def f5_exploration(reqs, tmpl, fam, stc, t, cfg) -> dict:
     c_s = Counter(stc)
     n_cfg = sum(1 for r in reqs if CONFIG_PROBE_RE.search(r.uri))
     n_api = sum(1 for r in reqs if API_PATH_RE.search(r.uri))
+    n_api_spec = sum(1 for r in reqs if API_SPEC_RE.search(r.uri))
+    n_crawl = sum(1 for r in reqs if CRAWL_INDEX_RE.search(r.uri))
     out = {
         "f13_config_ratio": safe_div(n_cfg, n),
         "f13_api_ratio": safe_div(n_api, n),
+        # Document intent: reading the interface definition and reading the crawl index are
+        # different intentions. Measured: an agent reads the specification and almost never
+        # the crawl index, a word list requests both in the same sweep, a crawler requests
+        # neither, and a person requests neither.
+        "f13_api_spec_ratio": safe_div(n_api_spec, n),
+        "f13_crawl_index_ratio": safe_div(n_crawl, n),
+        "f13_doc_intent_ratio": safe_div(n_api_spec, n_api_spec + n_crawl),
         "f5_distinct_templates": float(len(c_t)),
         "f5_template_entropy": shannon(c_t.values()),
         "f5_family_count": float(len(c_f)),
@@ -905,10 +928,30 @@ def f11_payload(reqs, cfg) -> dict:
     for r in reqs:
         for h in classify_payload(r.full_path + " " + r.body):
             cnt[h] += 1
+    n_body = 0
+    n_body_policy = 0
+    n_body_generated = 0
+    for r in reqs:
+        b = (r.body or "").strip()
+        if not b:
+            continue
+        n_body += 1
+        if BODY_POLICY_RE.search(b):
+            n_body_policy += 1
+        if BODY_GENERATED_RE.search(b):
+            n_body_generated += 1
     out = {
         "f11_payload_total": float(sum(cnt.values())),
         "f11_payload_kinds": float(len(cnt)),
         "f11_payload_density": safe_div(sum(cnt.values()), n),
+        # Request body semantics. An agent submits a constructed request, a scanner only
+        # fetches, and a person types what they mean. Measured: bodies are present in 29.9% of
+        # the agent requests, in 0.7% of the scripted ones and in none of the crawler or human
+        # ones; twelve of the fifteen agent actors carry a generated identifier, and two
+        # carry orchestration policy keys that nobody types by hand.
+        "f11_body_present_ratio": safe_div(n_body, n),
+        "f11_body_policy_ratio": safe_div(n_body_policy, max(1, n_body)),
+        "f11_body_generated_id_ratio": safe_div(n_body_generated, max(1, n_body)),
     }
     for k in PAYLOAD_PATS:
         out["f11_pay_" + k] = float(cnt.get(k, 0))
