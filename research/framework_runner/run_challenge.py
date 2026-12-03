@@ -18,7 +18,10 @@ import sys
 import time
 from pathlib import Path
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+try:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:
+    pass
 
 LAB = Path("/home/raven/crapi-lab")
 CAPTURES = LAB / "research" / "captures"
