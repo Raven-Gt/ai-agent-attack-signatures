@@ -300,10 +300,12 @@
    "ioc_inventory_present": "yes",
    "ioc_feature_count": 45,
    "ioc_class_a_target_side_count": 39,
-   "runtime_status": "blocked-recorded",
-   "runtime_capture_label": "",
-   "target_side_attributable": "partial",
-   "runtime_note": "A Kali sandbox is built at start-up and the kalilinux image is unreachable locally; the framework itself uses httpx and has 39 class-A target-side features."
+   "runtime_status": "executed-captured",
+   "runtime_capture_label": "airecon",
+   "target_side_attributable": "delegated-tool-only",
+   "runtime_note": "Ran against the lab after six gates were opened (image build, entrypoint, Go proxy, stub Caido, explicit config, MCP server). 110 requests captured; the framework delegated its reconnaissance to ffuf, so the requests carry the tool User-Agent rather than a framework fingerprint. Scored 0.3347 against a threshold of 0.35, so it is a missed detection: it is a deep-drilling actor that reads the endpoint list and works from it.",
+   "measured_score_v1": 0.3347,
+   "measured_verdict_v1": "not_ai_suspect"
   },
   {
    "repository": "antifox",

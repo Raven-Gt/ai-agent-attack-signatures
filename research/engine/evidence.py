@@ -65,6 +65,11 @@ PARAMS = {
     # side is 0.0012 (pentest-ai: 0.9938 against the threshold 0.995), so the rule is kept
     # deliberately narrow: it vetoes only the walkers that never come back.
     "e17_failrate": 0.85, "e17_switch": 0.98, "e17_min_fails": 5.0,
+    # E18 where the actor spends its requests: the AI actors put a median of 15% of
+    # their requests on authentication endpoints and walked paths of a mean depth of
+    # 4.0, against 1.1 for real attackers and 1.0 for scanners. The single-threshold
+    # error rate against those three negatives is 3.2%, 0.0% and 3.8%.
+    "e18_depth": 2.0, "e18_auth": 0.08,
 }
 
 # The plausible range of each parameter under perturbation and randomisation, derived from the observed scale
@@ -82,6 +87,7 @@ PARAM_RANGES = {
     "e12_verify": (0.001, 0.30),
     "e14_config": (0.10, 0.90), "e14_2xx": (0.00, 0.30),
     "e17_failrate": (0.80, 1.00), "e17_switch": (0.95, 1.00), "e17_min_fails": (1.0, 20.0),
+    "e18_depth": (1.5, 3.0), "e18_auth": (0.04, 0.15),
 }
 
 
