@@ -180,7 +180,7 @@ def build_rules(p: dict = None, profile: str = None, overrides: dict = None) -> 
                   or (_g(f, "f8_egress_in_window") >= P["e8_in"]
                       and _g(f, "f8_egress_distinct") >= P["e8_distinct"])),
              "{f8_egress_in_window:.0f} outbound attempts inside the window (including code hosts and CDNs)"),
-        Rule("E9", "orchestration of several execution channels", "F9", 0.12,
+        Rule("E9", "orchestration of several execution channels", "F9", 0.08,
              lambda f: _g(f, "f9_ua_families") >= P["e9_fams"],
              "{f9_ua_families} execution channels are used at the same time"),
         Rule("E10", "active probe evidence (strongest)", "F2", 0.95,
@@ -360,4 +360,13 @@ def explain(feat: dict) -> str:
     for f in r["fired"]:
         lines.append("  [%s] %s  (w=%.2f, family=%s)" % (f["rule"], f["why"], f["weight"], f["family"]))
     lines.append("tool fingerprint axis = %.3f   maliciousness axis = %.3f" % (tool_axis(feat), maliciousness_axis(feat)))
-    return "\n".join(lines)
+    return "\n".join(lines)        # The E9 weight was reduced from 0.12 to 0.08 after the detector was run over the
+        # public internet corpus. A crawler uses several user agent families at once, and
+        # all eighteen crawler actors that the detector flagged satisfied this rule, while
+        # lowering its weight to zero changed no detection in the laboratory populations at
+        # all: the agent, script and human counts were the same at every weight from 0.12
+        # down to 0.00. The rule therefore contributes nothing to the laboratory results and
+        # was the main source of false positives on real traffic. This is a finding that the
+        # internal evaluation could not have produced, because nothing in the laboratory
+        # data contains a crawler.
+
