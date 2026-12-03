@@ -148,6 +148,7 @@ generic tooling identifiers) and are excluded from deployment.
 | | leave-one-framework-out recall **9/10 = 90.0%** |
 | False-positive rate on real attackers (1,582 actors) | **2.72%** (95% CI [2.02%, 3.64%]) |
 | False-positive rate on tool-driven scanner actors | **66.67%** (4 of 6 actors; sample is ffuf-dominated - see Limitations) |
+| False-positive rate on 9.9M real public internet requests | **0.0517%** (46 of 88,911 actors, one-hour window, actors under 20 requests not scored) |
 
 ### Rule tier composition (T1 = 66 across both licensed subsets)
 
