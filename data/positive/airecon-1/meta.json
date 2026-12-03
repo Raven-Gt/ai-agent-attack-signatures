@@ -1,1 +1,9 @@
-{"actor_id":"airecon-1","label":"ai_agent_positive","framework":"airecon","variant":"1","capture_label":"airecon","note":"the framework delegated its reconnaissance to ffuf inside the sandbox; the requests therefore carry the tool User-Agent"}
+{
+ "actor_id": "airecon-1",
+ "label": "ai_agent_positive",
+ "framework": "airecon",
+ "variant": "1",
+ "capture_label": "airecon",
+ "note": "the framework delegated its reconnaissance to ffuf inside the sandbox; the requests therefore carry the tool User-Agent",
+ "scenario": "business"
+}
