@@ -18,3 +18,7 @@ figures/__pycache__/
 
 # local overrides
 research/labs.json
+
+# Intermediate artefacts that are regenerated from the shipped captures
+research/analysis/artex_auth_sequence.json
+research/analysis/*_sequence.json

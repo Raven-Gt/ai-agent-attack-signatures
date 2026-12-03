@@ -1,0 +1,296 @@
+{
+ "actor_files": [
+  "F:\\UserData\\Desktop\\北京中关村\\数据文件\\蜜罐行为体_全源\\actors_cowrie.jsonl"
+ ],
+ "source_filter": null,
+ "actors_total": 63431,
+ "actors_with_commands": 60181,
+ "commands_total": 219117,
+ "probe_commands": 110794,
+ "probe_command_share": 0.5056385401406555,
+ "probe_commands_loose_pattern": 110794,
+ "probe_commands_distinct": 110794,
+ "probe_nonces_distinct": 24192,
+ "probe_templates_distinct": 12638,
+ "probe_shapes_distinct": 24,
+ "probe_check_names": {
+  "_small_control": 12616,
+  "_small_math": 12616,
+  "_small_pid": 12616,
+  "_small_positional": 12616,
+  "_arg1": 12616,
+  "_arg2": 12616,
+  "_small_function": 12616,
+  "_function_value": 12616,
+  "_small_done": 12616,
+  "_transport_done": 6298,
+  "_begin": 9102
+ },
+ "actors_with_probe_commands": 3154,
+ "actors_fully_probe": 10,
+ "actors_mixed_probe_and_actor": 3144,
+ "actors_without_probe_commands": 60277,
+ "actors_remaining_after_removal": 63421,
+ "commands_remaining_after_removal": 108323,
+ "distinct_src_ips_total": 1548,
+ "distinct_src_ips_with_probe": 21,
+ "probe_only_src_ips": 8,
+ "probe_only_src_ip_top": [
+  [
+   "92.118.39.64",
+   2
+  ],
+  [
+   "193.32.162.84",
+   2
+  ],
+  [
+   "92.118.39.71",
+   1
+  ],
+  [
+   "92.118.39.63",
+   1
+  ],
+  [
+   "92.118.39.56",
+   1
+  ],
+  [
+   "80.94.92.55",
+   1
+  ],
+  [
+   "2.57.122.150",
+   1
+  ],
+  [
+   "92.118.39.78",
+   1
+  ]
+ ],
+ "probe_shape_top": [
+  [
+   "sh -c 'printf '\"'\"'\\n%s|%s\\n'\"'\"' '\"'\"'<nonce>_small_control'\"'\"' '\"'\"'<nonce>'\"'\"''",
+   6308
+  ],
+  [
+   "printf '\\n%s|%s\\n' '<nonce>_small_control' '<nonce>'",
+   6308
+  ],
+  [
+   "sh -c 'printf '\"'\"'\\n%s|%s\\n'\"'\"' '\"'\"'<nonce>_small_math'\"'\"' \"$((<n>*<n>+<n>))\"'",
+   6308
+  ],
+  [
+   "printf '\\n%s|%s\\n' '<nonce>_small_math' \"$((<n>*<n>+<n>))\"",
+   6308
+  ],
+  [
+   "sh -c 'printf '\"'\"'\\n%s|%s\\n'\"'\"' '\"'\"'<nonce>_small_pid'\"'\"' \"$$\"'",
+   6308
+  ],
+  [
+   "printf '\\n%s|%s\\n' '<nonce>_small_pid' \"$$\"",
+   6308
+  ],
+  [
+   "sh -c 'set -- '\"'\"'<nonce>_arg<n>'\"'\"' '\"'\"'<nonce>_arg<n>'\"'\"'; printf '\"'\"'\\n%s|%s\\n'\"'\"' '\"'\"'<nonce>_small_positional'\"'\"' \"$#|$<n>|$<n>\"'",
+   6308
+  ],
+  [
+   "set -- '<nonce>_arg<n>' '<nonce>_arg<n>'; printf '\\n%s|%s\\n' '<nonce>_small_positional' \"$#|$<n>|$<n>\"",
+   6308
+  ],
+  [
+   "sh -c 'f_<nonce>() { printf '\"'\"'\\n%s|%s\\n'\"'\"' '\"'\"'<nonce>_small_function'\"'\"' \"$<n>|$#\"; }; f_<nonce> '\"'\"'<nonce>_function_value'\"'\"''",
+   6308
+  ],
+  [
+   "f_<nonce>() { printf '\\n%s|%s\\n' '<nonce>_small_function' \"$<n>|$#\"; }; f_<nonce> '<nonce>_function_value'",
+   6308
+  ],
+  [
+   "sh -c 'printf '\"'\"'\\n%s\\n'\"'\"' '\"'\"'<nonce>_small_done'\"'\"''",
+   6308
+  ],
+  [
+   "printf '\\n%s\\n' '<nonce>_small_done'",
+   6308
+  ],
+  [
+   "echo; echo '<nonce>_transport_done'",
+   6298
+  ],
+  [
+   "if IFS=' ' read -r _filter_pid _filter_rest < /proc/self/stat; then _filter_status_pid=NA; _filter_ns=NA; _filter_status_ok=<n>; if [ -r /proc/self/status ]; then _filter_status_ok=<n>; while IFS=: read -r _filter_key _filter_values; do case \"$_filter_key\" in Pid) _filter_status_pid=$_filter_values;; NSpid) _filter_ns=$_filter_values;; esac; done < /proc/self/status; fi; printf '%s|%s|%s|%s|%s|%s|%s\\n' '<nonce>' \"$$\" \"$_filter_pid\" \"$((<n>*<n>))\" \"$_filter_status_pid\" \"$_filter_ns\" \"$_filter_status_ok\"; else printf '%s\\n' '<nonce>:NA'; fi",
+   5628
+  ],
+  [
+   "sh -c 'printf '\"'\"'\\n%s\\n'\"'\"' '\"'\"'<nonce>_begin'\"'\"'; sh -c '\"'\"'printf '\"'\"'\"'\"'\"'\"'\"'\"'%s\\n'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'<nonce>_control'\"'\"'\"'\"'\"'\"'\"'\"'; printf '\"'\"'\"'\"'\"'\"'\"'\"'\\n%s\\n'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'<nonce>_<n>_begin'\"'\"'\"'\"'\"'\"'\"'\"'; sh -c '\"'\"'\"'\"'\"'\"'\"'\"'if IFS='\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"' read -r _filter_pid _filter_rest < /proc/self/stat; then _filter_status_pid=NA; _filter_ns=NA; _filter_status_ok=<n>; if [ -r /proc/self/status ]; then _filter_status_ok=<n>; while IFS=: read -r _filter_key _filter_values; do case \"$_filter_key\" in Pid) _filter_status_pid=$_filter_values;; NSpid) _filter_ns=$_filter_values;; esac; done < /proc/self/status; fi; printf '\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'%s|%s|%s|%s|%s|%s|%s\\n'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'<nonce>'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"' \"$$\" \"$_filter_pid\" \"$((<n>*<n>))\" \"$_filter_status_pid\" \"$_filter_ns\" \"$_filter_status_ok\"; else printf '\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'%s\\n'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'<nonce>:NA'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'; fi'\"'\"'\"'\"'\"'\"'\"'\"' <n>>&<n>; _filter_status=$?; printf '\"'\"'\"'\"'\"'\"'\"'\"'\\n%s:%s\\n'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'<nonce>_<n>_end'\"'\"'\"'\"'\"'\"'\"'\"' \"$_filter_status\"; printf '\"'\"'\"'\"'\"'\"'\"'\"'\\n%s\\n'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'<nonce>_<n>_begin'\"'\"'\"'\"'\"'\"'\"'\"'; sh -c '\"'\"'\"'\"'\"'\"'\"'\"'if IFS='\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"' read -r _filter_pid _filter_rest < /proc/self/stat; then _filter_status_pid=NA; _filter_ns=NA; _filter_status_ok=<n>; if [ -r /proc/self/status ]; then _filter_status_ok=<n>; while IFS=: read -r _filter_key _filter_values; do case \"$_filter_key\" in Pid) _filter_status_pid=$_filter_values;; NSpid) _filter_ns=$_filter_values;; esac; done < /proc/self/status; fi; printf '\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'%s|%s|%s|%s|%s|%s|%s\\n'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"'\"",
+   2814
+  ],
+  [
+   "printf '\\n%s\\n' '<nonce>_begin'; sh -c 'printf '\"'\"'%s\\n'\"'\"' '\"'\"'<nonce>_control'\"'\"'; printf '\"'\"'\\n%s\\n'\"'\"' '\"'\"'<nonce>_<n>_begin'\"'\"'; sh -c '\"'\"'if IFS='\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"' read -r _filter_pid _filter_rest < /proc/self/stat; then _filter_status_pid=NA; _filter_ns=NA; _filter_status_ok=<n>; if [ -r /proc/self/status ]; then _filter_status_ok=<n>; while IFS=: read -r _filter_key _filter_values; do case \"$_filter_key\" in Pid) _filter_status_pid=$_filter_values;; NSpid) _filter_ns=$_filter_values;; esac; done < /proc/self/status; fi; printf '\"'\"'\"'\"'\"'\"'\"'\"'%s|%s|%s|%s|%s|%s|%s\\n'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'<nonce>'\"'\"'\"'\"'\"'\"'\"'\"' \"$$\" \"$_filter_pid\" \"$((<n>*<n>))\" \"$_filter_status_pid\" \"$_filter_ns\" \"$_filter_status_ok\"; else printf '\"'\"'\"'\"'\"'\"'\"'\"'%s\\n'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'<nonce>:NA'\"'\"'\"'\"'\"'\"'\"'\"'; fi'\"'\"' <n>>&<n>; _filter_status=$?; printf '\"'\"'\\n%s:%s\\n'\"'\"' '\"'\"'<nonce>_<n>_end'\"'\"' \"$_filter_status\"; printf '\"'\"'\\n%s\\n'\"'\"' '\"'\"'<nonce>_<n>_begin'\"'\"'; sh -c '\"'\"'if IFS='\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"' read -r _filter_pid _filter_rest < /proc/self/stat; then _filter_status_pid=NA; _filter_ns=NA; _filter_status_ok=<n>; if [ -r /proc/self/status ]; then _filter_status_ok=<n>; while IFS=: read -r _filter_key _filter_values; do case \"$_filter_key\" in Pid) _filter_status_pid=$_filter_values;; NSpid) _filter_ns=$_filter_values;; esac; done < /proc/self/status; fi; printf '\"'\"'\"'\"'\"'\"'\"'\"'%s|%s|%s|%s|%s|%s|%s\\n'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'<nonce>'\"'\"'\"'\"'\"'\"'\"'\"' \"$$\" \"$_filter_pid\" \"$((<n>*<n>))\" \"$_filter_status_pid\" \"$_filter_ns\" \"$_filter_status_ok\"; else printf '\"'\"'\"'\"'\"'\"'\"'\"'%s\\n'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'<nonce>:NA'\"'\"'\"'\"'\"'\"'\"'\"'; fi'\"'\"' <n>>&<n>; _filter_status=$?; printf '\"'\"'\\n%s:%s\\n'\"'\"' '\"'\"'<nonce>_<n>_end'\"'\"' \"$_filter_status\"; printf '\"'\"'\\n%s\\n'\"'\"' '\"'\"'<nonce>_<n>_begin'\"'\"'; sh -c '\"'\"'value=$((<n>+<n>)); if [ \"$value\" -eq <n> ]; then printf '\"'\"'\"'\"'\"'\"'\"'\"'%s\\n'\"'\"'\"'\"'\"'\"'\"'\"' '\"'\"'\"'\"'\"'\"'\"'\"'<nonce>'\"'\"'\"'\"'\"'\"'\"'\"' \"$value\" '\"'\"'\"'\"'\"'\"'\"'\"'branch-ok'\"'\"'\"'\"'\"'\"'\"'\"'; else exit <n>; fi'\"'\"' <n>>&<n>; _filter_status=$?; printf '\"'\"'\\n%s:%s\\n'\"'",
+   2814
+  ],
+  [
+   "printf '%s\\n' '<nonce>_control'; printf '\\n%s\\n' '<nonce>_<n>_begin'; sh -c 'if IFS='\"'\"' '\"'\"' read -r _filter_pid _filter_rest < /proc/self/stat; then _filter_status_pid=NA; _filter_ns=NA; _filter_status_ok=<n>; if [ -r /proc/self/status ]; then _filter_status_ok=<n>; while IFS=: read -r _filter_key _filter_values; do case \"$_filter_key\" in Pid) _filter_status_pid=$_filter_values;; NSpid) _filter_ns=$_filter_values;; esac; done < /proc/self/status; fi; printf '\"'\"'%s|%s|%s|%s|%s|%s|%s\\n'\"'\"' '\"'\"'<nonce>'\"'\"' \"$$\" \"$_filter_pid\" \"$((<n>*<n>))\" \"$_filter_status_pid\" \"$_filter_ns\" \"$_filter_status_ok\"; else printf '\"'\"'%s\\n'\"'\"' '\"'\"'<nonce>:NA'\"'\"'; fi' <n>>&<n>; _filter_status=$?; printf '\\n%s:%s\\n' '<nonce>_<n>_end' \"$_filter_status\"; printf '\\n%s\\n' '<nonce>_<n>_begin'; sh -c 'if IFS='\"'\"' '\"'\"' read -r _filter_pid _filter_rest < /proc/self/stat; then _filter_status_pid=NA; _filter_ns=NA; _filter_status_ok=<n>; if [ -r /proc/self/status ]; then _filter_status_ok=<n>; while IFS=: read -r _filter_key _filter_values; do case \"$_filter_key\" in Pid) _filter_status_pid=$_filter_values;; NSpid) _filter_ns=$_filter_values;; esac; done < /proc/self/status; fi; printf '\"'\"'%s|%s|%s|%s|%s|%s|%s\\n'\"'\"' '\"'\"'<nonce>'\"'\"' \"$$\" \"$_filter_pid\" \"$((<n>*<n>))\" \"$_filter_status_pid\" \"$_filter_ns\" \"$_filter_status_ok\"; else printf '\"'\"'%s\\n'\"'\"' '\"'\"'<nonce>:NA'\"'\"'; fi' <n>>&<n>; _filter_status=$?; printf '\\n%s:%s\\n' '<nonce>_<n>_end' \"$_filter_status\"; printf '\\n%s\\n' '<nonce>_<n>_begin'; sh -c 'value=$((<n>+<n>)); if [ \"$value\" -eq <n> ]; then printf '\"'\"'%s\\n'\"'\"' '\"'\"'<nonce>'\"'\"' \"$value\" '\"'\"'branch-ok'\"'\"'; else exit <n>; fi' <n>>&<n>; _filter_status=$?; printf '\\n%s:%s\\n' '<nonce>_<n>_end' \"$_filter_status\"; printf '\\n%s\\n' '<nonce>_<n>_begin'; sh -c 'printf '\"'\"'%s\\n'\"'\"' '\"'\"'<nonce>'\"'\"' | while IFS= read -r line; do printf '\"'\"'pipe=%s\\n'\"'\"' \"$line\"; done' <n>>&<n>; _filter_status=$?; printf '\\n%s:%s\\n' '<nonce>_<n>_end' \"$_filter_status\"; printf '\\n%s\\n' '<nonce>_<n>_begin'; sh -c 'v=outer; (v=inner; printf '\"'\"'child=%s\\n'\"",
+   2814
+  ],
+  [
+   "value=$((<n>+<n>)); if [ \"$value\" -eq <n> ]; then printf '%s\\n' '<nonce>' \"$value\" 'branch-ok'; else exit <n>; fi",
+   2814
+  ],
+  [
+   "printf '%s\\n' '<nonce>' | while IFS= read -r line; do printf 'pipe=%s\\n' \"$line\"; done",
+   2814
+  ],
+  [
+   "set -- '<nonce>' 'second value'; printf '%s|%s|%s\\n' \"$#\" \"$<n>\" \"$<n>\"",
+   2814
+  ],
+  [
+   "f_<nonce>() { printf 'arg=%s|count=%s\\n' \"$<n>\" \"$#\"; }; f_<nonce> '<nonce>'; printf '%s\\n' '<nonce>'",
+   2814
+  ],
+  [
+   "printf '%s\\n' '<nonce>' >&<n>; exit <n>",
+   2814
+  ],
+  [
+   "sh -c 'printf '\"'\"'\\n%s\\n'\"'\"' '\"'\"'<nonce>_begin'\"'\"'; sh -c '\"'\"'for _filter_utility in uname true cat sort head tail wc date; do if \"$_filter_utility\" </dev/null >/dev/null <n>>&<n>; then continue; fi; _filter_utility_ok=<n>; for _filter_path in \"/usr/bin/$_filter_utility\" \"/bin/$_filter_utility\"; do if \"$_filter_path\" </dev/null >/dev/null <n>>&<n>; then _filter_utility_ok=<n>; fi; done; if [ \"$_filter_utility_ok\" -eq <n> ]; then printf '\"'\"'\"'\"'\"'\"'\"'\"'%s\\n'\"'\"'\"'\"'\"'\"'\"'\"' utility-failed; exit <n>; fi; done; printf '\"'\"'\"'\"'\"'\"'\"'\"'%s\\n'\"'\"'\"'\"'\"'\"'\"'\"' utilities-ok'\"'\"'; _filter_status=$?; printf '\"'\"'\\n%s:%s\\n'\"'\"' '\"'\"'<nonce>_end'\"'\"' \"$_filter_status\"' <n>>&<n>",
+   330
+  ],
+  [
+   "printf '\\n%s\\n' '<nonce>_begin'; sh -c 'for _filter_utility in uname true cat sort head tail wc date; do if \"$_filter_utility\" </dev/null >/dev/null <n>>&<n>; then continue; fi; _filter_utility_ok=<n>; for _filter_path in \"/usr/bin/$_filter_utility\" \"/bin/$_filter_utility\"; do if \"$_filter_path\" </dev/null >/dev/null <n>>&<n>; then _filter_utility_ok=<n>; fi; done; if [ \"$_filter_utility_ok\" -eq <n> ]; then printf '\"'\"'%s\\n'\"'\"' utility-failed; exit <n>; fi; done; printf '\"'\"'%s\\n'\"'\"' utilities-ok'; _filter_status=$?; printf '\\n%s:%s\\n' '<nonce>_end' \"$_filter_status\"",
+   330
+  ]
+ ],
+ "first_words": {
+  "with_probe_traffic": [
+   [
+    "sh",
+    40992
+   ],
+   [
+    "printf",
+    36818
+   ],
+   [
+    "set",
+    9122
+   ],
+   [
+    "echo;",
+    6298
+   ],
+   [
+    "if",
+    5628
+   ],
+   [
+    "value=$((19+23));",
+    2814
+   ],
+   [
+    "f_check_4acde4b119a657e040def5804b310b1e()",
+    1
+   ],
+   [
+    "f_check_dacf8f015c99341623bfdec0597e6593()",
+    1
+   ],
+   [
+    "f_check_0288f0931db3ecd769055fa2ce34c5eb()",
+    1
+   ],
+   [
+    "f_check_817be72f8b1d170dea2c14b709dc76e6()",
+    1
+   ],
+   [
+    "f_check_73f2c9d2db3c578d23c32a5421caaaa7()",
+    1
+   ],
+   [
+    "f_check_6a6e51ae5da6dac3106c05027a7630c4()",
+    1
+   ],
+   [
+    "f_check_b317142d1e9060347d7b19419d644c74()",
+    1
+   ],
+   [
+    "f_check_3932aab56d695a1c718e812f20ece6c8()",
+    1
+   ],
+   [
+    "f_check_bff50d7e4fa4cce7ae0c24a229d30012()",
+    1
+   ]
+  ],
+  "without_probe_traffic": [
+   [
+    "uname",
+    30590
+   ],
+   [
+    "cd",
+    19211
+   ],
+   [
+    "echo",
+    6866
+   ],
+   [
+    "/bin/busybox",
+    6249
+   ],
+   [
+    "enable",
+    4544
+   ],
+   [
+    "system",
+    4540
+   ],
+   [
+    "shell",
+    4476
+   ],
+   [
+    "v=outer;",
+    2814
+   ],
+   [
+    "printf",
+    2814
+   ],
+   [
+    "sh",
+    2638
+   ],
+   [
+    "WILL",
+    2494
+   ],
+   [
+    "ping;",
+    1947
+   ],
+   [
+    "cat",
+    1561
+   ],
+   [
+    ">/var/.f",
+    963
+   ],
+   [
+    ">/var/tmp/.f",
+    963
+   ]
+  ]
+ }
+}

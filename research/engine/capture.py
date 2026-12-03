@@ -49,6 +49,7 @@ class Request:
     role: str
     body: str
     lab: str = ""
+    xff: str = ""
 
     @property
     def t(self) -> float:

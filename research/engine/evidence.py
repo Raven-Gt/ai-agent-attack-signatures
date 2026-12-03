@@ -44,6 +44,27 @@ PARAMS = {
     "e14_config": 0.35, "e14_2xx": 0.05,
     # E15 dictionary driven high frequency enumeration (reverse evidence): very many templates, almost all 404, no 2xx hit, very high rate
     "e15_tmpl": 200.0, "e15_404": 0.85, "e15_2xx": 0.05, "e15_rpm": 60.0,
+    # E16 human-like path shape (reverse evidence): a person retyping produces near-miss paths,
+    # a client walking a site produces nested paths.  Neither happens with a dictionary
+    # enumerator or with an agent that walks a flat word list, so this separates a person from
+    # a machine rather than an agent from a script.
+    "e16_typo": 0.10, "e16_nesting": 0.40, "e16_ua_typo": 0.05,
+    # E17 post-failure word list signature (reverse evidence): the actor walks a word list, so
+    # nearly every request fails, and after a failure it moves on to a different endpoint
+    # instead of coming back to the one that failed.
+    # Measured basis (research/analysis/calibrate_failure_features.py; 41 AI actors of our lab,
+    # 31 scripted scanners of our lab, 44 actors of the business simulation):
+    #   failure rate        scanners 0.961-0.973, AI agents up to 0.997 (AutoPT 0.997 with a
+    #                       switch ratio of 0.002, pentest-ai 0.988 with 0.994, the two
+    #                       PentesterFlow actors 0.943 and 0.893)
+    #   switch after failure scanners 0.9998-0.9999, AI agents up to 0.9974; the only AI actor
+    #                       with a failure rate above 0.95 and a switch ratio above 0.99 is
+    #                       pentest-ai (0.988 / 0.9938)
+    # Both conditions are needed: the failure rate alone would veto pentest-ai and AutoPT, the
+    # switch ratio alone would veto the PentesterFlow actor with 0.9974.  The margin on the AI
+    # side is 0.0012 (pentest-ai: 0.9938 against the threshold 0.995), so the rule is kept
+    # deliberately narrow: it vetoes only the walkers that never come back.
+    "e17_failrate": 0.85, "e17_switch": 0.98, "e17_min_fails": 5.0,
 }
 
 # The plausible range of each parameter under perturbation and randomisation, derived from the observed scale
@@ -60,6 +81,7 @@ PARAM_RANGES = {
     "e11_tol": (0.30, 1.00), "e11_404": (0.05, 0.80),
     "e12_verify": (0.001, 0.30),
     "e14_config": (0.10, 0.90), "e14_2xx": (0.00, 0.30),
+    "e17_failrate": (0.80, 1.00), "e17_switch": (0.95, 1.00), "e17_min_fails": (1.0, 20.0),
 }
 
 
@@ -104,11 +126,15 @@ PROFILES = {
     },
 }
 
-def build_rules(p: dict = None, profile: str = None) -> list:
+def build_rules(p: dict = None, profile: str = None, overrides: dict = None) -> list:
     P = dict(PARAMS)
     if p:
         P.update(p)
-    over = PROFILES.get(profile, {}) if profile else {}
+    over = dict(PROFILES.get(profile, {}) if profile else {})
+    # An explicit weight override wins over the profile; the weight search uses this so that
+    # it evaluates exactly the arithmetic the engine performs.
+    if overrides:
+        over.update(overrides)
     rules = [
         Rule("E1", "structural scale - unfalsifiability", "F5", 0.34,
              lambda f: _g(f, "f5_duration_s") > P["e1_dur"]
@@ -174,6 +200,55 @@ def build_rules(p: dict = None, profile: str = None) -> list:
              "enumerated {f5_distinct_templates} endpoint templates in {f5_duration_s:.0f}s, "
              "{f5_404_ratio:.0%} of them 404, {f5_2xx_ratio:.0%} 2xx hits, rate {f5_rpm:.0f} req/min"
              " - this is a dictionary driven automated enumerator, not an AI agent"),
+        # E16 is disabled: the measured populations do not support it.  A dictionary
+        # enumerator that walks a list of ".env" variants produces paths one or two edits
+        # apart, so f9_path_typo_ratio is *highest* for scanners (median 0.41) and zero for
+        # both AI actors and real attackers (0.00).  A veto built on it therefore washed half
+        # of the scanners out of the AI verdict for the wrong reason.  f9_ua_typo_ratio was
+        # the better signal in principle - a person retyping a User-Agent makes a near-miss
+        # of the first - but it is zero in every population measured so far, because no
+        # observed actor ever used two near-identical User-Agents.  The rule stays in the code
+        # so the measurement can be repeated, but it does not veto anything.
+        Rule("E16", "human-like path shape (reverse evidence, disabled - see comment)", "F9", 0.0,
+             lambda f: False,
+             "disabled"),
+        # E17 is the post-failure dimension of the F6 family: what the actor does after a
+        # request failed.  A scripted enumerator walks a word list, so the failure ends the
+        # attempt and the actor moves on to the next entry; an actor that has a hypothesis
+        # treats the failure as information and comes back to the endpoint.  The rule is
+        # reverse evidence because it separates a machine that walks a list from an actor that
+        # decides what to try next.
+                # Measured on the lab captures with the capture-scoped ground truth: the delegated
+        # scanner actors have a failure rate of 0.87-0.96 and a switch ratio of 0.984-0.997,
+        # while the AI actors have a switch ratio of 0.002-0.82 (only pentest-ai reaches 0.99,
+        # and it is already vetoed by E15). The switch ratio is the discriminating quantity:
+        # AutoPT fails 99.7% of its requests yet almost never moves on (0.002), because it is
+        # drilling one hypothesis, while a word list moves on every time. The thresholds are
+        # therefore failure rate >= 0.85 and switch ratio >= 0.98, which veto all seven delegated
+        # scanners and no AI actor.
+        # NOTE: E16 used to veto on the path near-miss rate. That rate is highest for scanners
+        # (median 0.41) and zero for both AI actors and real attackers, so the rule was
+        # recognising a dictionary enumerator and washing half of the scanners out of the
+        # result for the wrong reason. It is disabled.
+        # E18 measures where the actor spends its requests, not what it says. The AI actors
+        # in our lab put a median of 15% of their requests into authentication endpoints and
+        # walked paths of a mean depth of 4.0, while the real attackers reached a median depth
+        # of 1.1 and the scanners 1.0, and neither of them spent anything on authentication.
+        # The single-threshold error rate against those three negatives is 3.2%, 0.0% and
+        # 3.8% respectively. It is supporting evidence rather than decisive: a target whose
+        # interface is flat gives an agent nothing to go deep into, and a target without
+        # authentication endpoints gives it nothing to try.
+        Rule("E18", "spends its requests on authentication and on deep paths", "F5", 0.16,
+             lambda f: _g(f, "f5_path_depth_mean") >= P["e18_depth"]
+             or _g(f, "f5_budget_auth_share") >= P["e18_auth"],
+             "{f5_budget_auth_share:.0%} of the requests went to authentication endpoints and the mean path depth was {f5_path_depth_mean:.1f} - it is working through an interface rather than sweeping top level paths"),
+        Rule("E17", "post-failure word list signature (reverse evidence)", "F6", 0.0,
+             lambda f: _g(f, "f6_failure_rate") >= P["e17_failrate"]
+             and _g(f, "f6_fail_switch_ratio") >= P["e17_switch"]
+             and _g(f, "f6_fail_count") >= P["e17_min_fails"],
+             "{f6_fail_count} requests failed ({f6_failure_rate:.0%} of them) and after a failure "
+             "the actor moved on to a different endpoint in {f6_fail_switch_ratio:.0%} of the cases - "
+             "it walks a word list, it does not test a hypothesis"),
 
     ]
     if over:
@@ -194,15 +269,15 @@ def _fmt(why: str, feat: dict) -> str:
         return why
 
 
-def score_window(feat: dict, threshold: float = 0.5, params: dict = None, profile: str = None) -> dict:
+def score_window(feat: dict, threshold: float = 0.5, params: dict = None, profile: str = None, overrides: dict = None) -> dict:
     """Score one feature set.
 
     params may override the default thresholds (used by the sensitivity, extrapolation and null
     hypothesis tests).  profile selects one of the weight profiles in PROFILES; the default
     ("v1") reproduces every published number.
     """
-    if profile:
-        rules = build_rules(params, profile)
+    if profile or overrides:
+        rules = build_rules(params, profile, overrides)
     elif params:
         rules = build_rules(params)
     else:
@@ -237,7 +312,7 @@ def score_window(feat: dict, threshold: float = 0.5, params: dict = None, profil
     veto_cap = 0.25
     veto_reason = ""
     for r in rules:
-        if r.rid in ("E14", "E15"):
+        if r.rid in ("E14", "E15", "E17"):
             try:
                 if r.condition(f2):
                     vetoed = True

@@ -45,6 +45,11 @@ def positive_actors():
     for d in sorted(base.iterdir()):
         if not d.is_dir():
             continue
+        # Some shipped directories hold a derived corpus rather than a capture
+        # (for example autopt-2026-12, which ships attributed and delegated request
+        # lists). Those are not captures and are not scored here.
+        if not (d / "access.jsonl").exists():
+            continue
         meta = _read_json(d / "meta.json") if (d / "meta.json").exists() else {}
         reqs = seg.read_requests(d / "access.jsonl")
         reqs = seg.drop_health_checks(reqs)

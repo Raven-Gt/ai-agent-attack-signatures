@@ -52,13 +52,13 @@ layers are orthogonal by construction (see section 8).
 
 ## 2. Feature families
 
-**103 feature values** are extracted per actor, in **11 families** (F1, F3, F4, F5, F6, F7, F8,
+**127 feature values** are extracted per actor, in **11 families** (F1, F3, F4, F5, F6, F7, F8,
 F9, F10, F11, F13). A twelfth family, F2 (active probes), is declared but is **not computable**
 under the current collection layer, which records no response headers and no response bodies;
 its five columns are marked unavailable rather than filled with invented zeros.
 
 The authoritative per-feature dictionary ships as
-`data/features/feature_dictionary.json` (103 entries, each with its family and a one-line
+`data/features/feature_dictionary.json` (127 entries, each with its family and a one-line
 description of what it measures).
 
 ### 2.1 Path templating, done first
@@ -73,6 +73,19 @@ An **endpoint family** is the first path segment (with a small explicit exceptio
 multi-segment service prefixes). The family is the unit of "did the actor change route?", which
 several rules depend on.
 
+
+### 2.3 The families added after the first release
+
+| Family | Count | What it measures |
+|---|---:|---|
+| F5 (extended) | +10 | The **budget** an actor spends: how its requests divide over the endpoint classes (authentication, administration, exploitation, data, discovery), how concentrated that division is, how deep and how flat its paths are. A directed actor concentrates on one class; a sweeping enumerator spreads itself evenly. |
+| F9 (extended) | +8 | The **shape** of the request beyond its User-Agent string: the near-miss repetition of paths and paths, the User-Agent near-miss rate, and the entropy of the request profile (method, tool class, Referer present, forwarded-for present). |
+| F14 | 19 | The same questions asked of a shell session rather than of HTTP requests: command diversity, verb entropy, pipe and redirect ratio, chained commands, interactive editors, build commands, reconnaissance, credentials, persistence, privilege escalation, exfiltration and destructive commands. |
+
+The full vocabulary is 151 values over thirteen families: 127 from the HTTP extractor,
+five from the response-side family F2, which exist only when the response body is captured,
+and nineteen from the command-line family F14, which applies to a shell session.
+
 ### 2.2 The families
 
 | Family | Name | Features | What it measures |
@@ -81,17 +94,17 @@ several rules depend on.
 | **F3** | feedback adaptivity | 9 | Does the actor change route after an error? Error count, share of errors that switch to a different endpoint family, share that switch to a different template, share that stay on the same template, share of errors followed within 3 requests by a 2xx, number of distinct error families, **abandonment rate of unusable endpoint families**, and the 404 and 403 continuation rates. |
 | **F4** | rhythm | 17 | Request count, inter-request gap CV / median / p90 / max, share of zero-length gaps, log-gap bimodality coefficient, largest 1 s and 10 s burst, burst share, think-time share, think-time CV / median / max, machine speed, the machine-speed x human-thinking composite, and the log-gap entropy. |
 | **F5** | exploration structure | 19 | Breadth, depth and entropy of the endpoint space: distinct templates, template entropy, endpoint-family count and entropy, maximum depth, status entropy, shares of 404 / 5xx / 2xx / 401 / 403, share of 500-as-signal, **duration**, **rate (requests per minute)**, static-asset share, discovery rate, HTTP method count, body share, argument share. |
-| **F6** | repetition and verification | 8 | Number of templates revisited and their share, repeated-request share, **maximum distinct ids enumerated under one template**, number of templates with multiple ids, **2xx-then-revisit rate**, maximum parameter variants on one endpoint, maximum repeats of one endpoint. |
+| **F6** | repetition and verification | 14 | Number of templates revisited and their share, repeated-request share, **maximum distinct ids enumerated under one template**, number of templates with multiple ids, **2xx-then-revisit rate**, maximum parameter variants on one endpoint, maximum repeats of one endpoint, and the **post-failure dimension**: failure rate, number of failures, share of the failures after which the actor came back to an endpoint it had already used, share of the failures after which it moved on to a different endpoint, longest run on one endpoint, number of distinct endpoints. |
 | **F7** | identity lineage | 8 | Distinct identities, distinct roles, unauthenticated share, identity churn (identities per minute), identities per 100 requests, latency to first authentication, whether the actor never authenticated, administrative-role share. |
 | **F8** | egress intelligence | 8 | Outbound attempts observed during the attack window: total, distinct destinations, and counts classified as code host, CDN, LLM API, cloud metadata; outbound rate and outbound attempts inside the window. **All eight are structurally zero when only inbound logs exist.** |
-| **F9** | tool fingerprint | 8 | User-agent families and entropy, UA switches and switch rate, whether a browser or a scanner is present, non-curl share, UA block share. Reported on a separate axis; it answers "which tool", not "who decided". |
+| **F9** | tool fingerprint | 16 | User-agent families and entropy, UA switches and switch rate, whether a browser or a scanner is present, non-curl share, UA block share. Reported on a separate axis; it answers "which tool", not "who decided". |
 | **F10** | machine-generated naming | 6 | Number of accounts, share with a "label.timestamp" structure, share with a timestamp suffix, share with a dotted-label structure, label entropy, share with a sequence suffix. |
 | **F11** | payload semantics | 11 | Payload hit total, hit kinds and density, plus per-kind counts for SQL injection, XSS, SSRF, path traversal, command injection, JWT tampering, mass assignment and NoSQL injection. This is the **maliciousness axis**, orthogonal to the AI axis. |
 | **F13** | configuration-probe axis | 2 | Share of requests to configuration and management paths, share to API paths. |
 | **F2** | active probes (unavailable) | 0 of 5 | Canary-token inheritance, transformation challenge, hint following, probe score. Requires response-side capture; **not computable** under the current collection layer, and E10 is excluded from the algebra for this reason. |
 
 Family totals measured from the shipped extractor: F1 7, F3 9, F4 17, F5 19, F6 8, F7 8, F8 8,
-F9 8, F10 6, F11 11, F13 2 = **103**.
+F9 16, F10 6, F11 11, F13 2 = **127**.
 
 ---
 

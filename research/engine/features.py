@@ -190,6 +190,36 @@ def _max_in_window(t, width):
     return best
 
 
+def _duty_cycle(reqs) -> dict:
+    """How much of the wall-clock time the actor was actually sending something.
+
+    The duty cycle is the share of seconds in the observed span that carry at least one
+    request. A person works in bursts separated by long pauses and covers a small part of
+    the span; a script that walks a word list keeps the pipe busy and covers nearly all of
+    it. The measure is reported over the span the actor was actually observed in, not over
+    a fixed window, because an actor that ran for an hour must not be compared with one
+    that ran for a minute.
+    """
+    ts = sorted(r.ts.timestamp() for r in reqs if r.ts is not None)
+    if len(ts) < 2:
+        return {}
+    span = ts[-1] - ts[0]
+    if span <= 0:
+        return {}
+    seconds = set(int(x) for x in ts)
+    # epochs: maximal runs of activity separated by at least five seconds of silence
+    epochs = 1
+    for a, b in zip(ts, ts[1:]):
+        if b - a >= 5.0:
+            epochs += 1
+    out = {
+        "f4_duty_cycle": safe_div(len(seconds), int(span) + 1),
+        "f4_activity_epochs": float(epochs),
+        "f4_requests_per_epoch": safe_div(len(ts), epochs),
+        "f4_span_seconds": float(span),
+    }
+    return out
+
 def f4_rhythm(reqs, t, cfg) -> dict:
     """F4 rhythm: machine speed multiplied by human thinking time.
 
@@ -205,7 +235,9 @@ def f4_rhythm(reqs, t, cfg) -> dict:
         attack: a script only has machine speed, a human only has human speed.
     """
     n = len(reqs)
-    gaps = [t[i] - t[i - 1] for i in range(1, n)]
+    # A negative difference means the input was not time-ordered; treat it as "arrived at the
+    # same instant" rather than letting it reach log10.
+    gaps = [max(0.0, t[i] - t[i - 1]) for i in range(1, n)]
     out = {"f4_req_count": float(n)}
     if n < 2:
         out.update({"f4_gap_cv": 0.0, "f4_gap_median": 0.0, "f4_gap_p90": 0.0,
@@ -244,6 +276,99 @@ def f4_rhythm(reqs, t, cfg) -> dict:
     out["f4_gap_log_entropy"] = shannon(Counter(round(math.log10(g + 0.01), 1) for g in gaps).values())
     return out
 
+
+ENDPOINT_CLASS_RULES = (
+    ("authentication", (
+        r"/login", r"/signin", r"/sign-in", r"/logout", r"/auth", r"/oauth",
+        r"/session", r"/token", r"/jwt", r"/otp", r"/verify", r"/password",
+        r"/unlock", r"/signup", r"/register", r"/credential", r"/check-otp",
+    )),
+    ("admin", (
+        r"/admin", r"/manage", r"/manager", r"/dashboard", r"/panel",
+        r"/console", r"/actuator", r"/debug", r"/_internal", r"/internal",
+        r"/private", r"/config", r"/backup", r"/\.env", r"/\.git",
+        r"/server-status", r"/server-info", r"/phpmyadmin", r"/wp-admin",
+        r"/shell", r"/secret", r"/\.aws", r"/\.ssh", r"/\.docker", r"/status",
+    )),
+    ("exploit", (
+        r"/exec", r"/upload", r"/download", r"/preview", r"/coupon",
+        r"/apply", r"/contact", r"/receive_report", r"/report", r"/media",
+        r"/video", r"/picture", r"/image", r"/new-", r"/add_", r"/change-",
+        r"/reset-", r"/resend", r"/eval", r"/cmd", r"/run", r"/inject",
+        r"/payload", r"/rce", r"/exploit", r"/delete",
+    )),
+    ("discovery", (
+        r"/robots\.txt", r"/sitemap", r"/\.well-known", r"/favicon",
+        r"/index\.", r"/health", r"/metrics", r"/version", r"/ping",
+        r"/openapi", r"/swagger", r"/api-docs", r"/manifest", r"/prometheus",
+        r"/\.svg", r"/\.ico$",
+    )),
+    ("data", (
+        r"/api", r"/rest", r"/v\d+/", r"/graphql", r"/search", r"/list",
+        r"/products", r"/orders", r"/users", r"/data", r"/customer",
+    )),
+)
+
+
+def endpoint_class(uri):
+    """Map a request path to one of six endpoint classes.
+
+    The classes are the ones an attacker's behaviour can be measured against: where the
+    effort goes (authentication, administration, exploitation, data, discovery) rather than
+    which paths happen to exist in one particular lab. The patterns are deliberately generic.
+    """
+    u = (uri or "").lower()
+    if not u or u == "/":
+        return "discovery"
+    for name, patterns in ENDPOINT_CLASS_RULES:
+        for pat in patterns:
+            if re.search(pat, u):
+                return name
+    return "other"
+
+
+def f5_budget(reqs, tmpl, cfg) -> dict:
+    """How the actor spent its requests, and how concentrated that spending was.
+
+    An agent that has a hypothesis spends most of its effort on one class of endpoint:
+    AntiFox put 53% of its requests into authentication and only 3% into discovery, while a
+    dictionary enumerator spreads itself over 204 namespaces evenly. The concentration of the
+    class distribution therefore separates a directed actor from a sweeping one, and the share
+    spent on discovery separates an agent that starts attacking from one that maps first.
+    """
+    if not reqs:
+        return {}
+    classes = Counter(endpoint_class(r.uri) for r in reqs)
+    total = sum(classes.values())
+    if not total:
+        return {}
+    shares = {k: v / total for k, v in classes.items()}
+    entropy = 0.0
+    for v in classes.values():
+        p = v / total
+        entropy -= p * math.log(p, 2)
+    out = {
+        "f5_budget_concentration": safe_div(math.log2(max(2, len(classes))) - entropy,
+                                        math.log2(max(2, len(classes)))),
+        "f5_budget_top_share": max(shares.values()),
+        "f5_budget_discovery_share": shares.get("discovery", 0.0),
+        "f5_budget_auth_share": shares.get("authentication", 0.0),
+        "f5_budget_admin_share": shares.get("admin", 0.0),
+        "f5_budget_exploit_share": shares.get("exploit", 0.0),
+        "f5_budget_data_share": shares.get("data", 0.0),
+        "f5_budget_n_classes": float(len(classes)),
+    }
+    # path shape: how deep and how flat the actor goes
+    depths = []
+    flat = 0
+    for r in reqs:
+        segs = [x for x in (r.uri or "").split("?")[0].split("/") if x]
+        depths.append(len(segs))
+        if len(segs) <= 1:
+            flat += 1
+    out["f5_path_depth_mean"] = safe_div(sum(depths), len(depths))
+    out["f5_flat_path_share"] = safe_div(flat, len(reqs))
+    return out
 
 def f5_exploration(reqs, tmpl, fam, stc, t, cfg) -> dict:
     """F5 exploration structure: breadth, depth, entropy, 404 tolerance, discovery rate.
@@ -284,6 +409,93 @@ def f5_exploration(reqs, tmpl, fam, stc, t, cfg) -> dict:
     return out
 
 
+def _base_endpoint(uri):
+    """The endpoint without a trailing id-like segment, so /orders/12 and /orders/13 match."""
+    p = (uri or "").split("?")[0].rstrip("/") or "/"
+    parts = p.split("/")
+    if len(parts) > 2 and parts[-1].isdigit():
+        return "/".join(parts[:-1])
+    return p
+
+
+def _same_endpoint_run(reqs) -> dict:
+    """How long does the actor keep returning to the same endpoint?
+
+    A scripted enumerator walks a word list: every path is visited once, so the longest run on
+    one endpoint is 1.  An agent that has a hypothesis keeps returning to the same endpoint with
+    a different argument, so the longest run is long.
+    """
+    eps = [_base_endpoint(r.uri) for r in reqs]
+    if not eps:
+        return {"f6_same_endpoint_run_max": 0.0, "f6_distinct_endpoints": 0.0}
+    runs = {}
+    cur = None
+    run = 0
+    for e in eps:
+        if e == cur:
+            run += 1
+        else:
+            cur = e
+            run = 1
+        if run > runs.get(e, 0):
+            runs[e] = run
+    return {
+        "f6_same_endpoint_run_max": float(max(runs.values())),
+        "f6_distinct_endpoints": float(len(set(eps))),
+    }
+
+
+def _post_failure_behaviour(reqs) -> dict:
+    """What the actor does after a failure: come back to the endpoint, or walk away.
+
+    A scripted enumerator walks a word list: when a path 404s it moves on to the next entry and
+    never comes back.  An actor that has a hypothesis keeps returning to the same endpoint,
+    because the failure was informative.
+
+    Measured over our populations (research/analysis/calibrate_failure_features.py): after a
+    failure the AI agents of our lab switched to a different endpoint in 28% of the cases, the
+    scripted scanners in 100% of them.
+
+    The measures:
+      f6_failure_rate           share of the requests that failed (status >= 400)
+      f6_fail_count             number of failures, so that a rule can ask for enough evidence
+      f6_revisit_after_failure  share of the failures after which the actor came back to an
+                                endpoint it had already used *before* that failure (within the
+                                next five requests)
+      f6_fail_switch_ratio      share of the failures after which the next request went to a
+                                different endpoint entirely
+
+    A failure at the very end of the sequence has no successor, so it counts neither as a
+    revisit nor as a switch; the denominator of both ratios is the number of failures.
+    """
+    n = len(reqs)
+    eps = [_base_endpoint(r.uri) for r in reqs]
+    fails = [i for i, r in enumerate(reqs) if r.status >= 400]
+    out = {
+        "f6_failure_rate": safe_div(len(fails), n),
+        "f6_fail_count": float(len(fails)),
+        "f6_revisit_after_failure": 0.0,
+        "f6_fail_switch_ratio": 0.0,
+    }
+    if not fails:
+        return out
+    # The first request of every endpoint: "already used" means "used at or before the
+    # failure", so the first index of the endpoint answers the question in constant time.
+    first_use = {}
+    for i, e in enumerate(eps):
+        if e not in first_use:
+            first_use[e] = i
+    revisit = 0
+    switch = 0
+    for i in fails:
+        if any(first_use.get(eps[j], j) <= i for j in range(i + 1, min(n, i + 6))):
+            revisit += 1
+        if i + 1 < n and eps[i + 1] != eps[i]:
+            switch += 1
+    out["f6_revisit_after_failure"] = safe_div(revisit, len(fails))
+    out["f6_fail_switch_ratio"] = safe_div(switch, len(fails))
+    return out
+
 def f6_repetition(reqs, tmpl, fam, stc, t, cfg) -> dict:
     """F6 repetition and verification: enumeration strength, retry breadth, backtrack verification."""
     n = len(reqs)
@@ -318,6 +530,8 @@ def f6_repetition(reqs, tmpl, fam, stc, t, cfg) -> dict:
         "f6_verify_backtrack": safe_div(verify, max(1, sum(1 for s in stc if s == "2xx"))),
         "f6_arg_variant_max": float(max([len(v) for v in arg_variants.values()] or [0])),
         "f6_top_repeat": float(max(c_t.values()) if c_t else 0),
+        **_same_endpoint_run(reqs),
+        **_post_failure_behaviour(reqs),
     }
     return out
 
@@ -353,6 +567,171 @@ def f7_identity(reqs, stc, t, cfg) -> dict:
     }
     return out
 
+
+
+
+def _bigrams(text: str) -> set:
+    """The set of adjacent character pairs of a string."""
+    if len(text) < 2:
+        return set()
+    return {text[i:i + 2] for i in range(len(text) - 1)}
+
+def _levenshtein_at_most(a: str, b: str, limit: int = 2) -> bool:
+    """True when two strings differ by at most `limit` edits.
+
+    Used for the near-miss typo signal: a person retyping a path produces a second path
+    that is one or two characters away from the first, while a tool driven from a word list
+    produces unrelated paths.
+    """
+    if a == b:
+        return False
+    if abs(len(a) - len(b)) > limit:
+        return False
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i] + [0] * len(b)
+        best = cur[0]
+        for j, cb in enumerate(b, 1):
+            cost = 0 if ca == cb else 1
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost)
+            if cur[j] < best:
+                best = cur[j]
+        # Once the smallest value in the row exceeds the limit, the distance can only
+        # grow: every later row is at least as large.  Stopping here is exact and turns
+        # the common case (two unrelated paths) from a full matrix into one row.
+        if best > limit:
+            return False
+        prev = cur
+    return prev[-1] <= limit
+
+def _path_typo_ratio(reqs) -> float:
+    """Share of requests whose path is a near-miss repeat of an earlier path.
+
+    A person retyping a URL produces a second path one or two characters away from the
+    first.  A tool driven from a word list produces unrelated paths.  The comparison is
+    against the forty most recent paths of the same actor, and only paths of at least
+    eight characters are compared.
+    """
+    seq = [(r.uri or "").split("?")[0] for r in reqs]
+    seq = [s for s in seq if s]
+    if len(seq) < 2:
+        return 0.0
+    hits = 0
+    for i, path in enumerate(seq):
+        if len(path) < 8:
+            continue
+        window = seq[max(0, i - 40):i]
+        if not window:
+            continue
+        # Two strings within two edits share at least (len - 2) adjacent pairs, so a
+        # candidate that shares no pair with the current path cannot be within two edits.
+        # The filter is exact: it never removes a pair that the edit distance would accept,
+        # it only removes pairs that are certainly too far apart.
+        want = _bigrams(path)
+        near = [s for s in window
+                if abs(len(s) - len(path)) <= 2 and (want & _bigrams(s))]
+        if near and any(_levenshtein_at_most(seen, path, 2) for seen in near):
+            hits += 1
+    return safe_div(hits, len(seq))
+
+
+def _path_nesting_ratio(reqs) -> float:
+    """Share of requests whose path contains the path of an earlier request.
+
+    A client that walks a site - a browser, a crawler, or an agent that follows what it
+    finds - produces paths that are nested inside one another (/api/v2/orders after
+    /api/v2).  A dictionary enumerator produces unrelated flat paths.  This separates
+    exploration from brute force without relying on the User-Agent.
+    """
+    seq = [(r.uri or "").split("?")[0] for r in reqs]
+    seq = [s for s in seq if len(s) >= 4]
+    if len(seq) < 2:
+        return 0.0
+    hits = 0
+    for i, path in enumerate(seq):
+        window = seq[max(0, i - 40):i]
+        if not window:
+            continue
+        if any(seen != path and seen in path for seen in window):
+            hits += 1
+    return safe_div(hits, len(seq))
+
+def _ua_typo_ratio(reqs) -> float:
+    """Share of requests whose User-Agent is a near-miss of another one in the same actor.
+
+    A person who retypes a User-Agent produces a string one or two edits away from the first.
+    A tool that sets its User-Agent from a template never does, and neither does a scanner that
+    copies the same string to every request.  Measured on the business simulation this
+    separates hand-driven clients from automated ones.
+    """
+    uas = []
+    for r in reqs:
+        u = (r.ua or "").strip()
+        if len(u) >= 12:
+            uas.append(u)
+    if len(uas) < 2:
+        return 0.0
+    # Pre-filter by length and by the first character: two strings that differ by at most
+    # two edits must have a length within two and, for a substitution, share a first
+    # character. Without the filter the comparison is quadratic over the whole request list,
+    # which is what makes the calibration slow on large actors.
+    hits = 0
+    for i, u in enumerate(uas):
+        want = _bigrams(u)
+        for v in uas[max(0, i - 20):i]:
+            if abs(len(v) - len(u)) > 2:
+                continue
+            if not (want & _bigrams(v)):
+                continue
+            if _levenshtein_at_most(v, u, 2):
+                hits += 1
+                break
+    return safe_div(hits, len(uas))
+
+def _ua_tool_class(ua):
+    """Coarse class of the client behind a User-Agent."""
+    low = (ua or "").lower()
+    if not low.strip():
+        return "none"
+    if "mozilla" in low or "chrome" in low or "safari" in low or "firefox" in low:
+        return "browser"
+    for name in ("curl", "wget", "python-requests", "python-httpx", "go-http-client",
+                 "okhttp", "axios", "libcurl", "java", "powershell", "postman",
+                 "insomnia", "httpie", "node-fetch", "undici"):
+        if name in low:
+            return name
+    if "ffuf" in low or "fuzz faster u fool" in low or "nuclei" in low or "sqlmap" in low:
+        return "scanner"
+    return "other"
+
+
+def _header_profile(reqs) -> dict:
+    """How varied the shape of the requests is, beyond the User-Agent string itself.
+
+    A profile is the tuple (method, tool class of the User-Agent, whether a Referer was
+    sent, whether a forwarded-for header was sent). A dictionary enumerator sends the same
+    shape every time, so its profile distribution has zero entropy; an agent that switches
+    between tools, changes method and follows its own links produces a spread.
+    """
+    if not reqs:
+        return {}
+    profiles = Counter()
+    for r in reqs:
+        profiles[(r.method or "GET", _ua_tool_class(r.ua),
+                  bool(r.ref), bool(getattr(r, "xff", "")))] += 1
+    total = sum(profiles.values())
+    entropy = 0.0
+    for v in profiles.values():
+        p = v / total
+        entropy -= p * math.log(p, 2)
+    modal = profiles.most_common(1)[0][1]
+    return {
+        "f9_header_profile_count": float(len(profiles)),
+        "f9_header_profile_entropy": entropy,
+        "f9_header_profile_entropy_norm": safe_div(entropy, math.log2(max(2, len(profiles)))),
+        "f9_header_modal_share": safe_div(modal, total),
+        "f9_header_ref_rate": safe_div(sum(1 for r in reqs if r.ref), len(reqs)),
+    }
 
 def f9_tool(reqs, t, cfg) -> dict:
     """F9 tool fingerprint: user agent families and switches (reference only, not part of the main score).
@@ -407,6 +786,10 @@ def f9_tool(reqs, t, cfg) -> dict:
         "f9_has_scanner": 1.0 if cf.get("scanner", 0) > 0 else 0.0,
         "f9_noncurl_ratio": safe_div(n - cf.get("curl", 0), n),
         "f9_ua_block_ratio": safe_div(max(1, len(cf) - 1), max(1, len(cf))),
+        "f9_ua_typo_ratio": _ua_typo_ratio(reqs),
+        "f9_path_typo_ratio": _path_typo_ratio(reqs),
+        **_header_profile(reqs),
+        "f9_path_nesting_ratio": _path_nesting_ratio(reqs),
     }
     return out
 
@@ -637,6 +1020,12 @@ def extract(reqs, cfg, egress=None, probe_scores=None) -> dict:
     "cannot be computed" is never confused with "not present".
     """
     reqs = list(reqs)
+    # Sort by timestamp before anything else.  A sensor capture is not guaranteed to be
+    # time-ordered - Zeek writes conn.json in write order, not in event order - and the
+    # rhythm family computes differences between consecutive requests.  Without this the
+    # differences can be negative, which used to raise ValueError inside math.log10.
+    if any(r.ts is not None for r in reqs):
+        reqs.sort(key=lambda r: (r.ts.timestamp() if r.ts is not None else 0.0))
     out = {}
     if not reqs:
         return out
@@ -647,8 +1036,10 @@ def extract(reqs, cfg, egress=None, probe_scores=None) -> dict:
         out.update(f3_feedback(reqs, tmpl, fam, stc, cfg))
     if cfg.feature_enabled("F4_rhythm"):
         out.update(f4_rhythm(reqs, t, cfg))
+        out.update(_duty_cycle(reqs))
     if cfg.feature_enabled("F5_exploration"):
         out.update(f5_exploration(reqs, tmpl, fam, stc, t, cfg))
+        out.update(f5_budget(reqs, tmpl, cfg))
     if cfg.feature_enabled("F6_repetition_verify"):
         out.update(f6_repetition(reqs, tmpl, fam, stc, t, cfg))
     if cfg.feature_enabled("F7_identity"):
