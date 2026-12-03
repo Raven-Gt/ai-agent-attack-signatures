@@ -5,7 +5,7 @@
 # back, which is also the shortest path to a clean run of the matrix.
 set -uo pipefail
 export DOCKER_HOST=unix:///run/docker-native.sock
-NODELAB='/mnt/f/UserData/Desktop/北京中关村/数据文件/框架/cve-lab'
+# NODELAB='/mnt/f/UserData/Desktop////cve-lab'
 
 echo '=== 1. the vulnerable application (node 12 + mariadb 10.5) ==='
 docker rm -f cve-mariadb2 cve-lab-node12 >/dev/null 2>&1
