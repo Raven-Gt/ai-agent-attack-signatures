@@ -44,6 +44,8 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=0, help="0 means the whole file")
     ap.add_argument("--threshold", type=float, default=0.35)
     ap.add_argument("--out", default="")
+    ap.add_argument("--max-actor-requests", type=int, default=20000, help="actors larger than this are excluded and counted")
+    ap.add_argument("--window-seconds", type=int, default=600, help="split each address into windows; 0 keeps one actor per address")
     args = ap.parse_args(argv)
 
     import pyarrow.parquet as pq
@@ -124,20 +126,45 @@ def main(argv=None):
 
     print("read %d rows into %d actors in %.1fs" % (total, len(by_src), time.time() - t0))
 
+    # The decision unit is one actor: all the requests from one address inside one window.
+    # On the public internet an address carries a median of four requests, so the unit has
+    # to be a window rather than the whole address.
+    MAXA = args.max_actor_requests
+    buckets = defaultdict(list)
+    if args.window_seconds:
+        for src, reqs in by_src.items():
+            for r in reqs:
+                if r.ts is None:
+                    buckets[(src, 0)].append(r)
+                else:
+                    buckets[(src, int(r.ts.timestamp()) // args.window_seconds)].append(r)
+    else:
+        for src, reqs in by_src.items():
+            buckets[(src, 0)] = reqs
+    print("  actor units after windowing: %d" % len(buckets))
+
     scored = []
-    for src, reqs in by_src.items():
+    excluded = 0
+    too_small = 0
+    for key, reqs in buckets.items():
+        if len(reqs) > MAXA:
+            excluded += 1
+            continue
         if len(reqs) < 5:
+            too_small += 1
             continue
         f = fx.extract_features(reqs)
         s = ev.score_window(f, threshold=args.threshold)
-        scored.append({"src": src, "n": len(reqs), "score": s["score"],
-                     "verdict": s["verdict"],
-                     "fired": [x["rule"] for x in s.get("fired", [])]})
-
+        scored.append({"src": key[0], "window": key[1], "n": len(reqs), "score": s["score"],
+                      "verdict": s["verdict"],
+                      "fired": [x["rule"] for x in s.get("fired", [])]})
+    print("  units scored            : %d" % len(scored))
+    print("  units below 5 requests  : %d" % too_small)
+    print("  units above the cap     : %d" % excluded)
     flagged = [s for s in scored if s["score"] >= args.threshold]
     print()
     print("=== behavioural detector over public internet traffic ===")
-    print("  actors scored          : %d" % len(scored))
+
     print("  actors flagged at %.2f : %d  (%.4f%%)" % (args.threshold, len(flagged),
           100.0 * len(flagged) / max(1, len(scored))))
     from collections import Counter
