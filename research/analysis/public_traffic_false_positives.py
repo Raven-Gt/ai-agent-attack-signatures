@@ -15,7 +15,7 @@ import io
 import json
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
@@ -55,24 +55,29 @@ def main(argv=None):
     print("columns: %s" % cols)
     print("rows: %d" % pf.metadata.num_rows)
 
+    # Two passes. The first reads only the source address column, which the columnar
+    # store makes cheap, and counts how much each address carries. The second keeps only
+    # the addresses that carry enough requests to be scored at all: on the public internet
+    # the median address carries four requests, and holding all nine and a half million
+    # requests as objects exhausts memory.
+    counts = Counter()
+    for batch in pf.iter_batches(batch_size=500000, columns=["SrcIp"]):
+        counts.update(batch.to_pydict()["SrcIp"])
+    keep = {s for s, c in counts.items() if c >= 5}
+    print("  addresses seen: %d, with at least 5 requests: %d" % (len(counts), len(keep)))
+    del counts
+
     by_src = defaultdict(list)
     t0 = time.time()
     total = 0
-    for batch in pf.iter_batches(batch_size=200000):
+    wanted = ["SrcIp", "TimeStamp", "Method", "Path", "UriParam", "UserAgent"]
+    for batch in pf.iter_batches(batch_size=200000, columns=wanted):
         d = batch.to_pydict()
         names = list(d.keys())
-        # resolve the column names once per batch, case insensitively
         idx = {}
-        for want, alts in (("src", ("SrcIp", "src_ip", "src")),
-                          ("ts", ("TimeStamp", "ts", "timestamp")),
-                          ("method", ("Method", "method")),
-                          ("path", ("Path", "uri", "path")),
-                          ("args", ("UriParam", "args")),
-                          ("ua", ("UserAgent", "ua")),
-                          ("host", ("host",)),
-                          ("status", ("status",)),
-                          ("bytes", ("bytes",)),
-                          ("rt", ("rt",))):
+        for want, alts in (("src", ("SrcIp",)), ("ts", ("TimeStamp",)),
+                          ("method", ("Method",)), ("path", ("Path",)),
+                          ("args", ("UriParam",)), ("ua", ("UserAgent",))):
             for n in names:
                 if n.lower() in [a.lower() for a in alts]:
                     idx[want] = n
@@ -81,7 +86,7 @@ def main(argv=None):
         for i in range(n):
             total += 1
             src = str(d[idx["src"]][i]) if "src" in idx else ""
-            if not src:
+            if src not in keep:
                 continue
             ts = d[idx["ts"]][i] if "ts" in idx else None
             if isinstance(ts, str):
@@ -92,18 +97,6 @@ def main(argv=None):
             uri = str(d[idx["path"]][i]) if "path" in idx else "/"
             args_s = str(d[idx["args"]][i]) if "args" in idx else ""
             try:
-                status = int(d[idx["status"]][i]) if "status" in idx else 0
-            except Exception:
-                status = 0
-            try:
-                nbytes = int(d[idx["bytes"]][i]) if "bytes" in idx else 0
-            except Exception:
-                nbytes = 0
-            try:
-                rt = float(d[idx["rt"]][i]) if "rt" in idx else 0.0
-            except Exception:
-                rt = 0.0
-            try:
                 method = str(d[idx["method"]][i]).upper()
             except Exception:
                 method = "GET"
@@ -111,21 +104,13 @@ def main(argv=None):
                 ua = str(d[idx["ua"]][i])
             except Exception:
                 ua = ""
-            try:
-                host = str(d[idx["host"]][i])
-            except Exception:
-                host = ""
             by_src[src].append(Request(
                 ts=ts, rid="", src=src, method=method,
-                uri=uri, args=args_s, status=status, bytes=nbytes, rt=rt, urt="",
-                uaddr="", host=host, ua=ua,
+                uri=uri, args=args_s, status=0, bytes=0, rt=0.0, urt="",
+                uaddr="", host="", ua=ua,
                 ref="", user="", role="", body=""))
-        if args.limit and total >= args.limit:
-            break
-        print("  read %d rows, %d actors, %.1fs" % (total, len(by_src), time.time() - t0))
-
-    print("read %d rows into %d actors in %.1fs" % (total, len(by_src), time.time() - t0))
-
+        if total % 2000000 == 0:
+            print("  read %d rows, %d addresses kept, %.1fs" % (total, len(by_src), time.time() - t0))
     # The decision unit is one actor: all the requests from one address inside one window.
     # On the public internet an address carries a median of four requests, so the unit has
     # to be a window rather than the whole address.
@@ -167,7 +152,6 @@ def main(argv=None):
 
     print("  actors flagged at %.2f : %d  (%.4f%%)" % (args.threshold, len(flagged),
           100.0 * len(flagged) / max(1, len(scored))))
-    from collections import Counter
     c = Counter()
     for s in flagged:
         for r in s["fired"]:
