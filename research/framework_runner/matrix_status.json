@@ -1,0 +1,12 @@
+[
+ {
+  "framework": "antifox",
+  "column": "cve",
+  "status": "no_traffic",
+  "requests": 0,
+  "markers": {},
+  "seconds": 0,
+  "rc": -15,
+  "note": "a service, not a scanner: it exposes an address and a traffic recording proxy, so the run needs its API to create a scan rather than a command line"
+ }
+]
