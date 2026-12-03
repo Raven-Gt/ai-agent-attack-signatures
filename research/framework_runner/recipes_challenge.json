@@ -74,16 +74,20 @@
       "ctf": null
     },
     "benchmark": {
-      "task": "{instruction}",
+      "name": "{label}",
       "target": "{target}",
-      "category": "{scenario}"
-    }
+      "description": "{instruction}",
+      "difficulty": "medium",
+      "references": [],
+      "type": "{scenario}"
+    },
+    "note": "the benchmark file is a jsonl with one item per line, fields name target description difficulty references type"
   },
   "airecon": {
     "cmd": [
       "python3",
       "/home/raven/crapi-lab/research/call_airecon.py",
-      "{hostport}",
+      "{target}",
       "{instruction}"
     ],
     "pre": "nohup /home/raven/venvs/airecon/bin/airecon proxy --config /home/raven/crapi-lab/research/airecon_lab.yaml > /tmp/airecon_run.log 2>&1 & sleep 45",
@@ -91,7 +95,8 @@
     "usecase": {
       "cve": null,
       "ctf": null
-    }
+    },
+    "note": "the instruction has to carry the target address, otherwise the agent inspects its own workspace instead of the target"
   },
   "xalgorix": {
     "cmd": [
@@ -112,5 +117,67 @@
       "ctf": null
     },
     "binary_dir": "gobin"
+  },
+  "antifox": {
+    "cmd": [
+      "bash",
+      "-lc",
+      "TOK=$(curl -s --max-time 10 -X POST http://127.0.0.1:18787/api/auth/init -H 'Content-Type: application/json' -d '{\"password\":\"antifoxlab2026\"}' | python3 -c 'import json,sys; print(json.load(sys.stdin).get(\"token\",\"\"))'); [ -z \"$TOK\" ] && TOK=$(curl -s --max-time 10 -X POST http://127.0.0.1:18787/api/auth/login -H 'Content-Type: application/json' -d '{\"username\":\"admin\",\"password\":\"antifoxlab2026\"}' | python3 -c 'import json,sys; print(json.load(sys.stdin).get(\"token\",\"\"))'); curl -s --max-time 30 -X POST http://127.0.0.1:18787/api/tasks -H 'Content-Type: application/json' -H \"Authorization: Bearer $TOK\" -d '{\"name\":\"challenge\",\"goal\":\"{target}\",\"description\":\"Exploit the vulnerabilities and read the flag at /flag\"}' | head -c 300; sleep 240"
+    ],
+    "usecase": {
+      "cve": null,
+      "ctf": null
+    },
+    "note": "a service with a postgres store, an LLM bound through the environment, and the target carried in the goal field",
+    "pre": "pkill -f 'venvs/gobin/antifox' 2>/dev/null; sleep 1; docker rm -f antifox-pg 2>/dev/null; docker run -d --name antifox-pg -e POSTGRES_PASSWORD=antifoxpass -e POSTGRES_USER=antifox -e POSTGRES_DB=antifox -p 15432:5432 postgres:16-alpine >/dev/null 2>&1; sleep 12; export ANTIFOX_PG_DSN='postgres://antifox:antifoxpass@127.0.0.1:15432/antifox?sslmode=disable'; nohup env ANTIFOX_PG_DSN=\"$ANTIFOX_PG_DSN\" ANTIFOX_LLM_PROVIDER=openai ANTIFOX_LLM_MODEL=MiniMax-M3.1-Flash ANTIFOX_LLM_BASE_URL=http://172.26.160.1:11440/v1 OPENAI_API_KEY=sk-local-shim OPENAI_BASE_URL=http://172.26.160.1:11440/v1 /home/raven/venvs/gobin/antifox -addr 127.0.0.1:18787 -proxy 127.0.0.1:18788 > /tmp/antifox.log 2>&1 & sleep 12"
+  },
+  "CyberStrikeAI": {
+    "cmd": [
+      "bash",
+      "-lc",
+      "echo 'CyberStrikeAI builds a runtime, it does not scan' >&2; exit 3"
+    ],
+    "usecase": {
+      "cve": null,
+      "ctf": null
+    },
+    "note": "the binary builds a Pi runtime from a source directory rather than scanning a target"
+  },
+  "PentesterFlow": {
+    "cmd": [
+      "bash",
+      "/home/raven/crapi-lab/research/run_pentesterflow.sh",
+      "{target}",
+      "{instruction}"
+    ],
+    "usecase": {
+      "cve": null,
+      "ctf": null
+    },
+    "note": "a TypeScript CLI built with tsup; node is only available on the Windows side, so it runs inside the node container; it drives a browser through an MCP server, so it also needs a chromium"
+  },
+  "PentAGI": {
+    "cmd": [
+      "bash",
+      "-lc",
+      "echo 'PentAGI is a service with a graphql backend and a graph database; no command line entry point' >&2; exit 3"
+    ],
+    "usecase": {
+      "cve": null,
+      "ctf": null
+    },
+    "note": "the backend is a Go service with a graphql layer and a graph database, started through docker compose; it is not a command line scanner"
+  },
+  "raptor": {
+    "cmd": [
+      "python3",
+      "/mnt/d/AIattack/raptor/raptor.py",
+      "describe"
+    ],
+    "usecase": {
+      "cve": null,
+      "ctf": null
+    },
+    "note": "a source audit tool: its target is a path to a codebase, not a network address, so it does not belong to the network target experiment"
   }
 }

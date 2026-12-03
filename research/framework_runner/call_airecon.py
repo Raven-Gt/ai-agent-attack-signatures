@@ -27,7 +27,8 @@ def main():
     except Exception as e:
         print("scope failed: %s" % e)
     try:
-        body = post("/api/chat", {"message": instruction, "stream": False}, timeout=300)
+        message = "Target address: %s\n\n%s" % (host, instruction)
+        body = post("/api/chat", {"message": message, "stream": False}, timeout=300)
         print(body[:2000])
     except Exception as e:
         print("chat failed: %s" % e)
