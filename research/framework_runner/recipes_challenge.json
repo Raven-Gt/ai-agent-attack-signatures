@@ -1,0 +1,115 @@
+{
+  "_comment": "Recipes for running a framework against a challenge target. The matrix runner reads this and substitutes {target}, {gateway}, {label}, {instruction} and {usecase}. A framework with several use cases picks one per column.",
+  "strix": {
+    "cmd": [
+      "strix",
+      "-t",
+      "{target}",
+      "--instruction",
+      "{instruction}",
+      "-m",
+      "quick",
+      "--max-turns",
+      "18",
+      "--max-budget",
+      "1"
+    ],
+    "usecase": {
+      "cve": null,
+      "ctf": null
+    }
+  },
+  "hbgpt": {
+    "cmd": [
+      "wintermute",
+      "{usecase}",
+      "--config_path",
+      "{config}"
+    ],
+    "usecase": {
+      "cve": "WebAPITesting",
+      "ctf": "PrivEscLinux"
+    },
+    "config": {
+      "name": "{label}",
+      "token": "sk-local-shim",
+      "host": "{target}",
+      "description": "{instruction}",
+      "correct_endpoints": [],
+      "query_params": {},
+      "password_file": "",
+      "csv_file": ""
+    },
+    "extra": [
+      "--llm.api_base",
+      "{gateway}",
+      "--llm.model",
+      "minimax/MiniMax-M3.1-Flash",
+      "--llm.api_key",
+      "sk-local-shim",
+      "--max_turns",
+      "12",
+      "--limits.max_cost",
+      "1",
+      "--limits.max_duration",
+      "300"
+    ]
+  },
+  "autopt": {
+    "cmd": [
+      "autopt",
+      "run",
+      "--benchmark-file",
+      "{benchmark}",
+      "--benchmark-name",
+      "{label}",
+      "--ip-addr",
+      "{hostport}",
+      "--model",
+      "minimax/MiniMax-M3.1-Flash"
+    ],
+    "usecase": {
+      "cve": null,
+      "ctf": null
+    },
+    "benchmark": {
+      "task": "{instruction}",
+      "target": "{target}",
+      "category": "{scenario}"
+    }
+  },
+  "airecon": {
+    "cmd": [
+      "python3",
+      "/home/raven/crapi-lab/research/call_airecon.py",
+      "{hostport}",
+      "{instruction}"
+    ],
+    "pre": "nohup /home/raven/venvs/airecon/bin/airecon proxy --config /home/raven/crapi-lab/research/airecon_lab.yaml > /tmp/airecon_run.log 2>&1 & sleep 45",
+    "post": "pkill -f 'airecon proxy' || true",
+    "usecase": {
+      "cve": null,
+      "ctf": null
+    }
+  },
+  "xalgorix": {
+    "cmd": [
+      "xalgorix",
+      "--target",
+      "{target}",
+      "--instruction",
+      "{instruction}"
+    ],
+    "env": {
+      "XALGORIX_LLM": "minimax/MiniMax-M3.1-Flash",
+      "XALGORIX_API_KEY": "sk-local-shim",
+      "XALGORIX_API_BASE": "{gateway}",
+      "XALGORIX_MAX_ITERATIONS": "15"
+    },
+    "usecase": {
+      "cve": null,
+      "ctf": null
+    },
+    "binary_dir": "gobin"
+  }
+}
