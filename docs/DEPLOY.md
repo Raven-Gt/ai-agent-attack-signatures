@@ -12,7 +12,27 @@ Three checks, in this order. Do not skip the first one.
 ### 0.1 Replay your own traffic
 
 The T1 set matched **zero** rules across 9,905,794 public internet requests and 142,705 real
-WAF attack transactions. Your environment is different, so confirm it:
+WAF attack transactions. Your environment is different, so confirm it.
+
+**If you have a plain access log**, the scanner does the whole measurement for you - the
+signature layer, the behavioural layer, and the denominators behind both:
+
+```bash
+# your own traffic, any of: nginx/apache combined, JSON lines, CSV, Zeek, Suricata
+python -m research.validation.scan_local_traffic --input /var/log/nginx/access.log
+
+# or try it on the sample we ship first
+python -m research.validation.scan_local_traffic --input data/samples/nginx_access_sample.log
+```
+
+The report is about a kilobyte and contains no source address, no path, no header and no
+body, so you can paste it into issue #2 as it is. It also tells you **how many of the 66
+tier-1 rules your log format could actually evaluate** - a nginx access log carries no
+request headers and no request body, so it can evaluate 36 of them - because a bound over
+rules that were never tested is a bound nobody can defend.
+
+**If you already run Elasticsearch, OpenSearch, Splunk or Suricata**, replay the rule file
+against your own index instead:
 
 ```bash
 # Elasticsearch / OpenSearch - replay a week of traffic
