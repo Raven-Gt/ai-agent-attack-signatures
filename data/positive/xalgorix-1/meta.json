@@ -13,7 +13,7 @@
  "time_window": {
   "start": "2026-11-26T01:21:35+00:00",
   "end": "2026-11-26T01:23:01+00:00",
-  "duration_s": 86.0
+  "duration_s": 86
  },
  "ai_score": 0.5403519999999999,
  "decision_threshold": 0.35,
@@ -33,5 +33,6 @@
  "score_source_artifact": "evaluation JSON: methodology v3 (actors block)",
  "source_capture_sha256": "e339f81b10d701082c9f9d9a657a9d574d7d8001a32a45f60eb655c76839f0d2",
  "published_capture_sha256": "e339f81b10d701082c9f9d9a657a9d574d7d8001a32a45f60eb655c76839f0d2",
- "published_capture_bytes": 57099
+ "published_capture_bytes": 57099,
+ "scenario": "business"
 }
