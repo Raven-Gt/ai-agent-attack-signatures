@@ -45,6 +45,8 @@ def main(argv=None):
     ap.add_argument("--threshold", type=float, default=0.35)
     ap.add_argument("--out", default="")
     ap.add_argument("--max-actor-requests", type=int, default=20000, help="actors larger than this are excluded and counted")
+    ap.add_argument("--min-actor-requests", type=int, default=5,
+                    help="actors with fewer requests than this are counted but not scored")
     ap.add_argument("--window-seconds", type=int, default=600, help="split each address into windows; 0 keeps one actor per address")
     args = ap.parse_args(argv)
 
@@ -63,8 +65,11 @@ def main(argv=None):
     counts = Counter()
     for batch in pf.iter_batches(batch_size=500000, columns=["SrcIp"]):
         counts.update(batch.to_pydict()["SrcIp"])
-    keep = {s for s, c in counts.items() if c >= 5}
-    print("  addresses seen: %d, with at least 5 requests: %d" % (len(counts), len(keep)))
+    # Keep only the addresses that carry enough requests to be scored at all. Windowing can
+    # Keep only the addresses that carry enough requests to be scored. Windowing splits them
+    # further, so the threshold is deliberately lower than the scoring threshold.
+    keep = {s for s, c in counts.items() if c >= max(5, args.min_actor_requests // 4)}
+    print("  addresses seen: %d, kept: %d" % (len(counts), len(keep)))
     del counts
 
     by_src = defaultdict(list)
@@ -135,7 +140,7 @@ def main(argv=None):
         if len(reqs) > MAXA:
             excluded += 1
             continue
-        if len(reqs) < 5:
+        if len(reqs) < args.min_actor_requests:
             too_small += 1
             continue
         f = fx.extract_features(reqs)
