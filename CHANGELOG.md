@@ -62,6 +62,22 @@ All notable changes to this project are documented here. The format follows
 - **The README now carries a section on what was measured about agent behaviour**, with the
   quantities recomputed by scripts in this repository.
 
+- **E18 was a dead rule and is now live.** Its condition read two parameters that were never
+  added to the parameter table, so evaluating it raised a KeyError, the scoring path swallowed
+  the exception, and the rule never fired in any evaluation since it was added. The parameters
+  are now present: a mean request path depth of 2.0 and an authentication share of 0.08, both
+  derived from the measured populations. The effect is that the actor-level detection of AI
+  agents rises from 12 of 15 to 14 of 15 at the 0.35 threshold, while the false positive rate on
+  human actors stays at 0 of 6, on field scanners at 1 of 31 and on real attackers at 8 of 23.
+  The two actors that are now detected are the two airecon produced: one was labelled a human
+  operator and one a script because the framework delegates to ffuf, and both are agents.
+  The published capture-level figures are unchanged, which is why no continuous integration
+  check noticed: the check pins the capture-level number and the weights, and it never checks
+  that a rule's condition can be evaluated at all.
+- **Two features for the next rule**: the requests an actor spends per path template and the
+  variety of its arguments. On the sixty ground truth actors the first separates an agent from
+  a word list at 11.1% error and from a human at 23.8%. Both carry a weight of zero and change
+  no published number.
 ### Measurements
 
 - **A controlled comparison of the identity layer.** Replaying an agent's own recorded
