@@ -1,0 +1,1 @@
+{"actor_id":"ctf-host-strix-1","label":"ai_agent_positive","framework":"strix","variant":"ctf","capture_label":"ctf-strix","scenario":"ctf","note":"strix against a host-shaped target with a shell, a web service and a setuid escalation path; it walked the directory tree upwards systematically"}

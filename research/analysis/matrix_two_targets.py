@@ -87,7 +87,8 @@ def actors(cap):
 def main():
     caps = {
         "business": ROOT / "data" / "positive" / "strix-1",
-        "cve": ROOT / "data" / "positive" / "cve-node12-strix-1",
+        "cve": ROOT / "data" / "positive" / "cve-multi-strix-2",
+        "ctf": ROOT / "data" / "positive" / "ctf-host-strix-1",
     }
     feats = {}
     for name, cap in caps.items():
@@ -119,7 +120,7 @@ def main():
         print("  %-34s %-14.4f %-14.4f %s" % (k, am, bm, r))
 
     print("=== scoring ===")
-    for name in ("business", "cve"):
+    for name in ("business", "cve", "ctf"):
         for role, f, n in feats.get(name, []):
             s = ev.score_window(f, threshold=0.35)
             print("  %-10s %-16s n=%-7d score=%.4f %-14s fired=%s" % (name, role, n, s["score"], s["verdict"], ",".join(x["rule"] for x in s.get("fired", []))))
