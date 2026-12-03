@@ -143,7 +143,7 @@ def main(argv=None):
     for r in rows:
         print("  %-22s %-10s %s" % (r["framework"], r["scenario"], _classify(r)))
 
-    out = Path("/mnt/f/UserData/Desktop/北京中关村/数据文件/校准/framework_taxonomy.json")
+    out = Path("/mnt/f/UserData/Desktop/\u5317\u4eac\u4e2d\u5173\u6751/\u6570\u636e\u6587\u4ef6/\u6821\u51c6/framework_taxonomy.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     print("wrote %s" % out)
