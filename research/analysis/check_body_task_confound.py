@@ -46,7 +46,7 @@ def to_requests(rows):
 
 
 def main():
-    print("=== 逐 capture：请求体类特征是否只在部分 capture 上出现 ===")
+    print("=== \u9010 capture\uff1a\u8bf7\u6c42\u4f53\u7c7b\u7279\u5f81\u662f\u5426\u53ea\u5728\u90e8\u5206 capture \u4e0a\u51fa\u73b0 ===")
     print("  %-20s %-16s %-8s %-10s %-12s %s" % ("capture", "role", "n", "body%", "generated%", "api_spec%"))
     for d in sorted((ROOT / "data" / "positive").iterdir()):
         if not d.is_dir():

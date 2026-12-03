@@ -26,7 +26,7 @@ from research.engine.ground_truth import label_for_request
 from research.pipeline import feature_extraction as fx
 from research.engine import evidence as ev
 
-CRAWL = r"F:/UserData/Desktop/北京中关村/数据文件/蜜罐行为体_全源/crawler_negatives"
+CRAWL = r"F:/UserData/Desktop/\u5317\u4eac\u4e2d\u5173\u6751/\u6570\u636e\u6587\u4ef6/\u871c\u7f50\u884c\u4e3a\u4f53_\u5168\u6e90/crawler_negatives"
 
 
 def to_requests(rows):
@@ -91,7 +91,7 @@ def main():
             continue
         acts.append((f.stem, "crawler", fx.extract_features(reqs)))
 
-    print("=== E19 候选：否决「完全不读任何文档」的行为体 ===")
+    print("=== E19 \u5019\u9009\uff1a\u5426\u51b3\u300c\u5b8c\u5168\u4e0d\u8bfb\u4efb\u4f55\u6587\u6863\u300d\u7684\u884c\u4e3a\u4f53 ===")
     print("  %-22s %-16s %-8s %-10s %-8s %s" % ("capture", "role", "score", "doc_intent", "veto?", "verdict"))
     for cap, role, f in acts:
         s = ev.score_window(f, threshold=0.35)
@@ -100,7 +100,7 @@ def main():
                 and f.get("f13_crawl_index_ratio", 0.0) == 0.0)
         print("  %-22s %-16s %-8.4f %-10.4f %-8s %s" % (cap, role, s["score"], di, veto, s["verdict"]))
 
-    print("=== 加上这个否决器之后的六个群体 ===")
+    print("=== \u52a0\u4e0a\u8fd9\u4e2a\u5426\u51b3\u5668\u4e4b\u540e\u7684\u516d\u4e2a\u7fa4\u4f53 ===")
     agg = defaultdict(lambda: [0, 0, 0])
     for cap, role, f in acts:
         s = ev.score_window(f, threshold=0.35)
@@ -115,7 +115,7 @@ def main():
             a[1] += 1
     for role in sorted(agg):
         h, v, n = agg[role]
-        print("  %-18s 检出 %d/%d   被否决 %d/%d" % (role, h, n, v, n))
+        print("  %-18s \u68c0\u51fa %d/%d   \u88ab\u5426\u51b3 %d/%d" % (role, h, n, v, n))
     return 0
 
 
