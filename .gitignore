@@ -22,3 +22,8 @@ research/labs.json
 # Intermediate artefacts that are regenerated from the shipped captures
 research/analysis/artex_auth_sequence.json
 research/analysis/*_sequence.json
+
+# The shipped samples are inputs, not intermediates: the *.log rule above would
+# silently drop the nginx sample the deployment scanner is demonstrated on.
+!data/samples/*.log
+data/samples/*_report.json

@@ -98,8 +98,24 @@ are **not** included, for the opposite reason.
 
 ## Quick start
 
+**Start here: measure the rules against your own traffic before you deploy them.**
+
 ```bash
-# 1. deploy only T1 rules - T2 is generic attack semantics, T3 is generic tooling
+# 0. check the tool runs, on the sample we ship (10 seconds)
+python -m research.validation.scan_local_traffic --input data/samples/nginx_access_sample.log
+
+# 1. now run it on YOUR traffic - this is the number you actually care about
+python -m research.validation.scan_local_traffic --input /var/log/nginx/access.log
+```
+
+The report is about a kilobyte and contains counts, rule identifiers and score
+statistics. It contains no source address, no path, no header and no body, so it can be
+posted as it is. Every deployment of this rule set should measure its own false-positive
+rate first - see [`docs/VALIDATION_BY_DEPLOYER.md`](docs/VALIDATION_BY_DEPLOYER.md) for
+the public record of who has done that and what they found.
+
+```bash
+# 2. deploy only T1 rules - T2 is generic attack semantics, T3 is generic tooling
 grep -i 'tier.*T1' signatures/ioc_rules_es.kql | head
 
 # 2. replay your own recent traffic before going to production
@@ -160,6 +176,9 @@ its only tier-1 signature for the same reason.
 *That is the standard we hold every framework to, and it is why the signature set is
 trustworthy rather than merely plausible.*
 
+The full record, including what each maintainer corrected and which rule changed as a
+result, is in [`docs/MAINTAINER_CONFIRMATIONS.md`](docs/MAINTAINER_CONFIRMATIONS.md).
+
 ## Limitations (read before deploying)
 
 1. **Attribution is not detection.** The signatures answer *which framework sent this
@@ -196,7 +215,25 @@ your own markers better than we do.
 - tell us a signature no longer matches so we can retire it.
 
 You can also ask us to **remove** a signature for your framework; we will honour that.
-See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+**Nobody needs to write code to contribute.** The four most valuable corrections this
+repository has received were one sentence each: a maintainer saying a rule does not
+match their framework, or that a rule is really a generic attack string. If you tell us a
+rule is wrong we will check it, and we will either fix it or explain why you are right -
+and we thank you either way.
+
+The ladder, smallest first:
+
+| | Contribution | What you need |
+|---|---|---|
+| 1 | Measure the rules against your own traffic | one command |
+| 2 | Report a signature that no longer matches | the `stale-signature` template |
+| 3 | Question a tier assignment | the `research-idea` template |
+| 4 | Add your own framework's signature | a pull request |
+| 5 | Benchmark your detector on our published corpus | the corpus and the scripts |
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`docs/RESEARCH_AGENDA.md`](docs/RESEARCH_AGENDA.md)
+and [`docs/VALIDATION_BY_DEPLOYER.md`](docs/VALIDATION_BY_DEPLOYER.md).
 
 ## Project documents
 
@@ -209,6 +246,9 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 | [`docs/FRAMEWORK_COVERAGE.md`](docs/FRAMEWORK_COVERAGE.md) | Per-framework attribution matrix |
 | [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) | Where attribution provably fails |
 | [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) | Offensive risk of publishing this, and the maintenance model |
+| [`docs/RESEARCH_AGENDA.md`](docs/RESEARCH_AGENDA.md) | Seven questions we think we are getting wrong, with our own best guess attached |
+| [`docs/MAINTAINER_CONFIRMATIONS.md`](docs/MAINTAINER_CONFIRMATIONS.md) | What each upstream maintainer corrected, and what changed because of it |
+| [`docs/VALIDATION_BY_DEPLOYER.md`](docs/VALIDATION_BY_DEPLOYER.md) | False-positive rates measured by people deploying the rules in their own traffic |
 | [`data/DATASET_CARD.md`](data/DATASET_CARD.md) | Dataset provenance, licensing and limitations |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release history |
 
