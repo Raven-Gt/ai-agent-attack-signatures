@@ -10,7 +10,7 @@ open to outside contributions - see `CONTRIBUTING.md`.
 
 | | |
 |---|---|
-| Current | 614 rules across 44 framework labels; 66 tier-1 |
+| Current | 618 rules across 47 framework labels; 66 tier-1 |
 | Target | every framework with a target-side fingerprint has at least one tier-1 rule, and every tier-1 rule has been observed on real traffic at least once |
 
 ### In progress
@@ -34,7 +34,7 @@ open to outside contributions - see `CONTRIBUTING.md`.
 
 | | |
 |---|---|
-| Current | 103 features, 14 evidence rules, 86.7% segment recall at a 2.72% false-positive rate on 1,582 real attackers |
+| Current | 141 features, 17 evidence rules, 86.7% segment recall at a 2.72% false-positive rate on 1,582 real attackers |
 | Target | false-positive rate below 1% with a defensible confidence interval, which requires roughly 3,000 negative actors |
 
 ### In progress

@@ -85,7 +85,7 @@ The contributions are:
 1. A source-audited corpus of 65 codebases (64 third-party frameworks plus one in-house
    implementation) with a per-framework attribution
    matrix (Section 6).
-2. A tiered signature set of 614 rules with a documented derivation procedure, a
+2. A tiered signature set of 618 rules with a documented derivation procedure, a
    rule-usability screen, and zero hits on two real corpora (Sections 5.5 and 7.1).
 3. An actor-level behavioural detector with an explicit fusion model and an algebraically
    characterised decision rule (Sections 5.1-5.4).

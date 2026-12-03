@@ -52,7 +52,7 @@ layers are orthogonal by construction (see section 8).
 
 ## 2. Feature families
 
-**127 feature values** are extracted per actor, in **11 families** (F1, F3, F4, F5, F6, F7, F8,
+**141 feature values** are extracted per actor, in **11 families** (F1, F3, F4, F5, F6, F7, F8,
 F9, F10, F11, F13). A twelfth family, F2 (active probes), is declared but is **not computable**
 under the current collection layer, which records no response headers and no response bodies;
 its five columns are marked unavailable rather than filled with invented zeros.

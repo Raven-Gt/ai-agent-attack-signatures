@@ -6,6 +6,22 @@ measure the false-positive rate of the behaviour-level AI-attribution detector.
 The vectors are *derived* data: they contain no request content of any kind and no network address
 of any kind.
 
+## Note on the exported vectors
+
+The two files in this directory are the **exported evaluation set that ships with the
+repository**, and they were produced by an earlier revision of the extractor.
+
+| | |
+|---|---|
+| Columns in `actor_features.csv` | 112 = 9 metadata + **103** feature values |
+| Feature values in the current engine | **141** HTTP features in 11 families, plus 19 command-line features |
+
+**★ The exports are not regenerated automatically**, because they store feature vectors
+rather than the request lists the features are computed from, and the earlier revision's
+vectors cannot be rebuilt from what is in the repository. Any statement about the shipped
+evaluation set therefore refers to 103 feature values, while any statement about the
+detector refers to 141. The numbers published in the README and the paper are the ones
+computed by the current engine, and the continuous integration check recomputes them.
 ## Files
 
 | File | Shape | Description |

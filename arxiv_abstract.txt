@@ -13,16 +13,13 @@ description: |
   static source auditing with live traffic collection and scoring against three real-world
   corpora.
 
-  We extract 614 traffic signatures and tier them by attributability: 272 are
-  framework-exclusive and observable in an HTTP access log (T1), 131 express generic attack
-  semantics (T2), and 206 are generic tooling identifiers or over-broad patterns (T3). The
+  We extract 618 traffic signatures and tier them by attributability: 66 are framework-exclusive and observable in an HTTP access log (T1), 342 express generic attack semantics (T2), and 210 are generic tooling identifiers or over-broad patterns (T3). The
   T1 set is validated against 9,905,794 public internet requests from 80,987 source
   addresses and 142,705 real WAF attack transactions spanning 30 days; it matches zero
   rules in both corpora, and exactly one source address matches two or more rules.
 
   Alongside the signatures we build an actor-level behavioural detector whose decision unit
-  is the actor (all requests from one source address within a time window). Forty-three
-  features grouped into ten families feed fourteen evidence rules fused with a noisy-OR
+  is the actor (all requests from one source address within a time window). 141 features grouped into eleven families feed seventeen evidence rules fused with a noisy-OR
   model. Across 15 live agent captures covering 12 frameworks the detector reaches 86.7%
   segment recall and 83.3% framework recall (one-sided 95% lower bound 0.779), retains 90%
   recall under leave-one-framework-out, and runs at a 2.72% false-positive rate on 1,582
