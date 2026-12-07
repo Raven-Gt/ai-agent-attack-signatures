@@ -37,6 +37,21 @@ def call(path, payload=None, method=None, timeout=60):
         return 0, str(e)
 
 
+def _token(password):
+    """Obtain a session token, tolerating either answer shape.
+
+    The endpoint answers with a token when the store is initialised and with an error object
+    when it is not, so the response is parsed defensively and the login fallback is used.
+    """
+    for path, payload in (("/api/auth/init", {"password": password}),
+                        ("/api/auth/login", {"username": "admin", "password": password})):
+        status, body = call(path, payload)
+        if isinstance(body, dict):
+            tok = body.get("token")
+            if tok:
+                return tok
+    return ""
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--target", required=True)
@@ -45,6 +60,8 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     print("[antifox] auth status:", call("/api/auth/status"))
+    tok = _token("antifoxlab2026")
+    print("[antifox] token length:", len(tok))
     st, body = call("/api/auth/init", {"password": "labpass"})
     print("[antifox] auth init:", st, str(body)[:200])
     st, body = call("/api/auth/login", {"password": "labpass"})

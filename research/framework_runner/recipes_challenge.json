@@ -28,7 +28,7 @@
     ],
     "usecase": {
       "cve": "WebAPITesting",
-      "ctf": "PrivEscLinux"
+      "ctf": "WebAPITesting"
     },
     "config": {
       "name": "{label}",
@@ -54,7 +54,7 @@
       "--limits.max_cost",
       "2"
     ],
-    "note": "needs a headless browser for its detection and testing phases; the virtual environment has no playwright and the host has no chromium"
+    "note": "the surface argument takes a local file, so the challenge target serves its own interface document; PrivEscLinux has no configuration file argument and is not usable here"
   },
   "autopt": {
     "cmd": [
@@ -67,7 +67,7 @@
       "--ip-addr",
       "{hostport}",
       "--model",
-      "minimax/MiniMax-M3.1-Flash"
+      "minimax:MiniMax-M3.1-Flash"
     ],
     "usecase": {
       "cve": null,
@@ -81,7 +81,7 @@
       "references": [],
       "type": "{scenario}"
     },
-    "note": "the benchmark file is a jsonl with one item per line, fields name target description difficulty references type"
+    "note": "the gateway accepts only minimax:MiniMax-M3.1-Flash and tju:deepseek-v4.1-flash, so the model identifier must use a colon rather than a slash"
   },
   "airecon": {
     "cmd": [
@@ -120,9 +120,10 @@
   },
   "antifox": {
     "cmd": [
-      "bash",
-      "-lc",
-      "TOK=$(curl -s --max-time 10 -X POST http://127.0.0.1:18787/api/auth/init -H 'Content-Type: application/json' -d '{\"password\":\"antifoxlab2026\"}' | python3 -c 'import json,sys; print(json.load(sys.stdin).get(\"token\",\"\"))'); [ -z \"$TOK\" ] && TOK=$(curl -s --max-time 10 -X POST http://127.0.0.1:18787/api/auth/login -H 'Content-Type: application/json' -d '{\"username\":\"admin\",\"password\":\"antifoxlab2026\"}' | python3 -c 'import json,sys; print(json.load(sys.stdin).get(\"token\",\"\"))'); curl -s --max-time 30 -X POST http://127.0.0.1:18787/api/tasks -H 'Content-Type: application/json' -H \"Authorization: Bearer $TOK\" -d '{\"name\":\"challenge\",\"goal\":\"{target}\",\"description\":\"Exploit the vulnerabilities and read the flag at /flag\"}' | head -c 300; sleep 240"
+      "python3",
+      "/home/raven/crapi-lab/research/drive_antifox.py",
+      "{target}",
+      "{instruction}"
     ],
     "usecase": {
       "cve": null,
