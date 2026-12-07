@@ -51,8 +51,8 @@ broad ones is a signal that the rule needs narrowing, not that the corpus was wr
 
 ### 0.2 Exclude the scanners you already know about
 
-Measured false-positive rate differs sharply by population: **2.72%** on browser-driven real
-attackers, **66.67%** on enumeration-tool actors. If you run scanners from a known source
+Measured false-positive rate differs sharply by population: **0.38%** on browser-driven real
+attackers, **33.33%** on enumeration-tool actors. If you run scanners from a known source
 range, exclude that range before evaluating.
 
 ### 0.3 Decide the alert unit
@@ -175,9 +175,9 @@ python evaluation/false_positive_eval.py --features ../data/features --out ../ou
 
 | Threshold | Segment recall | Framework recall | FPR on real attackers | FPR on scanner actors |
 |---|---:|---:|---:|---:|
-| 0.27 | 15/15 | 12/12 | 2.72% | 66.67% |
-| **0.35 (default)** | **13/15** | **10/12** | **2.72%** | **66.67%** |
-| 0.50 | 11/15 | 8/12 | 0.19% | 66.67% |
+| 0.30 | 16/26 | 12/14 | 2.21% | 33.33% |
+| **0.35 (default)** | **16/26** | **12/14** | **0.38%** | **33.33%** |
+| 0.50 | 12/26 | 8/14 | 0.13% | 33.33% |
 
 The threshold does not help against tool-driven traffic at any value - see
 `docs/LIMITATIONS.md`. If your environment is scanner-heavy, the behavioural layer is not

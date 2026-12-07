@@ -117,7 +117,7 @@ def main(argv=None) -> int:
     if args.out:
         p = Path(args.out)
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps({"folds": rows}, ensure_ascii=False, indent=2, sort_keys=True),
+        p.write_text(json.dumps({"folds": rows, "results": rows}, ensure_ascii=False, indent=2, sort_keys=True),
                      encoding="utf-8")
         print("wrote", p)
     return 0

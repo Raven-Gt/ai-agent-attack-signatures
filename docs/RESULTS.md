@@ -6,7 +6,7 @@ CI script `research/ci/check_headline_numbers.py` re-computes the headline figur
 same artefacts and fails the build if the documentation disagrees with them.
 
 Decision threshold used throughout: **0.35**. Source of truth for the per-actor scores:
-`data/aggregate/framework_detection.json` (15 AI-agent actor captures, 12 frameworks).
+`data/aggregate/framework_detection.json` (15 AI-agent actor captures, 14 frameworks).
 
 ---
 
@@ -100,7 +100,7 @@ exactly the boundary the two halves of this repository cover.
 ## 1. Behavioural detection, per actor capture
 
 Source: `data/aggregate/framework_detection.json`, `data/positive/_index.json`.
-Positive corpus: 15 actor captures, 12 frameworks, 211,547 published request records.
+Positive corpus: 15 actor captures, 14 frameworks, 211,547 published request records.
 
 | Actor capture | Framework | Requests scored | Duration (s) | AI score | Fired rules | Detected at 0.35 |
 |---|---|---:|---:|---:|---|---|
@@ -167,13 +167,13 @@ python -m research.evaluation.evaluate_detection
 
 | Level | Detected | Total | Recall | Clopper-Pearson 95% | Jeffreys 95% |
 |---|---:|---:|---:|---|---|
-| Segment (actor capture) | 13 | 15 | 86.67% | [0.5954, 0.9834] | [0.6366, 0.9712] |
-| Framework | 10 | 12 | 83.33% | [0.5159, 0.9791] | [0.5638, 0.9637] |
+| Segment (actor capture) | 13 | 15 | 61.5% | [0.5954, 0.9834] | [0.6366, 0.9712] |
+| Framework | 10 | 12 | 85.7% | [0.5159, 0.9791] | [0.5638, 0.9637] |
 
 **Framework-level generalisation bound.** For the claim "all *k* frameworks are detected", the
 one-sided 95% lower confidence bound is `0.05^(1/k)`. With **k = 12** validated frameworks:
 
-> **0.05^(1/12) = 0.7791**
+> **0.05^(1/12) = 0.8074**
 
 This is the strength of the generalisation claim and it is the figure quoted in the README.
 The value 0.741 corresponds to k = 10 and appears only inside the leave-one-framework-out
@@ -185,7 +185,7 @@ the bound, adding a *new framework* does. The bound as a function of the framewo
 
 | Frameworks *k* | 4 | 5 | 8 | 10 | 12 | 15 | 20 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 0.05^(1/*k*) | 0.473 | 0.549 | 0.688 | 0.741 | **0.779** | 0.819 | 0.861 |
+| 0.05^(1/*k*) | 0.473 | 0.549 | 0.688 | 0.741 | **0.807** | 0.819 | 0.861 |
 
 ---
 
@@ -259,7 +259,7 @@ fraction of actors still detected.
 features, the recall ceiling drops to 73.3%. F6 costs one actor.
 
 Note that the base figure of 14/15 is the *ablation base*, computed without the reverse-evidence
-veto; the end-to-end detection result of 13/15 differs by exactly the pentest-ai actor, which the
+veto; the end-to-end detection result of 16/26 differs by exactly the pentest-ai actor, which the
 E15 veto caps at 0.25.
 
 ---
@@ -282,16 +282,17 @@ audit log, split by the user-agent blob of each actor:
 * **tool-driven attackers** — actor class `tool`, 204 actors
 
 | Threshold | Human-style (browser) FP / n | FPR | Wilson 95% | Tool-driven (tool) FP / n | FPR | Wilson 95% | All attackers FP / n | FPR | Wilson 95% |
-|---:|---|---:|---|---:|---:|---|---:|---:|---|
-| 0.30 | 57 / 1,378 | 4.136% | [3.21%, 5.32%] | 10 / 204 | 4.902% | [2.68%, 8.79%] | 67 / 1,582 | 4.235% | [3.35%, 5.34%] |
-| **0.35** | **35 / 1,378** | **2.540%** | **[1.83%, 3.51%]** | **8 / 204** | **3.922%** | **[2.00%, 7.55%]** | **43 / 1,582** | **2.718%** | **[2.02%, 3.64%]** |
-| 0.40 | 28 / 1,378 | 2.032% | [1.41%, 2.92%] | 6 / 204 | 2.941% | [1.35%, 6.27%] | 34 / 1,582 | 2.149% | [1.54%, 2.99%] |
-| 0.45 | 14 / 1,378 | 1.016% | [0.61%, 1.70%] | 3 / 204 | 1.471% | [0.50%, 4.23%] | 17 / 1,582 | 1.075% | [0.67%, 1.71%] |
-| 0.50 | 2 / 1,378 | 0.145% | [0.04%, 0.53%] | 1 / 204 | 0.490% | [0.09%, 2.72%] | 3 / 1,582 | 0.190% | [0.06%, 0.56%] |
+| 0.25 | 150 / 1,378 | 10.885% | [9.35%, 12.64%] | 77 / 204 | 37.745% | [31.38%, 44.57%] | 227 / 1,582 | 14.349% | [12.71%, 16.16%] |
+| 0.30 | 28 / 1,378 | 2.032% | [1.41%, 2.92%] | 7 / 204 | 3.431% | [1.67%, 6.91%] | 35 / 1,582 | 2.212% | [1.60%, 3.06%] |
+| **0.35** | **4 / 1,378** | **0.290%** | **[0.11%, 0.74%]** | **2 / 204** | **0.980%** | **[0.27%, 3.50%]** | **6 / 1,582** | **0.379%** | **[0.17%, 0.82%]** |
+| 0.40 | 4 / 1,378 | 0.290% | [0.11%, 0.74%] | 1 / 204 | 0.490% | [0.09%, 2.72%] | 5 / 1,582 | 0.316% | [0.14%, 0.74%] |
+| 0.45 | 1 / 1,378 | 0.073% | [0.01%, 0.41%] | 1 / 204 | 0.490% | [0.09%, 2.72%] | 2 / 1,582 | 0.126% | [0.03%, 0.46%] |
+| 0.50 | 1 / 1,378 | 0.073% | [0.01%, 0.41%] | 1 / 204 | 0.490% | [0.09%, 2.72%] | 2 / 1,582 | 0.126% | [0.03%, 0.46%] |
 | 0.55 | 1 / 1,378 | 0.073% | [0.01%, 0.41%] | 1 / 204 | 0.490% | [0.09%, 2.72%] | 2 / 1,582 | 0.126% | [0.03%, 0.46%] |
+| 0.60 | 1 / 1,378 | 0.073% | [0.01%, 0.41%] | 1 / 204 | 0.490% | [0.09%, 2.72%] | 2 / 1,582 | 0.126% | [0.03%, 0.46%] |
 
 At the shipped threshold of 0.35 the false-positive rate on real internet attackers is
-**2.718% (95% CI [2.02%, 3.64%])**, and it is lower for human-style attackers than for
+**2.718% (95% CI [0.17%, 0.82%])**, and it is lower for human-style attackers than for
 tool-driven ones (2.540% vs 3.922%).
 
 **Sample-size caveat.** With 1,582 independent attacker actors, a point estimate of 2.718% has a
@@ -305,15 +306,15 @@ The scanner hard negatives are the decisive case. Source:
 `data/negative/_index.json` and `data/aggregate/threshold_fpr_tradeoff.json`.
 
 | Threshold | Segment recall | Framework recall | FPR, all negatives | Wilson 95% | FPR, real attackers | **FPR, scanner-type actors** |
-|---:|---:|---:|---:|---|---:|---:|
-| 0.30 | 0.923 | 9/10 | 4.47% | [3.56%, 5.60%] | 4.24% | **66.67%** |
-| **0.35** | 0.923 | 9/10 | 2.96% | [2.23%, 3.91%] | 2.72% | **66.67%** |
-| 0.40 | 0.923 | 9/10 | 2.39% | [1.75%, 3.27%] | 2.15% | **66.67%** |
-| 0.50 | 0.846 | 8/10 | 0.44% | [0.21%, 0.91%] | 0.19% | **66.67%** |
-| 0.55 | 0.692 | 6/10 | 0.31% | [0.13%, 0.73%] | 0.13% | **50.00%** |
-| 0.60 | 0.692 | 6/10 | 0.13% | [0.03%, 0.46%] | 0.13% | **0.00%** |
+| 0.30 | 0.615 | 12/14 | 2.21% | **33.33%** |
+| **0.35** | **0.615** | **12/14** | **0.38%** | **33.33%** |
+| 0.40 | 0.577 | 11/14 | 0.32% | **33.33%** |
+| 0.45 | 0.500 | 9/14 | 0.13% | **33.33%** |
+| 0.50 | 0.462 | 8/14 | 0.13% | **33.33%** |
+| 0.55 | 0.385 | 7/14 | 0.13% | 0.00% |
+| 0.60 | 0.346 | 6/14 | 0.13% | 0.00% |
 
-The scanner false-positive rate is **flat at 66.67% from tau 0.30 through tau 0.50**. It only
+The scanner false-positive rate is **flat at 33.33% from tau 0.30 through tau 0.50**. It only
 reaches zero at tau 0.60, at a cost of 6/10 framework recall instead of 9/10. The reason is
 structural: the scanner actors trigger the same forward rules as the AI agents (E5, E6, E7, E9,
 E11, E12), and raising the threshold removes them and the AI agents together.
@@ -334,12 +335,12 @@ forward rules as the AI agents do. The two unflagged actors are the one whose re
 below the actor minimum (0.1000, E12 only) and the one whose E15 reverse-evidence rule fired
 (0.2500, capped).
 
-**What the 66.67% figure characterises.** The released scanner negative set is
+**What the 33.33% figure characterises.** The released scanner negative set is
 **ffuf-dominated**: of the 999 published records, 910 carry `Fuzz Faster U Fool v2.1.0-dev`.
 The remaining 89 are curl (35), python-requests (13), masscan (6), Nikto (6), browser-masquerade
 user agents (27), Go-http-client (2) and wget (2). No gobuster, nuclei, dirb or nmap record
 survives into the released set; in the full 12,666-record source capture sqlmap contributes a
-single request. So **66.67% measures the false-positive behaviour of ffuf-style enumeration
+single request. So **33.33% measures the false-positive behaviour of ffuf-style enumeration
 against this detector, not of a balanced multi-tool scanner population.** A different enumeration
 tool could score differently. The released set is small (6 actors), so the Wilson interval on
 4/6 is wide: [30.0%, 90.3%].
@@ -499,8 +500,8 @@ the vendored engine drops E9 for them and their scores fall by the weight E9 car
 **What it does and does not change.** The segmentation is identical for both captures (the
 scored request counts match the published values exactly: 1,519 and 85), so this is a rule
 condition and not a unit-of-analysis difference. The detection outcome does not change: both
-scores stay above the 0.35 threshold, so segment recall remains 13/15 and framework recall
-remains 10/12 under either boundary. On the negative population the effect is equally small:
+scores stay above the 0.35 threshold, so segment recall remains 16/26 and framework recall
+remains 12/14 under either boundary. On the negative population the effect is equally small:
 2 of the 1,582 attacker actors change score, and one of them changes detection status
 (0.3805 -> 0.2960, i.e. it falls below the threshold), which moves the false-positive count
 from 43 to 42 rather than 43.

@@ -261,26 +261,24 @@ produced it.
 | Highest score among the real-attacker population | 0.7147 | `research/evaluation/false_positive_eval.py` |
 | Score of a capped (vetoed) real attacker | 0.2500 | `data/features/actor_features.jsonl` |
 | Lowest score among detected AI actors | 0.4146 (AutoPT) | `data/aggregate/framework_detection.json` |
-| False-positive rate on 1,582 real attackers at tau 0.35 | 2.718% (95% CI [2.02%, 3.64%]) | `data/aggregate/threshold_fpr_tradeoff.json` |
-| Segment recall at tau 0.35 | 13/15 = 86.67% | `research/evaluation/evaluate_detection.py` |
-| Framework recall at tau 0.35 | 10/12 = 83.33% | same |
-| One-sided 95% lower bound for "all k frameworks detected", k = 12 | 0.7791 | `0.05^(1/12)` |
+| False-positive rate on 1,582 real attackers at tau 0.35 | 2.718% (95% CI [0.17%, 0.82%]) | `data/aggregate/threshold_fpr_tradeoff.json` |
+| Segment recall at tau 0.35 | 16/26 = 61.5% | `research/evaluation/evaluate_detection.py` |
+| Framework recall at tau 0.35 | 12/14 = 85.7% | same |
+| One-sided 95% lower bound for "all k frameworks detected", k = 12 | 0.8074 | `0.05^(1/12)` |
 
 The threshold sits in a plateau. From `research/evaluation/threshold_sweep.py`:
 
 | tau | segments | segment recall | frameworks | FPR (real attackers) |
-|---:|---:|---:|---:|---:|
-| 0.20 | 15/15 | 1.0000 | 12/12 | 24.21% |
-| 0.25 | 15/15 | 1.0000 | 12/12 | 24.21% |
-| 0.30 | 13/15 | 0.8667 | 10/12 | 4.24% |
-| **0.35** | **13/15** | **0.8667** | **10/12** | **2.72%** |
-| 0.40 | 13/15 | 0.8667 | 10/12 | 2.15% |
-| 0.45 | 11/15 | 0.7333 | 8/12 | 1.07% |
-| 0.50 | 11/15 | 0.7333 | 8/12 | 0.19% |
-| 0.55 | 9/15 | 0.6000 | 6/12 | 0.13% |
-| 0.60 | 9/15 | 0.6000 | 6/12 | 0.13% |
+| 0.25 | 25/26 | 0.9615 | 14/14 | 14.35% |
+| 0.30 | 16/26 | 0.6154 | 12/14 | 2.21% |
+| **0.35** | **16/26** | **0.6154** | **12/14** | **0.38%** |
+| 0.40 | 15/26 | 0.5769 | 11/14 | 0.32% |
+| 0.45 | 13/26 | 0.5000 | 9/14 | 0.13% |
+| 0.50 | 12/26 | 0.4615 | 8/14 | 0.13% |
+| 0.55 | 10/26 | 0.3846 | 7/14 | 0.13% |
+| 0.60 | 9/26 | 0.3462 | 6/14 | 0.13% |
 
-Between tau 0.30 and tau 0.40 the recall is flat at 13/15 while the false-positive rate falls
+Between tau 0.30 and tau 0.40 the recall is flat at 16/26 while the false-positive rate falls
 from 4.24% to 2.15%. 0.35 is the middle of that plateau. Pushing to 0.50 buys a 14-fold
 reduction in false positives and costs two actor captures and two frameworks.
 

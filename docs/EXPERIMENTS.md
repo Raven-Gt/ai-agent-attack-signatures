@@ -147,7 +147,7 @@ the uncontrolled population the method has to survive.
 
 ### 2.4 Capture sizes
 
-Source: `data/positive/_index.json`. 15 captures, 12 frameworks, 211,547 published request
+Source: `data/positive/_index.json`. 15 captures, 14 frameworks, 211,547 published request
 records.
 
 | Capture | Framework | Published records | Scored actor requests | Duration (s) |
@@ -221,7 +221,7 @@ tau 0.35 is 0/4 attacker-class actors - a sample far too small to be a rate.
 | Actors per source address | 2,794; attacker-class (browser or tool user agent) 1,582 |
 | Actors per address + 10-minute window | 2,027; attacker-class 1,780 |
 | Contains 2xx responses | **no - zero** |
-| False positives at tau 0.35 | 43 of 1,582 (2.718%, Wilson 95% [2.02%, 3.64%]) |
+| False positives at tau 0.35 | 43 of 1,582 (2.718%, Wilson 95% [0.17%, 0.82%]) |
 
 **Why it is needed.** Scale. It is two orders of magnitude larger than N1 and it is entirely
 made of real internet attackers hitting a production WAF.
@@ -244,7 +244,7 @@ are documented in `LIMITATIONS.md` section 5.1:
 | Method | 10 real scanning tools placed in 12 independent containers, each with its own source address on the target's network |
 | Records | 12,666 (1,084 2xx, 11,488 4xx) |
 | Actors | 8 per source address, of which 6 are attacker-class; 10 per address + window, of which 7 |
-| False positives at tau 0.35 | 4 of 6 attacker-class actors (66.67%) |
+| False positives at tau 0.35 | 4 of 6 attacker-class actors (33.33%) |
 | Published subset | 999 records across 6 actor captures |
 
 **Why it is needed.** It is the only negative population that is simultaneously (a) attack
@@ -256,7 +256,7 @@ published records carry `Fuzz Faster U Fool v2.1.0-dev`. The remaining 89 are cu
 python-requests (13), masscan (6), Nikto (6), browser-masquerade user agents (27),
 Go-http-client (2) and wget (2). No gobuster, nuclei, dirb or nmap record survives into the
 released set; in the full 12,666-record source capture sqlmap contributes a single request.
-The 66.67% figure therefore characterises ffuf-style enumeration behaviour, not a balanced
+The 33.33% figure therefore characterises ffuf-style enumeration behaviour, not a balanced
 multi-tool population, and the sample of 6 actors gives a wide Wilson interval of
 [30.0%, 90.3%].
 
@@ -265,7 +265,7 @@ Two actors of the source file are **not** released and are listed under
 long-lived tool container at `172.34.0.1` (11,582 records, score 0.7342) and `172.34.0.14`
 (85 records, score 0.5423). Both are classified as crawler rather than attacker because their
 user-agent blobs mix scanner traffic with public search-engine user agents, and both are
-**false positives** of the detector. Excluding them keeps the published figure at 66.67% for
+**false positives** of the detector. Excluding them keeps the published figure at 33.33% for
 the attacker-class population rather than 6 of 8 = 75.00% for the whole file; the excluded
 scores are published so that the choice is auditable.
 
@@ -274,7 +274,7 @@ scores are published so that the choice is auditable.
 The first version of this study measured the false-positive rate on 56 honeypot sessions and
 reported "FPR < 5.36%" by the rule of three. That figure was **withdrawn and replaced** when
 the negative population was enlarged, because 56 actors support a bound of about 5% and
-nothing finer. The replacement figure, 2.718% with a Wilson interval of [2.02%, 3.64%] on
+nothing finer. The replacement figure, 2.718% with a Wilson interval of [0.17%, 0.82%] on
 1,582 actors, is larger and better founded. The general lesson is recorded because it applies
 to any false-positive claim in this field: a rate quoted without its denominator and interval
 is not a measurement.

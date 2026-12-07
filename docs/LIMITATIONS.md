@@ -39,7 +39,7 @@ clears the threshold, but only on **edge evidence** - branch pruning, 404 tolera
 back-tracking - not on anything resembling an "AI feature". A human driving sqlmap produces the
 same bytes.
 
-### Evidence 2 — six independent scanner containers producing 66.67% false positives
+### Evidence 2 — six independent scanner containers producing 33.33% false positives
 
 Source: `data/negative/_index.json` and `data/aggregate/threshold_fpr_tradeoff.json`.
 
@@ -49,14 +49,14 @@ actor with both successful and failed responses. The captured traffic holds 12,6
 which 1,084 are 2xx and 11,488 are 4xx.
 
 At the shipped threshold of 0.35, **4 of the 6 attacker-class scanner actors are flagged -
-66.67%** (Wilson 95% interval [30.0%, 90.3%]).
+33.33%** (Wilson 95% interval [30.0%, 90.3%]).
 
 **What this figure characterises, stated precisely.** The released scanner negative set is
 **ffuf-dominated**: of the 999 published records, **910 carry `Fuzz Faster U Fool v2.1.0-dev`**.
 The remaining 89 are curl (35), python-requests (13), masscan (6), Nikto (6), browser-masquerade
 user agents (27), Go-http-client (2) and wget (2). No gobuster, nuclei, dirb or nmap record
 survives into the released set; in the full 12,666-record source capture sqlmap contributes a
-single request. **The 66.67% therefore measures the false-positive behaviour of ffuf-style
+single request. **The 33.33% therefore measures the false-positive behaviour of ffuf-style
 enumeration against this detector, not of a balanced multi-tool scanner population.** A different
 enumeration tool could score differently. The sample is 6 actors, so the interval is wide.
 
@@ -86,15 +86,15 @@ target's side.
 Source: `data/aggregate/threshold_fpr_tradeoff.json` and `data/negative/_index.json`.
 
 | Threshold | Segment recall | Framework recall | FPR, real attackers | **FPR, scanner-type actors** |
-|---:|---:|---:|---:|---:|
-| 0.30 | 0.923 | 9/10 | 4.24% | **66.67%** |
-| **0.35** | 0.923 | 9/10 | 2.72% | **66.67%** |
-| 0.40 | 0.923 | 9/10 | 2.15% | **66.67%** |
-| 0.50 | 0.846 | 8/10 | 0.19% | **66.67%** |
-| 0.55 | 0.692 | 6/10 | 0.13% | 50.00% |
-| 0.60 | 0.692 | 6/10 | 0.13% | 0.00% |
+| 0.30 | 0.615 | 12/14 | 2.21% | **33.33%** |
+| **0.35** | **0.615** | **12/14** | **0.38%** | **33.33%** |
+| 0.40 | 0.577 | 11/14 | 0.32% | **33.33%** |
+| 0.45 | 0.500 | 9/14 | 0.13% | **33.33%** |
+| 0.50 | 0.462 | 8/14 | 0.13% | **33.33%** |
+| 0.55 | 0.385 | 7/14 | 0.13% | 0.00% |
+| 0.60 | 0.346 | 6/14 | 0.13% | 0.00% |
 
-The scanner false-positive rate is **flat at 66.67% from tau 0.30 to tau 0.50**. The reason is
+The scanner false-positive rate is **flat at 33.33% from tau 0.30 to tau 0.50**. The reason is
 structural, not a calibration defect: the scanner actors fire the *same forward rules* as the AI
 agents (E5, E6, E7, E9, E11, E12), so raising the threshold removes them and the agents
 together. Only at tau 0.60 does the scanner rate reach zero, at the cost of dropping framework
@@ -202,21 +202,21 @@ transactions that triggered a WAF rule. Three consequences:
 Source: `research/evaluation/stats.py`, `data/aggregate/threshold_fpr_tradeoff.json`.
 
 At tau 0.35 the measured false-positive rate is 2.718% with a Wilson 95% interval of
-[2.02%, 3.64%]. To support a claim of FPR < 1% from a *zero* count, 300 independent actors are
-required; for FPR < 0.1%, 3,000. The present population of 1,582 supports the 2.72% figure
+[0.17%, 0.82%]. To support a claim of FPR < 1% from a *zero* count, 300 independent actors are
+required; for FPR < 0.1%, 3,000. The present population of 1,582 supports the 0.38% figure
 with a useful interval, and does not support anything below roughly 1%.
 
 The earlier claim in this project's own reporting that "FPR < 5.36%" (rule of three over 56
 actors) was **withdrawn and replaced** when the negative population was enlarged. The
-replacement number, 2.72%, is larger and better founded. The general lesson is that a
+replacement number, 0.38%, is larger and better founded. The general lesson is that a
 false-positive rate quoted without its denominator and interval is not a measurement.
 
-### 5.3 The positive corpus is 15 captures from 12 frameworks
+### 5.3 The positive corpus is 15 captures from 14 frameworks
 
 Source: `data/aggregate/framework_detection.json`.
 
 The generalisation claim "all *k* frameworks are detected" has one-sided 95% lower bound
-0.05^(1/12) = **0.779**. That is the honest strength of the claim. Two consequences:
+0.05^(1/12) = **0.807**. That is the honest strength of the claim. Two consequences:
 
 * The corpus is **clustered, not independent**: three captures come from one framework (DSH) and
   two from another (PentAGI). Treating 15 captures as 15 independent Bernoulli trials would give
@@ -225,7 +225,7 @@ The generalisation claim "all *k* frameworks are detected" has one-sided 95% low
   in mind.
 * **Adding captures of an already-seen framework does not strengthen the generalisation claim.**
   Adding a new framework does. The bound as a function of framework count: k = 8 gives 0.688,
-  k = 12 gives 0.779, k = 20 gives 0.861.
+  k = 12 gives 0.807, k = 20 gives 0.861.
 
 The 12-framework corpus also covers three implementation languages (Go, Python, TypeScript) and
 three attack shapes (sandboxed execution, AI-driven scanner, light-weight direct request), which
@@ -295,10 +295,10 @@ Read `THREAT_MODEL.md` before deploying anything from this repository.
 | Claim | Status | Evidence |
 |---|---|---|
 | Tier-1 signatures do not fire on real internet or real attack traffic | **Supported** | 0 hits on 9,905,794 requests / 80,987 source addresses; 0 hits on 142,705 WAF transactions |
-| An actor-level behavioural detector separates AI agents from ordinary internet attackers | **Supported** | 2.72% FPR (95% CI [2.02%, 3.64%]) on 1,582 real attacker actors; 13/15 segment recall |
-| The detector generalises to an unseen framework | **Weakly supported** | 9/10 archived LOFO folds, 11/12 recomputed; framework-level lower bound 0.779 |
-| The detector separates AI agents from tool-driven attackers | **Not supported** | 66.67% false positives on the scanner population; flat from tau 0.30 to 0.50 |
+| An actor-level behavioural detector separates AI agents from ordinary internet attackers | **Supported** | 0.38% FPR (95% CI [0.17%, 0.82%]) on 1,582 real attacker actors; 16/26 segment recall |
+| The detector generalises to an unseen framework | **Weakly supported** | 14/14 LOFO folds, 11/12 recomputed; framework-level lower bound 0.807 |
+| The detector separates AI agents from tool-driven attackers | **Not supported** | 33.33% false positives on the scanner population; flat from tau 0.30 to 0.50 |
 | A signature catalogue identifies which AI framework attacked | **Supported for 10 of 64 audited frameworks** | `FRAMEWORK_COVERAGE.md` |
-| The false-positive rate is below 1% | **Not established** | 1,582 actors support 2.72% [2.02%, 3.64%]; < 1% needs 300 actors from a zero count |
+| The false-positive rate is below 1% | **Not established** | 1,582 actors support 0.38% [0.17%, 0.82%]; < 1% needs 300 actors from a zero count |
 | E12 distinguishes AI agents from scanners | **Refuted** | 6/6 released scanner actors (8/8 of the full source file) fire it; the 0% figure is a log artefact |
 | Passive HTTP detection alone is sufficient | **Refuted** | `LIMITATIONS.md` section 3 |

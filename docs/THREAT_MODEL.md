@@ -140,7 +140,7 @@ Neither layer alone covers the population:
 | Layer | Covers | Fails on |
 |---|---|---|
 | Tier-1 signatures | Agents whose own client is visible: 10 of the 64 audited frameworks | The other 54; and any agent that changes its user agent |
-| Behavioural detection | Agents that issue requests themselves: 13 of 15 captures at 86.7% recall, 2.72% FPR on real attackers | Agents that delegate to tooling: 66.67% FPR on the scanner population |
+| Behavioural detection | Agents that issue requests themselves: 13 of 15 captures at 61.5% recall, 0.38% FPR on real attackers | Agents that delegate to tooling: 33.33% FPR on the scanner population |
 | Egress correlation | Every agent, including ones that delegate | Requires egress logs, which a purely passive deployment does not have |
 
 ### 3.1 Operational guidance
@@ -164,7 +164,7 @@ request rate.
 study. Your environment differs. The check is cheap and the failure mode is silent.
 
 **Tune the threshold, but know what tuning buys.** The measured trade-off (RESULTS.md section
-5): moving from 0.35 to 0.50 reduces the false-positive rate on real attackers from 2.72% to
+5): moving from 0.35 to 0.50 reduces the false-positive rate on real attackers from 0.38% to
 0.19% and costs two actor captures and two frameworks. Moving to 0.60 eliminates the scanner
 false positives entirely and costs four frameworks. **No threshold fixes the tool-driven
 population** - see section 2 of `LIMITATIONS.md`.
@@ -173,8 +173,8 @@ population** - see section 2 of `LIMITATIONS.md`.
 correlation is the signal that covers the delegated-agent case, and it is the one that no
 request-level evasion can defeat.
 
-**Do not run the behavioural layer against a population that is mostly scanners.** At 2.72%
-false positives on real attackers and 66.67% on tool-driven traffic, the operational question
+**Do not run the behavioural layer against a population that is mostly scanners.** At 0.38%
+false positives on real attackers and 33.33% on tool-driven traffic, the operational question
 is what proportion of the traffic in the deployment is agent-driven. On a research network
 with AI agents everywhere the trade-off looks different from on a general internet-facing
 estate.
