@@ -90,7 +90,7 @@ are **not** included, for the opposite reason.
 
 | Path | Contents |
 |---|---|
-| `signatures/` | The MIT-licensed subset: 452 rules (T1 56 / T2 245 / T3 151) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the metadata JSON |
+| `signatures/` | The MIT-licensed subset: 452 rules (T1 56 / T2 246 / T3 150) in Elasticsearch KQL, Splunk SPL, Suricata and Sigma, plus the metadata JSON |
 | `signatures/agpl/` | The copyleft-derived subset: 166 rules from AGPL/GPL upstream frameworks (T1 10), independently deployable, AGPL-3.0-or-later |
 | `docs/` | Methodology, results, framework coverage matrix, limitations, threat model, deployment guide |
 | `research/` | Reproducible pipeline, the detector, the evaluation code, and the CI checks |
