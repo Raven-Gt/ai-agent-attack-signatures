@@ -9,9 +9,9 @@
   "header": 9905794,
   "body": 2973866
  },
- "tier1_rules": 64,
- "tier1_zero_hit_rules": 64,
- "bonferroni_familywise_upper_bound": 3.608838890650119e-05,
+ "tier1_rules": 66,
+ "tier1_zero_hit_rules": 66,
+ "bonferroni_familywise_upper_bound": 3.8105964681603366e-05,
  "per_rule": [
   {
    "id": "IOC-015",
@@ -446,6 +446,22 @@
    "p_upper_95": 3.0285305751361273e-07
   },
   {
+   "id": "IOC-615",
+   "framework": "internet-census-mcp-scanner",
+   "field": "body",
+   "N_tests": 2973866,
+   "hits": 0,
+   "p_upper_95": 1.0087878875510866e-06
+  },
+  {
+   "id": "IOC-616",
+   "framework": "mcp-fingerprint-probe",
+   "field": "body",
+   "N_tests": 2973866,
+   "hits": 0,
+   "p_upper_95": 1.0087878875510866e-06
+  },
+  {
    "id": "IOC-060",
    "framework": "aracne",
    "field": "body",
@@ -555,17 +571,17 @@
    "req": 110808,
    "ips": 61
   },
-  "IOC-132": {
-   "req": 170,
-   "ips": 4
+  "IOC-045": {
+   "req": 8853,
+   "ips": 8
   },
   "IOC-317": {
    "req": 8156,
    "ips": 6
   },
-  "IOC-045": {
-   "req": 8853,
-   "ips": 8
+  "IOC-132": {
+   "req": 170,
+   "ips": 4
   },
   "IOC-245": {
    "req": 4,
