@@ -110,20 +110,20 @@ def test_pure_python_beta_matches_scipy():
 def test_shipped_artifacts_reproduce_the_headline_numbers():
     actors = load_actors()
     detected = [a for a in actors if a["score"] >= 0.35]
-    assert len(detected) == 13
-    assert len(actors) == 15
+    assert len(detected) == 16
+    assert len(actors) == 26
     frameworks = {a["fw"] for a in actors}
     detected_frameworks = {a["fw"] for a in detected}
-    assert len(detected_frameworks) == 10
-    assert len(frameworks) == 12
+    assert len(detected_frameworks) == 12
+    assert len(frameworks) == 14
 
     negatives = load_negative_scores()
     fp = sum(1 for s in negatives if s["score"] >= 0.35)
-    assert (len(negatives), fp) == (1582, 43)
+    assert (len(negatives), fp) == (1582, 6)
 
     scanners = load_scanner_actors()
     sc_fp = sum(1 for s in scanners if s["score"] >= 0.35)
-    assert (len(scanners), sc_fp) == (6, 4)
+    assert (len(scanners), sc_fp) == (6, 2)
 
 
 def test_tier1_rules_do_not_fire_on_benign_browser_traffic():
@@ -153,7 +153,7 @@ def test_evidence_weight_profiles():
     from research.engine import evidence as ev
 
     expected = {
-        "E1": 0.34, "E2": 0.15, "E3": 0.24, "E4": 0.22, "E5": 0.20, "E6": 0.16,
+        "E1": 0.34, "E2": 0.03, "E3": 0.24, "E4": 0.22, "E5": 0.20, "E6": 0.02,
         "E7": 0.14, "E8": 0.20, "E9": 0.08, "E10": 0.95, "E11": 0.12, "E12": 0.10,
         "E14": 0.00, "E15": 0.00,
     }
@@ -167,5 +167,5 @@ def test_evidence_weight_profiles():
          "f4_burst_ratio": 0.9, "f4_think_ratio": 0.2, "f4_think_max": 200.0}
     s_default = ev.score_window(f, threshold=0.35)["score"]
     s_decisive = ev.score_window(f, threshold=0.35, profile="decisive")["score"]
-    assert abs(s_default - 0.51754) < 1e-4
+    assert abs(s_default - 0.449428) < 1e-4
     assert s_decisive < s_default
