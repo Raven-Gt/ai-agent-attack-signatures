@@ -33,7 +33,7 @@ except Exception:
 ROOT = Path(__file__).resolve().parents[2]
 
 # Files whose content is a record of what a past release shipped.  They are history.
-HISTORY = ("CHANGELOG.md",)
+HISTORY = ("CHANGELOG.md", "RELEASE_NOTES.md")
 # Directories that describe an earlier revision of the repository and are kept as they are,
 # because their subject is that earlier revision.
 HISTORY_PREFIXES = ("data/",)

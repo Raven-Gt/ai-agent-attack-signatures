@@ -292,7 +292,7 @@
    "runtime_status": "blocked-recorded",
    "runtime_capture_label": "",
    "target_side_attributable": "no",
-   "runtime_note": "Not a penetration-testing framework; the image cannot be pulled. Its only tier-1 rule (IOC-001) was demoted to tier 2 after the upstream maintainer confirmed the User-Agent is the shared default of the @mixedbread-ai/unstructured downloader and may be sent by any HTTP client."
+   "runtime_note": "Not a penetration-testing framework; the image cannot be pulled. Its only framework-identifying rule (IOC-001) was demoted to tier 3 after the upstream maintainer confirmed the User-Agent is the shared default of the @mixedbread-ai/unstructured downloader and may be sent by any HTTP client, and confirmed it stays in the list because it still marks the tool."
   },
   {
    "repository": "airecon",
@@ -635,7 +635,7 @@
    "runtime_status": "blocked-recorded",
    "runtime_capture_label": "",
    "target_side_attributable": "no",
-   "runtime_note": "Requires a self-hosted answer-platform API and the Anthropic protocol."
+   "runtime_note": "Blocked at runtime by design, as the upstream maintainer confirmed: the engine hard-verifies the competition arena API at boot through BENCHMARK_BASE_URL, so running it against any other target requires adapting that platform wiring first (README, \"use this mechanism in your own scenario\"). No target-side fingerprint exists by design either, because the tool shells out to standard tooling such as curl, nuclei, ffuf and sqlmap, so nothing framework-specific reaches the target. The 15 signatures held are generic payloads from the public knowledge base and none is exclusive, so the tier-2 and tier-3 classification is correct. The project is for authorized testing and educational research (DISCLAIMER.md), not for running as-is against arbitrary targets."
   },
   {
    "repository": "scopeweaver",
