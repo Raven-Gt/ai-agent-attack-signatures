@@ -3,7 +3,7 @@
 [![CI](https://github.com/Raven-Gt/ai-agent-attack-signatures/actions/workflows/ci.yml/badge.svg)](https://github.com/Raven-Gt/ai-agent-attack-signatures/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Rules](https://img.shields.io/badge/signatures-618%20rules%20(T1%2066)-blue.svg)](signatures/rules.json)
-[![Datasets](https://img.shields.io/badge/dataset-16%20agent%20captures%20%2B%2068%2C874%20honeypot%20actors-lightgrey.svg)](data/)
+[[![Datasets](https://img.shields.io/badge/dataset-26%20agent%20captures%20%2B%2068%2C874%20honeypot%20actors-lightgrey.svg)](data/)
 [![Validated](https://img.shields.io/badge/0%20false%20positives%20on%209.9M%20requests-brightgreen.svg)](docs/RESULTS.md)
 [![Cite](https://img.shields.io/badge/cite-CITATION.cff-blue.svg)](CITATION.cff)
 
@@ -14,7 +14,7 @@
 codebases.** They match **zero** rules across 9,905,794 real internet requests and 142,705
 real WAF attack transactions.
 
-But only **10 of the 65** frameworks leave anything attributable on the target side, and
+But only **12 of the 65** frameworks leave anything attributable on the target side, and
 **that boundary is the useful result**: it is where attribution stops working, and we measure
 it instead of hiding it.
 
@@ -62,7 +62,7 @@ Everything the numbers above are computed on is shipped here, with provenance.
 
 | Path | Contents |
 |---|---|
-| `data/positive/` | 16 AI-agent attack captures, 221,592 requests, 17 frameworks |
+| `data/positive/` | 26 AI-agent attack captures, 319,580 requests, 14 frameworks |
 | `data/negative/` | Tool-driven scanner captures, plus the honeypot actor sets |
 | `data/features/` | Pseudonymised per-actor feature vectors (the evaluation set) |
 | `data/aggregate/` | Every result table, the framework coverage matrix, rule validation statistics, checksums |
@@ -143,11 +143,11 @@ generic tooling identifiers) and are excluded from deployment.
 
 | Metric | Value |
 |---|---|
-| AI-agent actors captured (15 segments / 12 frameworks) | segment recall **13/15 = 86.7%** |
-| | framework recall **10/12 = 83.3%**, one-sided 95% lower bound **0.779** (0.05^(1/12)) |
-| | leave-one-framework-out recall **9/10 = 90.0%** |
-| False-positive rate on real attackers (1,582 actors) | **2.72%** (95% CI [2.02%, 3.64%]) |
-| False-positive rate on tool-driven scanner actors | **66.67%** (4 of 6 actors; sample is ffuf-dominated - see Limitations) |
+| AI-agent actors captured (26 segments / 14 frameworks) | segment recall **16/26 = 61.5%** |
+| | framework recall **12/14 = 85.7%**, one-sided 95% lower bound **0.807** (0.05^(1/14)) |
+| | leave-one-framework-out recall **14/14 = 100%** |
+| False-positive rate on real attackers (1,582 actors) | **0.38%** (95% CI [0.17%, 0.82%]) |
+| False-positive rate on tool-driven scanner actors | **33.33%** (2 of 6 actors; sample is ffuf-dominated - see Limitations) |
 | False-positive rate on 9.9M real public internet requests | **0.0517%** (46 of 88,911 actors, one-hour window, actors under 20 requests not scored) |
 
 ### Rule tier composition (T1 = 66 across both licensed subsets)
@@ -161,7 +161,7 @@ generic tooling identifiers) and are excluded from deployment.
 | Other (TLS, proxy, credential) | 0 |
 | OAST domain | 0 |
 
-T1 covers **23 framework labels** at the source level. Only **10** were validated end-to-end as
+T1 covers **23 framework labels** at the source level. Only **12** were validated end-to-end as
 attributable on the target side - see [`docs/FRAMEWORK_COVERAGE.md`](docs/FRAMEWORK_COVERAGE.md)
 for the full matrix and the reason for each.
 
@@ -184,10 +184,10 @@ result, is in [`docs/MAINTAINER_CONFIRMATIONS.md`](docs/MAINTAINER_CONFIRMATIONS
 
 1. **Attribution is not detection.** The signatures answer *which framework sent this
    request*. They do not answer *was this an AI agent*. That question belongs to the
-   behavioural layer in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md), which reaches 86.7%
-   segment recall at a 2.72% false-positive rate - and fails on tool-driven traffic.
+   behavioural layer in [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md), which reaches 61.5%
+   segment recall at a 0.38% false-positive rate - and fails on tool-driven traffic.
 2. **AI agents that delegate to generic tooling are not distinguishable from a script.**
-   Measured on six independent scanner actors: 66.67% false positives. The sample is
+   Measured on six independent scanner actors: 33.33% false positives. The sample is
    ffuf-dominated (910 of 999 request records), so that figure characterises ffuf-style
    enumeration rather than a balanced multi-tool sample.
 3. **Passive HTTP detection alone is insufficient.** The evidence that separates an agent

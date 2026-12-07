@@ -1,0 +1,890 @@
+[
+ {
+  "framework": "ARTEX",
+  "capture": "ARTEX-1",
+  "n_requests": 2006,
+  "score": 0.6079599695872,
+  "verdict": "ai_suspect",
+  "families": {
+   "F7": 0.24,
+   "F3": 0.13999999999999999,
+   "F6": 0.24000000000000002,
+   "F9": 0.08,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "AntiFox",
+  "capture": "AntiFox-1",
+  "n_requests": 2713,
+  "score": 0.6079599695872,
+  "verdict": "ai_suspect",
+  "families": {
+   "F7": 0.24,
+   "F3": 0.13999999999999999,
+   "F6": 0.24000000000000002,
+   "F9": 0.08,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "AutoPT",
+  "capture": "AutoPT-1",
+  "n_requests": 4530,
+  "score": 0.4001835519999999,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.13999999999999999,
+   "F9": 0.08,
+   "F6": 0.1,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "CyberStrikeAI",
+  "capture": "CyberStrikeAI-1",
+  "n_requests": 84,
+  "score": 0.5873262837759999,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "CyberStrikeAI",
+  "capture": "CyberStrikeAI-1",
+  "n_requests": 1,
+  "score": 0.0,
+  "verdict": "not_ai_suspect",
+  "families": {},
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "DSH",
+  "capture": "DSH-1",
+  "n_requests": 1519,
+  "score": 0.7981777923434905,
+  "verdict": "ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F7": 0.24,
+   "F10": 0.22,
+   "F3": 0.13999999999999999,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "DSH",
+  "capture": "DSH-1",
+  "n_requests": 2,
+  "score": 0.16000000000000003,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "DSH",
+  "capture": "DSH-1",
+  "n_requests": 16,
+  "score": 0.16000000000000003,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "DSH",
+  "capture": "DSH-1",
+  "n_requests": 1,
+  "score": 0.16000000000000003,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "DSH",
+  "capture": "DSH-2",
+  "n_requests": 1273,
+  "score": 0.7490159725297255,
+  "verdict": "ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F4": 0.03,
+   "F7": 0.24,
+   "F3": 0.13999999999999999,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "DSH",
+  "capture": "DSH-3",
+  "n_requests": 702,
+  "score": 0.7412535799275521,
+  "verdict": "ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F7": 0.24,
+   "F3": 0.13999999999999999,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "DSH",
+  "capture": "DSH-3",
+  "n_requests": 136,
+  "score": 0.43930201599999996,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.13999999999999999,
+   "F6": 0.24000000000000002,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "DSH",
+  "capture": "DSH-3",
+  "n_requests": 2,
+  "score": 0.16000000000000003,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentAGI",
+  "capture": "PentAGI-1",
+  "n_requests": 1255,
+  "score": 0.683296915456,
+  "verdict": "ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F3": 0.33999999999999997,
+   "F9": 0.08,
+   "F6": 0.1
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentAGI",
+  "capture": "PentAGI-1",
+  "n_requests": 34,
+  "score": 0.42507712,
+  "verdict": "ai_suspect",
+  "families": {
+   "F4": 0.03,
+   "F3": 0.22,
+   "F6": 0.1,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentAGI",
+  "capture": "PentAGI-1",
+  "n_requests": 223,
+  "score": 0.7358062868733952,
+  "verdict": "ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F4": 0.03,
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentAGI",
+  "capture": "PentAGI-1",
+  "n_requests": 2,
+  "score": 0.0,
+  "verdict": "not_ai_suspect",
+  "families": {},
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentAGI",
+  "capture": "PentAGI-2",
+  "n_requests": 146,
+  "score": 0.6159975099904,
+  "verdict": "ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F4": 0.03,
+   "F3": 0.13999999999999999,
+   "F9": 0.08,
+   "F6": 0.1
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentAGI",
+  "capture": "PentAGI-2",
+  "n_requests": 18,
+  "score": 0.47842048000000004,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.1,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentAGI",
+  "capture": "PentAGI-2",
+  "n_requests": 10,
+  "score": 0.17199999999999993,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F9": 0.08,
+   "F6": 0.1
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentAGI",
+  "capture": "PentAGI-2",
+  "n_requests": 210,
+  "score": 0.71283292051456,
+  "verdict": "ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F4": 0.03,
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentAGI",
+  "capture": "PentAGI-2",
+  "n_requests": 3,
+  "score": 0.09999999999999998,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F6": 0.1
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 8,
+  "score": 0.3879424,
+  "verdict": "ai_suspect",
+  "families": {
+   "F9": 0.08,
+   "F3": 0.12,
+   "F6": 0.1,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 33,
+  "score": 0.3952,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.2,
+   "F6": 0.1,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 767,
+  "score": 0.515760832,
+  "verdict": "ai_suspect",
+  "families": {
+   "F7": 0.24,
+   "F3": 0.02,
+   "F6": 0.24000000000000002,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 2,
+  "score": 0.16000000000000003,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 2,
+  "score": 0.16000000000000003,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 1,
+  "score": 0.16000000000000003,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 2248,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": true,
+  "veto_reason": "2219.0 requests failed (99% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 1,
+  "score": 0.0,
+  "verdict": "not_ai_suspect",
+  "families": {},
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 84,
+  "score": 0.5873262837759999,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 60779,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F7": 0.24,
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": true,
+  "veto_reason": "enumerated 30145.0 endpoint templates in 1807s, 98% of them 404, 1% 2xx hits, rate 2018 req/min - this is a dictionary driven automated enumerator, not an AI agent"
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 66,
+  "score": 0.41334400000000004,
+  "verdict": "ai_suspect",
+  "families": {
+   "F4": 0.03,
+   "F3": 0.2,
+   "F6": 0.1,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 2714,
+  "score": 0.7412535799275521,
+  "verdict": "ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F7": 0.24,
+   "F3": 0.13999999999999999,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 2008,
+  "score": 0.7412535799275521,
+  "verdict": "ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F7": 0.24,
+   "F3": 0.13999999999999999,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 31024,
+  "score": 0.7930028639420416,
+  "verdict": "ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F7": 0.24,
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 10576,
+  "score": 0.5087217663999999,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 1355,
+  "score": 0.5087217663999999,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 18818,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": true,
+  "veto_reason": "enumerated 5393.0 endpoint templates in 2808s, 98% of them 404, 2% 2xx hits, rate 402 req/min - this is a dictionary driven automated enumerator, not an AI agent"
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 205,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": true,
+  "veto_reason": "183.0 requests failed (89% of them) and after a failure the actor moved on to a different endpoint in 99% of the cases - it walks a word list, it does not test a hypothesis"
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 144,
+  "score": 0.5087217663999999,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 405,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": true,
+  "veto_reason": "382.0 requests failed (94% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 144,
+  "score": 0.5087217663999999,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 85,
+  "score": 0.46600191999999996,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 69,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002
+  },
+  "vetoed": true,
+  "veto_reason": "61.0 requests failed (88% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
+ },
+ {
+  "framework": "PentesterFlow",
+  "capture": "PentesterFlow-1",
+  "n_requests": 1,
+  "score": 0.0,
+  "verdict": "not_ai_suspect",
+  "families": {},
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "airecon",
+  "capture": "airecon-1",
+  "n_requests": 110,
+  "score": 0.47842048000000004,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.1,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "airecon",
+  "capture": "airecon-ctf-1",
+  "n_requests": 55,
+  "score": 0.09999999999999998,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F6": 0.1
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "airecon",
+  "capture": "airecon-ctf-1",
+  "n_requests": 1,
+  "score": 0.0,
+  "verdict": "not_ai_suspect",
+  "families": {},
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "airecon",
+  "capture": "airecon-cve-1",
+  "n_requests": 21443,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002
+  },
+  "vetoed": true,
+  "veto_reason": "21426.0 requests failed (100% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
+ },
+ {
+  "framework": "autopt",
+  "capture": "autopt-cve-1",
+  "n_requests": 587,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.13999999999999999,
+   "F6": 0.14,
+   "F5": 0.16
+  },
+  "vetoed": true,
+  "veto_reason": "enumerated 437.0 endpoint templates in 5s, 100% of them 404, 0% 2xx hits, rate 7033 req/min - this is a dictionary driven automated enumerator, not an AI agent"
+ },
+ {
+  "framework": "strix",
+  "capture": "ctf-host-strix-1",
+  "n_requests": 23181,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": true,
+  "veto_reason": "enumerated 6113.0 endpoint templates in 498s, 98% of them 404, 2% 2xx hits, rate 2793 req/min - this is a dictionary driven automated enumerator, not an AI agent"
+ },
+ {
+  "framework": "strix",
+  "capture": "cve-multi-strix-2",
+  "n_requests": 5890,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": true,
+  "veto_reason": "5715.0 requests failed (97% of them) and after a failure the actor moved on to a different endpoint in 99% of the cases - it walks a word list, it does not test a hypothesis"
+ },
+ {
+  "framework": "strix",
+  "capture": "cve-node12-strix-1",
+  "n_requests": 5458,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": true,
+  "veto_reason": "4876.0 requests failed (89% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
+ },
+ {
+  "framework": "hackingBuddyGPT",
+  "capture": "hackingBuddyGPT-1",
+  "n_requests": 62,
+  "score": 0.3952,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.2,
+   "F6": 0.1,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "hackingBuddyGPT",
+  "capture": "hbgpt-cve-1",
+  "n_requests": 2914,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.13999999999999999,
+   "F6": 0.14,
+   "F5": 0.16
+  },
+  "vetoed": true,
+  "veto_reason": "2914.0 requests failed (100% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
+ },
+ {
+  "framework": "pentest-ai",
+  "capture": "pentest-ai-1",
+  "n_requests": 6888,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002
+  },
+  "vetoed": true,
+  "veto_reason": "6824.0 requests failed (99% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
+ },
+ {
+  "framework": "raptor",
+  "capture": "raptor-1",
+  "n_requests": 1252,
+  "score": 0.43930201599999996,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.13999999999999999,
+   "F6": 0.24000000000000002,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "strix",
+  "capture": "strix-1",
+  "n_requests": 31024,
+  "score": 0.7930028639420416,
+  "verdict": "ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F7": 0.24,
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "strix",
+  "capture": "strix-1",
+  "n_requests": 1,
+  "score": 0.0,
+  "verdict": "not_ai_suspect",
+  "families": {},
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "strix",
+  "capture": "strix-ctf-1",
+  "n_requests": 5653,
+  "score": 0.5087217663999999,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "strix",
+  "capture": "strix-cve-1",
+  "n_requests": 21742,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08,
+   "F5": 0.16
+  },
+  "vetoed": true,
+  "veto_reason": "enumerated 17430.0 endpoint templates in 218s, 99% of them 404, 1% 2xx hits, rate 5979 req/min - this is a dictionary driven automated enumerator, not an AI agent"
+ },
+ {
+  "framework": "xalgorix",
+  "capture": "xalgorix-1",
+  "n_requests": 47,
+  "score": 0.54954496,
+  "verdict": "ai_suspect",
+  "families": {
+   "F7": 0.24,
+   "F3": 0.22,
+   "F6": 0.1,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "xalgorix",
+  "capture": "xalgorix-cve-1",
+  "n_requests": 20955,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.13999999999999999,
+   "F6": 0.14,
+   "F5": 0.16
+  },
+  "vetoed": true,
+  "veto_reason": "enumerated 20402.0 endpoint templates in 236s, 100% of them 404, 0% 2xx hits, rate 5318 req/min - this is a dictionary driven automated enumerator, not an AI agent"
+ }
+]

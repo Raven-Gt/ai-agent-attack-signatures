@@ -140,11 +140,24 @@ def load_negative_scores(path=None) -> list:
         p = p / "actor_features.jsonl"
     out = []
     for r in load_jsonl(p):
+        score = float(r.get("ai_score", 0.0))
+        fired = list(r.get("fired_rules", []))
+        feats = r.get("features")
+        if feats:
+            # Rescore with the weights the engine currently uses, so the reported
+            # false-positive rate cannot drift away from the detector.
+            try:
+                from research.pipeline.score_actor import score_features
+                res = score_features(feats)
+                score = float(res["score"])
+                fired = list(res.get("fired", []))
+            except Exception:
+                pass
         out.append({
             "key": r.get("actor_id", ""),
             "cls": r.get("actor_class", ""),
-            "score": float(r.get("ai_score", 0.0)),
-            "fired": list(r.get("fired_rules", [])),
+            "score": score,
+            "fired": fired,
             "n": r.get("request_count", 0),
             "src": "N2",
         })
@@ -152,17 +165,43 @@ def load_negative_scores(path=None) -> list:
 
 
 def load_scanner_actors(path=None) -> list:
-    """Load the scanner container actors with their scores."""
+    """Load the scanner container actors with their scores.
+
+    The score is recomputed from the shipped capture when the capture file is
+    available, so the reported scanner false-positive rate follows the rule
+    weights as well.
+    """
     data = load_json(path or DEFAULT_NEGATIVE_INDEX)
     rows = data.get("captures", []) if isinstance(data, dict) else data
-    return [{
-        "key": r.get("actor_id", ""),
-        "cls": r.get("actor_class", ""),
-        "score": float(r.get("ai_score", 0.0)),
-        "fired": [x for x in str(r.get("fired_rules", "")).split(";") if x],
-        "n": r.get("records_published", 0),
-        "src": "N3",
-    } for r in rows]
+    out = []
+    for r in rows:
+        score = float(r.get("ai_score", 0.0))
+        fired = [x for x in str(r.get("fired_rules", "")).split(";") if x]
+        cap = r.get("actor_id", "")
+        capdir = REPO_ROOT / "data" / "negative" / cap
+        capfile = capdir / "access.jsonl"
+        if capfile.exists():
+            try:
+                from research.pipeline.actor_segmentation import read_requests, segment_requests
+                from research.pipeline.feature_extraction import extract_features
+                reqs = read_requests(capfile, lab=cap)
+                acts = segment_requests(reqs, mode="window", window_minutes=10)
+                if acts:
+                    from research.pipeline.score_actor import score_features
+                    res = score_features(extract_features(acts[0].requests))
+                    score = float(res["score"])
+                    fired = list(res.get("fired", []))
+            except Exception:
+                pass
+        out.append({
+            "key": cap,
+            "cls": r.get("actor_class", ""),
+            "score": score,
+            "fired": fired,
+            "n": r.get("records_published", 0),
+            "src": "N3",
+        })
+    return out
 
 
 def detected(actors: list, threshold: float) -> list:

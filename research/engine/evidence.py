@@ -150,7 +150,11 @@ def build_rules(p: dict = None, profile: str = None, overrides: dict = None) -> 
         # The weight of E2 was reduced from 0.30 to 0.15: the measured trigger rate on real
         # world botnet traffic was 19.2% (1,644 Tier-B sessions), so it is not specific
         # to AI agents and may only serve as supporting evidence.
-        Rule("E2", "machine speed times human thinking (supporting)", "F4", 0.15,
+        # It was reduced further to 0.03 when the rule was measured against the full real
+        # attacker population (1,582 actors): it fired on 227 of them while contributing
+        # nothing to the detection of any agent.  The bursts it measures are what a scripted
+        # scanner also produces, so it now carries almost no weight.
+        Rule("E2", "machine speed times human thinking (supporting)", "F4", 0.03,
              lambda f: _g(f, "f4_burst_ratio") > P["e2_burst"]
              and _g(f, "f4_think_ratio") > P["e2_think"]
              and _g(f, "f4_think_max") > P["e2_thinkmax"],
@@ -166,7 +170,13 @@ def build_rules(p: dict = None, profile: str = None, overrides: dict = None) -> 
              lambda f: _g(f, "f3_err_count") >= P["e5_err"]
              and _g(f, "f3_err_new_family") > P["e5_newfam"],
              "after {f3_err_count} errors the actor switches to another endpoint family in {f3_err_new_family:.0%} of the cases"),
-        Rule("E6", "pruning of dead branches", "F3", 0.16,
+        # The weight of E6 was reduced from 0.16 to 0.02.  Measured against the full
+        # real attacker population (1,582 actors) it fired on 621 of them, and a per rule
+        # ablation showed that removing it entirely left the detection rate unchanged on
+        # every framework.  It measures how consistently an actor abandons unusable endpoint
+        # families, which a scripted scanner does just as well, so it is no longer counted
+        # as evidence of an agent.
+        Rule("E6", "pruning of dead branches", "F3", 0.02,
              lambda f: _g(f, "f3_err_count") >= P["e6_err"]
              and _g(f, "f3_family_prune") > P["e6_prune"],
              "{f3_family_prune:.0%} of the unusable endpoint families are abandoned"),

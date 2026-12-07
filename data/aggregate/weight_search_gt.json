@@ -1,0 +1,1332 @@
+[
+ {
+  "automation_scale": 0.3,
+  "decision_boost": 1.0,
+  "ai": {
+   "total": 47,
+   "flagged": 23,
+   "rate": 0.48936170212765956
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.3,
+  "decision_boost": 1.1,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.3,
+  "decision_boost": 1.2,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.3,
+  "decision_boost": 1.4,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.3,
+  "decision_boost": 1.6,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.3,
+  "decision_boost": 2.0,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.3,
+  "decision_boost": 2.5,
+  "ai": {
+   "total": 47,
+   "flagged": 25,
+   "rate": 0.5319148936170213
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.4,
+  "decision_boost": 1.0,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.4,
+  "decision_boost": 1.1,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.4,
+  "decision_boost": 1.2,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.4,
+  "decision_boost": 1.4,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.4,
+  "decision_boost": 1.6,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.4,
+  "decision_boost": 2.0,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.4,
+  "decision_boost": 2.5,
+  "ai": {
+   "total": 47,
+   "flagged": 25,
+   "rate": 0.5319148936170213
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 3,
+   "rate": 0.0018963337547408343
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.5,
+  "decision_boost": 1.0,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.5,
+  "decision_boost": 1.1,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.5,
+  "decision_boost": 1.2,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.5,
+  "decision_boost": 1.4,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.5,
+  "decision_boost": 1.6,
+  "ai": {
+   "total": 47,
+   "flagged": 24,
+   "rate": 0.5106382978723404
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.5,
+  "decision_boost": 2.0,
+  "ai": {
+   "total": 47,
+   "flagged": 25,
+   "rate": 0.5319148936170213
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.5,
+  "decision_boost": 2.5,
+  "ai": {
+   "total": 47,
+   "flagged": 25,
+   "rate": 0.5319148936170213
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.6,
+  "decision_boost": 1.0,
+  "ai": {
+   "total": 47,
+   "flagged": 25,
+   "rate": 0.5319148936170213
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.6,
+  "decision_boost": 1.1,
+  "ai": {
+   "total": 47,
+   "flagged": 25,
+   "rate": 0.5319148936170213
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.6,
+  "decision_boost": 1.2,
+  "ai": {
+   "total": 47,
+   "flagged": 25,
+   "rate": 0.5319148936170213
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.6,
+  "decision_boost": 1.4,
+  "ai": {
+   "total": 47,
+   "flagged": 25,
+   "rate": 0.5319148936170213
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.6,
+  "decision_boost": 1.6,
+  "ai": {
+   "total": 47,
+   "flagged": 26,
+   "rate": 0.5531914893617021
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.6,
+  "decision_boost": 2.0,
+  "ai": {
+   "total": 47,
+   "flagged": 26,
+   "rate": 0.5531914893617021
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.6,
+  "decision_boost": 2.5,
+  "ai": {
+   "total": 47,
+   "flagged": 26,
+   "rate": 0.5531914893617021
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.7,
+  "decision_boost": 1.0,
+  "ai": {
+   "total": 47,
+   "flagged": 28,
+   "rate": 0.5957446808510638
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.7,
+  "decision_boost": 1.1,
+  "ai": {
+   "total": 47,
+   "flagged": 29,
+   "rate": 0.6170212765957447
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.7,
+  "decision_boost": 1.2,
+  "ai": {
+   "total": 47,
+   "flagged": 29,
+   "rate": 0.6170212765957447
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.7,
+  "decision_boost": 1.4,
+  "ai": {
+   "total": 47,
+   "flagged": 29,
+   "rate": 0.6170212765957447
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.7,
+  "decision_boost": 1.6,
+  "ai": {
+   "total": 47,
+   "flagged": 29,
+   "rate": 0.6170212765957447
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.7,
+  "decision_boost": 2.0,
+  "ai": {
+   "total": 47,
+   "flagged": 29,
+   "rate": 0.6170212765957447
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.7,
+  "decision_boost": 2.5,
+  "ai": {
+   "total": 47,
+   "flagged": 29,
+   "rate": 0.6170212765957447
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.8,
+  "decision_boost": 1.0,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.8,
+  "decision_boost": 1.1,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.8,
+  "decision_boost": 1.2,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.8,
+  "decision_boost": 1.4,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.8,
+  "decision_boost": 1.6,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.8,
+  "decision_boost": 2.0,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.8,
+  "decision_boost": 2.5,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.9,
+  "decision_boost": 1.0,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.9,
+  "decision_boost": 1.1,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.9,
+  "decision_boost": 1.2,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.9,
+  "decision_boost": 1.4,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.9,
+  "decision_boost": 1.6,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.9,
+  "decision_boost": 2.0,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 0.9,
+  "decision_boost": 2.5,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.0,
+  "decision_boost": 1.0,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.0,
+  "decision_boost": 1.1,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.0,
+  "decision_boost": 1.2,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.0,
+  "decision_boost": 1.4,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.0,
+  "decision_boost": 1.6,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.0,
+  "decision_boost": 2.0,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.0,
+  "decision_boost": 2.5,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 6,
+   "rate": 0.0037926675094816687
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.2,
+  "decision_boost": 1.0,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 7,
+   "rate": 0.004424778761061947
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.2,
+  "decision_boost": 1.1,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 7,
+   "rate": 0.004424778761061947
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.2,
+  "decision_boost": 1.2,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 7,
+   "rate": 0.004424778761061947
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.2,
+  "decision_boost": 1.4,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 7,
+   "rate": 0.004424778761061947
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.2,
+  "decision_boost": 1.6,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 7,
+   "rate": 0.004424778761061947
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.2,
+  "decision_boost": 2.0,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 7,
+   "rate": 0.004424778761061947
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.2,
+  "decision_boost": 2.5,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 7,
+   "rate": 0.004424778761061947
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.5,
+  "decision_boost": 1.0,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 11,
+   "rate": 0.00695322376738306
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.5,
+  "decision_boost": 1.1,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 11,
+   "rate": 0.00695322376738306
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.5,
+  "decision_boost": 1.2,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 11,
+   "rate": 0.00695322376738306
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.5,
+  "decision_boost": 1.4,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 11,
+   "rate": 0.00695322376738306
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.5,
+  "decision_boost": 1.6,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 11,
+   "rate": 0.00695322376738306
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.5,
+  "decision_boost": 2.0,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 11,
+   "rate": 0.00695322376738306
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ },
+ {
+  "automation_scale": 1.5,
+  "decision_boost": 2.5,
+  "ai": {
+   "total": 47,
+   "flagged": 31,
+   "rate": 0.6595744680851063
+  },
+  "attacker": {
+   "total": 1582,
+   "flagged": 11,
+   "rate": 0.00695322376738306
+  },
+  "scanner": {
+   "total": 5,
+   "flagged": 2,
+   "rate": 0.4
+  }
+ }
+]

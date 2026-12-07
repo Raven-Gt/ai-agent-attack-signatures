@@ -62,12 +62,27 @@ def positive_actors():
 
 
 def negative_actors():
+    """The real attacker actors, rescored with the weights the engine currently uses.
+
+    The file on disk stores the score that was computed when the features were
+    extracted.  Scoring it again here keeps the reported false-positive rate in step
+    with any change to the rule weights, so the number can never drift away from the
+    engine.
+    """
     out = []
     p = DATA / "features" / "actor_features.jsonl"
     if p.exists():
         for line in p.read_text(encoding="utf-8").splitlines():
             if line.strip():
-                out.append(json.loads(line))
+                j = json.loads(line)
+                feats = j.get("features")
+                if feats:
+                    res = sc.score_features(feats, DECISION_THRESHOLD)
+                    j["ai_score"] = res["score"]
+                    j["detected_at_threshold"] = res["verdict"] == "ai_suspect"
+                    j["fired_rules"] = ";".join(
+                        d.get("rule") for d in (res.get("fired_detail") or []) if isinstance(d, dict))
+                out.append(j)
     return out
 
 

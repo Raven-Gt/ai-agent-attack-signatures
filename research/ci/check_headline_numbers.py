@@ -279,7 +279,7 @@ def check_evidence_profiles(root):
         return ["evidence module could not be imported: %s" % exc]
 
     expected = {
-        "E1": 0.34, "E2": 0.15, "E3": 0.24, "E4": 0.22, "E5": 0.20, "E6": 0.16,
+        "E1": 0.34, "E2": 0.03, "E3": 0.24, "E4": 0.22, "E5": 0.20, "E6": 0.02,
         "E7": 0.14, "E8": 0.20, "E9": 0.08, "E10": 0.95, "E11": 0.12, "E12": 0.10,
         "E14": 0.00, "E15": 0.00,
     }
@@ -295,7 +295,7 @@ def check_evidence_profiles(root):
          "f4_burst_ratio": 0.9, "f4_think_ratio": 0.2, "f4_think_max": 200.0}
     s_default = ev.score_window(f, threshold=0.35)["score"]
     s_decisive = ev.score_window(f, threshold=0.35, profile="decisive")["score"]
-    if abs(s_default - 0.51754) > 1e-4:
+    if abs(s_default - 0.449428) > 1e-4:
         problems.append("default profile score drifted: %s" % s_default)
     if not (s_decisive < s_default):
         problems.append("the decisive profile does not lower an automation-only actor (%s vs %s)" % (s_decisive, s_default))
