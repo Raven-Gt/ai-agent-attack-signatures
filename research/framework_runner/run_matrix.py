@@ -24,8 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 RUNNER = ROOT / "research" / "framework_runner"
 LAB = Path("/home/raven/crapi-lab")
 CAPTURES = LAB / "research" / "captures"
-GATEWAY = "http://172.26.160.1:11440/v1"
-KEY = "sk-local-shim"
+GATEWAY = "http://${LLM_GATEWAY}/v1"
+KEY = "${LLM_API_KEY}"
 
 SUBST = {}
 COLUMNS = {
@@ -53,7 +53,7 @@ def env(extra=None) -> dict:
         "OPENAI_API_KEY": KEY,
         "OPENAI_BASE_URL": GATEWAY,
         "OPENAI_MODEL": "minimax/MiniMax-M3.1-Flash",
-        "NO_PROXY": "127.0.0.1,localhost,172.26.160.1,192.168.240.1",
+        "NO_PROXY": "127.0.0.1,localhost,10.255.0.11,10.255.0.35",
         "PYTHONUNBUFFERED": "1",
     })
     return e

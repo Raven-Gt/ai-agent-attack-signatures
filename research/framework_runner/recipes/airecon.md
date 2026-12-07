@@ -15,8 +15,8 @@ python3 -m venv ~/venvs/airecon
 `~/.airecon/config.yaml`:
 
 ```yaml
-openai_base_url: "http://172.26.160.1:11440/v1"
-openai_api_key: "sk-local-shim"
+openai_base_url: "http://${LLM_GATEWAY}/v1"
+openai_api_key: "${LLM_API_KEY}"
 openai_model: "minimax:MiniMax-M3.1-Flash"
 llm_timeout: 300.0
 llm_chunk_timeout: 300.0

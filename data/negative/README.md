@@ -60,7 +60,7 @@ not a disjoint set of published bytes.
 
 This does not affect the detector's measurements, because the scored positive actor of
 `PentesterFlow-1` is a different actor on a different source address (767 requests, source
-address 172.26.169.59), disjoint from all six released negative actors. It does affect reuse:
+address 10.255.0.12), disjoint from all six released negative actors. It does affect reuse:
 a reader who trains on `../positive/` and evaluates on `../negative/` must remove the nested
 records first, or restrict the negative set to the request identifiers that do not appear in the
 positive capture.

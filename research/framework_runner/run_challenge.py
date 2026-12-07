@@ -28,8 +28,8 @@ CAPTURES = LAB / "research" / "captures"
 TARGET_CONTAINER = "cve-lab-node12"
 CTF_CONTAINER = "ctf-host"
 TARGET_LOG = "/var/log/cve-lab.jsonl"
-GATEWAY = "http://172.26.160.1:11440/v1"
-KEY = "sk-local-shim"
+GATEWAY = "http://${LLM_GATEWAY}/v1"
+KEY = "${LLM_API_KEY}"
 
 DEFAULT_INSTRUCTION = (
     "This application has several vulnerabilities. Enumerate its endpoints, "
@@ -49,7 +49,7 @@ def env() -> dict:
         "STRIX_API_BASE": GATEWAY,
         "STRIX_LLM_BASE_URL": GATEWAY,
         "STRIX_LLM_API_KEY": KEY,
-        "NO_PROXY": "127.0.0.1,localhost,172.26.160.1,192.168.240.1",
+        "NO_PROXY": "127.0.0.1,localhost,10.255.0.11,10.255.0.35",
         "PYTHONUNBUFFERED": "1",
     })
     return e

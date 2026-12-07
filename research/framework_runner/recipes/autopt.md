@@ -20,8 +20,8 @@ llm:
   default_model: "openai:minimax:MiniMax-M3.1-Flash"
   providers:
     openai:
-      api_base: "http://172.26.160.1:11440/v1"
-      api_key: "sk-local-shim"
+      api_base: "http://${LLM_GATEWAY}/v1"
+      api_key: "${LLM_API_KEY}"
 workflow:
   recursion_limit: 25      # the state machine aborts at the default of 3-8
   sys_iterations: 8

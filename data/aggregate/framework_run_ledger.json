@@ -35,7 +35,7 @@
    "timestamp": "2026-12-03T02:34:19.128767+00:00",
    "obstacle": "none",
    "detail": "ran against the lab after fixing six gates: image build, entrypoint, GOPROXY, stub Caido, proxy_port, and an explicit config file (the framework rewrites the default config on startup)",
-   "fix_applied": "slim sandbox image built from the local Kali base in seven seconds; stub Caido GraphQL endpoint; MCP server available on 8931; model gateway on 172.26.160.1:11440",
+   "fix_applied": "slim sandbox image built from the local Kali base in seven seconds; stub Caido GraphQL endpoint; MCP server available on 8931; model gateway reachable on the configured address",
    "captured_requests": 110,
    "duration_seconds": 340,
    "status": "ran, 110 requests captured"

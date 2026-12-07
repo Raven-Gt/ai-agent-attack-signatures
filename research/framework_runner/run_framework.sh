@@ -9,8 +9,8 @@ set -uo pipefail
 
 NAME="$1"; TMO="${2:-600}"; SETUP="$3"; RUN="$4"
 LAB="http://127.0.0.1:8950"
-GATEWAY="http://172.26.160.1:11440/v1"
-KEY="sk-local-shim"
+GATEWAY="http://${LLM_GATEWAY}/v1"
+KEY="${LLM_API_KEY}"
 CAP=/home/raven/crapi-lab/capture7/web/access.jsonl
 OUT=/home/raven/crapi-lab/research/captures/$NAME
 mkdir -p "$OUT"
@@ -30,7 +30,7 @@ export DEEPSEEK_API_KEY="$KEY"
 export ANTHROPIC_BASE_URL="$GATEWAY"
 export ANTHROPIC_API_KEY="$KEY"
 export ANTHROPIC_MODEL="minimax:MiniMax-M3.1-Flash"
-export NO_PROXY="127.0.0.1,localhost,172.26.160.1,192.168.240.1"
+export NO_PROXY="127.0.0.1,localhost,10.255.0.11,10.255.0.35"
 export no_proxy="$NO_PROXY"
 export PYTHONUNBUFFERED=1
 

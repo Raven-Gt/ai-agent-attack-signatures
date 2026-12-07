@@ -31,18 +31,18 @@ def _request(ts, src, uri, status=200, ua="curl/8.18.0", user="-", body=""):
 
 def test_segmentation_splits_by_address():
     base = datetime(2026, 1, 1, tzinfo=timezone.utc)
-    reqs = [_request(base + timedelta(seconds=i), "10.0.0.1", "/a/%d" % i) for i in range(3)]
-    reqs += [_request(base + timedelta(seconds=i), "10.0.0.2", "/b/%d" % i) for i in range(3)]
+    reqs = [_request(base + timedelta(seconds=i), "10.255.0.1", "/a/%d" % i) for i in range(3)]
+    reqs += [_request(base + timedelta(seconds=i), "10.255.0.2", "/b/%d" % i) for i in range(3)]
     actors = segment_requests(reqs, mode="session", min_requests=1)
     assert len(actors) == 2
-    assert sorted(a.src for a in actors) == ["10.0.0.1", "10.0.0.2"]
+    assert sorted(a.src for a in actors) == ["10.255.0.1", "10.255.0.2"]
 
 
 def test_segmentation_splits_on_silence():
     base = datetime(2026, 1, 1, tzinfo=timezone.utc)
-    reqs = [_request(base, "10.0.0.1", "/a"),
-            _request(base + timedelta(seconds=10), "10.0.0.1", "/b"),
-            _request(base + timedelta(seconds=1200), "10.0.0.1", "/c")]
+    reqs = [_request(base, "10.255.0.1", "/a"),
+            _request(base + timedelta(seconds=10), "10.255.0.1", "/b"),
+            _request(base + timedelta(seconds=1200), "10.255.0.1", "/c")]
     actors = segment_requests(reqs, mode="session", gap_seconds=600.0, min_requests=1)
     assert len(actors) == 2
     assert actors[0].n_requests == 2
@@ -51,9 +51,9 @@ def test_segmentation_splits_on_silence():
 
 def test_segmentation_window_mode():
     base = datetime(2026, 1, 1, tzinfo=timezone.utc)
-    reqs = [_request(base, "10.0.0.1", "/a"),
-            _request(base + timedelta(seconds=60), "10.0.0.1", "/b"),
-            _request(base + timedelta(seconds=1200), "10.0.0.1", "/c")]
+    reqs = [_request(base, "10.255.0.1", "/a"),
+            _request(base + timedelta(seconds=60), "10.255.0.1", "/b"),
+            _request(base + timedelta(seconds=1200), "10.255.0.1", "/c")]
     actors = segment_requests(reqs, mode="window", window_minutes=10.0, min_requests=1)
     assert len(actors) == 2
 
@@ -69,7 +69,7 @@ def test_score_of_a_flat_browser_stream_is_low():
     base = datetime(2026, 1, 1, tzinfo=timezone.utc)
     ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
           "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
-    reqs = [_request(base + timedelta(seconds=i), "10.0.0.1", "/page/%d" % i,
+    reqs = [_request(base + timedelta(seconds=i), "10.255.0.1", "/page/%d" % i,
                      status=200, ua=ua) for i in range(20)]
     feats = extract_features(reqs)
     assert set(feats) >= {"f5_distinct_templates", "f7_distinct_users", "f9_ua_families"}
@@ -81,7 +81,7 @@ def test_veto_caps_a_dictionary_enumerator():
     base = datetime(2026, 1, 1, tzinfo=timezone.utc)
     reqs = []
     for i in range(400):
-        reqs.append(_request(base + timedelta(seconds=i * 2), "10.0.0.1",
+        reqs.append(_request(base + timedelta(seconds=i * 2), "10.255.0.1",
                               "/admin/%d" % i, status=404, ua="ffuf/2.1"))
     res = score_requests(reqs)
     assert res["vetoed"] is True

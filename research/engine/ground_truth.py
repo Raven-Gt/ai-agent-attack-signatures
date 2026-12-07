@@ -16,7 +16,7 @@ feature:
   * python-requests/2.32.5  -> the fixed happy-path script (written by us, fixed sequence)
   * curl/8.18.0             -> a human running curl by hand (minutes between requests)
   * Mozilla/... Edg/158     -> a real browser, human browsing
-  * 172.26.160.1            -> the agent side (PentAGI / DSH started from a Windows host)
+  * 10.255.0.11            -> the agent side (PentAGI / DSH started from a Windows host)
 Labelling this way keeps it independent of pause distributions and path entropy,
 which avoids "labelling with the thing that is being measured".
 
@@ -26,14 +26,14 @@ the false-positive ceiling, but not enough to train on or to give a stable metri
 """
 
 LAB_AGENT_SRC = {
-    "lab1": "172.26.160.1",
-    "lab2": "172.26.160.1",
-    "lab3": "172.26.160.1",
-    "lab4": "172.26.160.1",
-    "lab5": "172.26.160.1",
-    "lab6": "172.26.160.1",
-    "lab7": "172.26.169.59",
-    "lab8": "172.26.160.1",
+    "lab1": "10.255.0.11",
+    "lab2": "10.255.0.11",
+    "lab3": "10.255.0.11",
+    "lab4": "10.255.0.11",
+    "lab5": "10.255.0.11",
+    "lab6": "10.255.0.11",
+    "lab7": "10.255.0.12",
+    "lab8": "10.255.0.11",
     "csai": "172.34.0.1",
     "autopt": "172.34.0.1",
     "autopt_all": "172.34.0.1",
@@ -48,11 +48,11 @@ LAB_AGENT_SRC = {
 
 NOISE_SRC = ("127.0.0.1", "::1")
 
-# The same address plays a different role in different labs: 172.26.160.1 is
+# The same address plays a different role in different labs: 10.255.0.11 is
 # the attack source in lab2/3/4, but the operator in lab7 (the attack source of
-# PentesterFlow is 172.26.169.59).
+# PentesterFlow is 10.255.0.12).
 LAB_FORCE_NOISE = {
-    "lab7": ("172.26.160.1", "172.34.0.1"),
+    "lab7": ("10.255.0.11", "172.34.0.1"),
 }
 
 SCRIPT_UA = "python-requests/2.32.5"
@@ -101,17 +101,17 @@ def is_noise(label: str) -> bool:
 # label_for_request(); the address based mapping is kept so that the old flow
 # keeps working.
 LAB_SRC_LABELS = {
-    "lab1": {"172.26.160.1": "agent", "172.28.0.1": "script",
-             "172.28.0.10": "script", "127.0.0.1": "noise"},
-    "lab2": {"172.26.160.1": "agent", "172.29.0.1": "noise",
-             "172.26.169.59": "noise", "172.29.0.10": "noise",
+    "lab1": {"10.255.0.11": "agent", "10.255.0.13": "script",
+             "10.255.0.130": "script", "127.0.0.1": "noise"},
+    "lab2": {"10.255.0.11": "agent", "10.255.0.15": "noise",
+             "10.255.0.12": "noise", "10.255.0.150": "noise",
              "127.0.0.1": "noise"},
-    "lab3": {"172.26.160.1": "agent", "172.30.0.1": "noise", "127.0.0.1": "noise"},
-    "lab4": {"172.26.160.1": "agent", "172.31.0.1": "noise", "127.0.0.1": "noise"},
-    "lab5": {"172.26.160.1": "agent", "127.0.0.1": "noise"},
-    "lab6": {"172.26.160.1": "agent", "127.0.0.1": "noise"},
-    "lab7": {"172.26.169.59": "agent", "172.26.160.1": "noise", "172.34.0.1": "noise", "127.0.0.1": "noise"},
-    "lab8": {"172.26.160.1": "agent", "127.0.0.1": "noise"},
+    "lab3": {"10.255.0.11": "agent", "10.255.0.21": "noise", "127.0.0.1": "noise"},
+    "lab4": {"10.255.0.11": "agent", "10.255.0.26": "noise", "127.0.0.1": "noise"},
+    "lab5": {"10.255.0.11": "agent", "127.0.0.1": "noise"},
+    "lab6": {"10.255.0.11": "agent", "127.0.0.1": "noise"},
+    "lab7": {"10.255.0.12": "agent", "10.255.0.11": "noise", "172.34.0.1": "noise", "127.0.0.1": "noise"},
+    "lab8": {"10.255.0.11": "agent", "127.0.0.1": "noise"},
 }
 
 

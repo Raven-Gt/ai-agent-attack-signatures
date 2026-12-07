@@ -109,7 +109,7 @@ netsh interface portproxy add v4tov4 listenaddress=0.0.0.0 listenport=18950 conn
 ```
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' http://192.168.240.1:18950/    # from Kali
+curl -s -o /dev/null -w '%{http_code}\n' http://10.255.0.35:18950/    # from Kali
 ```
 
 ## Per-framework recipes

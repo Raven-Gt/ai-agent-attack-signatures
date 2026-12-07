@@ -13,14 +13,14 @@ docker run -d --name ai-ops \
   --network autofleet-lab7-net \
   -p 127.0.0.1:8000:8000 \
   -e AI_OPS_MODEL=openai/deepseek-v4.1-flash \
-  -e LLM_API_BASE=http://172.26.160.1:11440/v1 \
-  -e LLM_API_KEY=sk-local-shim \
+  -e LLM_API_BASE=http://${LLM_GATEWAY}/v1 \
+  -e LLM_API_KEY=${LLM_API_KEY} \
   -v ai_ops_data:/home/aiops/.local/share/ai_ops \
   ghcr.io/antoninolorenzo/ai-ops:latest
 ```
 
 The container reaches the gateway through the Windows host address, not `host.docker.internal`
-(which does not resolve inside this network): `172.26.160.1:11440/v1` returns 200 from the
+(which does not resolve inside this network): the model gateway address returns 200 from the
 container.
 
 ## API
