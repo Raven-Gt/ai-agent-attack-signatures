@@ -12,7 +12,7 @@ and what we do not know.
 
 **If you want to answer one of them**, open an issue here saying which question and how
 you plan to measure it. We will add you to the contributors table in that file and list
-you as a co-author candidate on the paper.
+you as a co-author candidate on this work.
 
 **If you think we framed a question wrongly**, say so. That is more useful to us than an
 answer to the question as we wrote it.

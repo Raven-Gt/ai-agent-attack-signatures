@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Shared style + data loading for the paper figures of ai-agent-attack-signatures.
+"""Shared style + data loading for the research figures of ai-agent-attack-signatures.
 
 Design rules (publication look):
   * matplotlib only, no seaborn

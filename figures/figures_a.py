@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Figures 1-6 of the paper figure set."""
+"""Figures 1-6 of the research figure set."""
 from __future__ import annotations
 
 import json
@@ -166,7 +166,7 @@ def figure1():
     fig.legend(handles=handles, loc="lower center", ncol=4, fontsize=10,
                bbox_to_anchor=(0.5, 0.002), handlelength=1.3, columnspacing=1.4)
 
-    fig.suptitle("Figure 1 - Framework attribution matrix: only 10 of 64 audited AI pentest "
+    fig.suptitle("Framework attribution matrix: only 10 of 64 audited AI pentest "
                  "repositories leave an attributable fingerprint on the target side",
                  fontsize=15, fontweight="bold", x=0.115, ha="left", y=0.975)
     fig.text(0.115, 0.945,
@@ -249,7 +249,7 @@ def figure2():
     ax2.spines["left"].set_visible(False)
     ax2.spines["bottom"].set_visible(False)
 
-    fig.suptitle("Figure 2 - Composition of the tier-1 signature set by request field",
+    fig.suptitle("Composition of the tier-1 signature set by request field",
                  fontsize=15, fontweight="bold", x=0.185, ha="left", y=0.975)
     fig.text(0.185, 0.915,
              "Headline number: 128 of the 66 tier-1 rules (52.6%) match on the request body; "
@@ -335,7 +335,7 @@ def figure3():
              transform=ax2.transAxes, fontsize=10.5, color=INK, va="bottom",
              bbox=dict(boxstyle="round,pad=0.5", facecolor="#F4F7FA", edgecolor="#D7DEE6"))
 
-    fig.suptitle("Figure 3 - Per-framework attribution score and the two frameworks the "
+    fig.suptitle("Per-framework attribution score and the two frameworks the "
                  "detector misses", fontsize=15, fontweight="bold", x=0.235, ha="left", y=0.978)
     fig.text(0.235, 0.925,
              "Headline number: 16 of 26 AI agent captures (61.5%) reach the decision threshold; "
@@ -404,7 +404,7 @@ def figure4():
     ax2.set_title("False positives on 1,582 real attackers (band = 95% Wilson CI)",
                   fontsize=12.5, loc="left", pad=8)
 
-    fig.suptitle("Figure 4 - Threshold trade-off: detection recall against the false-positive rate",
+    fig.suptitle("Threshold trade-off: detection recall against the false-positive rate",
                  fontsize=15, fontweight="bold", x=0.075, ha="left", y=0.975)
     fig.text(0.075, 0.925,
              "Headline number: at tau = 0.35 the detector keeps 61.5% of the AI agent captures and\n"
@@ -501,7 +501,7 @@ def figure5():
     leg.get_frame().set_linewidth(0.0)
     ax2.set_title("Where the two populations sit", fontsize=12.5, loc="left", pad=10)
 
-    fig.suptitle("Figure 5 - False positives: 0.38% on real attackers versus 33.33% on "
+    fig.suptitle("False positives: 0.38% on real attackers versus 33.33% on "
                  "tool-driven scanners", fontsize=15, fontweight="bold", x=0.285, ha="left", y=0.975)
     fig.text(0.285, 0.925,
              "Headline number: the detector false-positives on 6 of 1,582 real attackers (0.38%, "
@@ -604,7 +604,7 @@ def figure6():
     ax2.set_axisbelow(True)
     ax2.set_title("Segments lost per family", fontsize=12.5, loc="left", pad=10)
 
-    fig.suptitle("Figure 6 - Feature-family ablation: F3 (feedback adaptivity) carries the "
+    fig.suptitle("Feature-family ablation: F3 (feedback adaptivity) carries the "
                  "detector", fontsize=15, fontweight="bold", x=0.175, ha="left", y=0.975)
     fig.text(0.175, 0.925,
              "Headline number: removing F3 lowers the recall upper bound from 0.962 to 0.538 "

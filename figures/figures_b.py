@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Figures 7-12 of the paper figure set."""
+"""Figures 7-12 of the research figure set."""
 from __future__ import annotations
 
 import json
@@ -98,7 +98,7 @@ def figure7():
     ax2.set_axisbelow(True)
     ax2.set_title("Strength of the generalisation claim", fontsize=12.5, loc="left", pad=10)
 
-    fig.suptitle("Figure 7 - Leave-one-framework-out: the detector generalises to nine of the "
+    fig.suptitle("Leave-one-framework-out: the detector generalises to nine of the "
                  "ten unseen frameworks", fontsize=15, fontweight="bold", x=0.135, ha="left", y=0.955)
     fig.text(0.135, 0.905,
              "Headline number: 9 of 10 leave-one-framework-out folds reach recall 1.000 (90.0%) "
@@ -185,7 +185,7 @@ def figure8():
              transform=ax3.transAxes, fontsize=10.5, color=INK, ha="center",
              bbox=dict(boxstyle="round,pad=0.45", facecolor="#F4F7FA", edgecolor="#D7DEE6"))
 
-    fig.suptitle("Figure 8 - Rule validation on real traffic: no tier-1 rule fires on "
+    fig.suptitle("Rule validation on real traffic: no tier-1 rule fires on "
                  "9.9M public requests or 142,705 attack transactions",
                  fontsize=15, fontweight="bold", x=0.215, ha="left", y=0.958)
     fig.text(0.215, 0.915,
@@ -285,7 +285,7 @@ def figure9():
                   "(F3 alone reaches 0.4086 > 0.35: one family can convict)",
                   fontsize=12.5, loc="left", pad=10)
 
-    fig.suptitle("Figure 9 - Evidence-rule weights and the family that carries the decision",
+    fig.suptitle("Evidence-rule weights and the family that carries the decision",
                  fontsize=15, fontweight="bold", x=0.165, ha="left", y=0.975)
     fig.text(0.165, 0.925,
              "Headline number: the largest single-rule weight is 0.34 (E1), below the 0.35 "
@@ -389,7 +389,7 @@ def figure10():
     ax3.legend(loc="lower right", fontsize=9.5)
     ax3.set_title("Endpoint-breadth distribution", fontsize=12.5, loc="left", pad=10)
 
-    fig.suptitle("Figure 10 - AI agent versus scanner behaviour: the two populations overlap",
+    fig.suptitle("AI agent versus scanner behaviour: the two populations overlap",
                  fontsize=15, fontweight="bold", x=0.055, ha="left", y=0.975)
     fig.text(0.055, 0.925,
              "Headline number: the 2 flagged scanner actors sit inside the request-rate and "
@@ -486,7 +486,7 @@ def figure11():
              transform=ax2.transAxes, fontsize=10.5, color=INK,
              bbox=dict(boxstyle="round,pad=0.45", facecolor="#F4F7FA", edgecolor="#D7DEE6"))
 
-    fig.suptitle("Figure 11 - The 26 AI agent attack captures: duration, volume and score",
+    fig.suptitle("The 26 AI agent attack captures: duration, volume and score",
                  fontsize=15, fontweight="bold", x=0.06, ha="left", y=0.975)
     fig.text(0.06, 0.925,
              "Headline number: a single capture (strix, %s requests) carries %.0f%% of all scored "
@@ -598,7 +598,7 @@ def figure12():
              transform=ax2.transAxes, fontsize=10, color=INK, va="top", ha="center",
              linespacing=1.5)
 
-    fig.suptitle("Figure 12 - The scanner false positives fire the same evidence rules as the "
+    fig.suptitle("The scanner false positives fire the same evidence rules as the "
                  "AI agents", fontsize=15, fontweight="bold", x=0.10, ha="left", y=0.975)
     fig.text(0.10, 0.925,
              "Headline number: the flagged scanner actors trigger E5, E7, E11 and E12 - the\n"

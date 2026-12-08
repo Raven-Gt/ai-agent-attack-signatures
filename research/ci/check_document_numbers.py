@@ -3,7 +3,7 @@
 
 The repository has a habit that costs credibility: a document quotes a number, the
 engine changes, and the document is not updated.  A reader who opens the arXiv abstract,
-the README and the paper and sees three different rule counts concludes that the work is
+the README and the documentation and sees three different rule counts concludes that the work is
 not careful.
 
 This check computes the authoritative values from the shipped artefacts and then

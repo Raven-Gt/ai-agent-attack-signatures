@@ -3,11 +3,11 @@ message: "If you use these signatures or the methodology, please cite this work.
 title: "ai-agent-attack-signatures: Traffic Signatures and Detection Methodology for AI-Powered Penetration-Testing Agents"
 abstract: >-
   An empirical study of 65 AI pentest frameworks that determines which ones leave an
-  attributable fingerprint on the target side. Ships 272 validated strong signatures
+  attributable fingerprint on the target side. Ships 618 traffic signatures of which 66 are framework-exclusive
   (zero hits across 9.9M public internet requests and 142,705 real WAF attack
-  transactions), a behavioural detector reaching 86.7% segment recall at a 2.72%
-  false-positive rate on 1,582 real attackers, and a measured account of where
-  attribution provably fails.
+  transactions), a behavioural detector reaching 61.5% capture recall and 85.7%
+  framework recall at a 0.38% false-positive rate on 1,582 real attackers, and a
+  measured account of where attribution provably fails.
 type: software
 license: MIT
 repository-code: "https://github.com/Raven-Gt/ai-agent-attack-signatures"

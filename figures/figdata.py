@@ -45,6 +45,10 @@ def ai_actor_behaviour():
     by_id = {a["actor_id"]: a for a in actors}
     out = []
     for cap_dir in sorted(p for p in POS.iterdir() if p.is_dir()):
+        # Some directories hold a derived corpus rather than a capture (autopt-2026-12
+        # ships attributed and delegated request lists); those carry no meta.json.
+        if not (cap_dir / "meta.json").exists():
+            continue
         meta = load_json(cap_dir / "meta.json")
         rec = by_id.get(cap_dir.name, {})
         lab = rec.get("capture_label") or meta.get("capture_label")

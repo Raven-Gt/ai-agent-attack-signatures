@@ -52,5 +52,5 @@ Open an issue with the `new-framework-signature` template, or a pull request tha
 your signature to `signatures/rules.json`. If you would rather we withdrew a signature
 for your framework, say so and we will remove it.
 
-Contributors are credited in this file, in the release notes and in the paper's
+Contributors are credited in this file, in the release notes and in the documentation
 acknowledgements.

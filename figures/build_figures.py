@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Build every figure of the paper figure set.
+"""Build every figure of the research figure set.
 
 Usage:
     python figures/build_figures.py            # all figures
@@ -7,8 +7,8 @@ Usage:
 
 Outputs:
     figures/figNN_*.png        raster, for the README
-    figures/vector/figNN_*.pdf  vector, for the paper
-    figures/vector/figNN_*.svg  vector, for the paper
+    figures/vector/figNN_*.pdf  vector, for print
+    figures/vector/figNN_*.svg  vector, for print
     figures/CAPTIONS.md         numbered captions with the headline number
 """
 from __future__ import annotations

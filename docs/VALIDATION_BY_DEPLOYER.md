@@ -48,7 +48,7 @@ Please include:
 
 ## What we do with it
 
-- The result is credited by name, in this file, in the release notes and in the paper.
+- The result is credited by name, in this file, in the release notes and in the documentation.
 - A deployment that finds a rule misfiring gets that rule fixed and the finding recorded
   in the rule's revision history.
 - A deployment that finds the behavioural layer unusable in their environment is telling

@@ -44,7 +44,7 @@ because a bound over rules that were never tested is a bound nobody can defend.
 
 Post the output in issue #2, or open a pull request against
 [`docs/VALIDATION_BY_DEPLOYER.md`](docs/VALIDATION_BY_DEPLOYER.md). Either way we add a row
-and credit you by name, in the release notes and in the paper.
+and credit you by name, in the release notes and in the documentation.
 
 ## 1. Submit your framework's own signatures
 
@@ -105,7 +105,7 @@ pointer to prior work, or a disagreement with how we framed the question are all
 contributions. Open issue #3 and say which question you are taking.
 
 Contributors to the agenda are credited by name in that file and are listed as co-author
-candidates on the paper.
+candidates on this work.
 
 ## Code of conduct
 

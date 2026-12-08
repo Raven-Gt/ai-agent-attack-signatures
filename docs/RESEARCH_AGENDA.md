@@ -7,7 +7,7 @@
 >
 > **Take one.** Open a discussion in the *Research agenda* category, say which question
 > you are answering, and we will credit you in this file and list you as a co-author
-> candidate on the paper.
+> candidate on this work.
 
 ## Q1 - How do you separate an agent from a crawler when their shapes overlap?
 

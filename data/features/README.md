@@ -20,7 +20,7 @@ repository**, and they were produced by an earlier revision of the extractor.
 rather than the request lists the features are computed from, and the earlier revision's
 vectors cannot be rebuilt from what is in the repository. Any statement about the shipped
 evaluation set therefore refers to 103 feature values, while any statement about the
-detector refers to 141. The numbers published in the README and the paper are the ones
+detector refers to 141. The numbers published in the README and the documentation are the ones
 computed by the current engine, and the continuous integration check recomputes them.
 ## Files
 
