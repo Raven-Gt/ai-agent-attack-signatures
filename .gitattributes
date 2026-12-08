@@ -1,0 +1,5 @@
+# The Sigma rules are checked with the lint configuration of the Sigma
+# repository, which rejects a carriage return, so the line endings of the rule
+# files are pinned to unix.  Without this a checkout on Windows rewrites them
+# and the lint fails for a reason that has nothing to do with the rules.
+sigma/**/*.yml text eol=lf
