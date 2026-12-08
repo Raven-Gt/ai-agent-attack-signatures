@@ -21,29 +21,30 @@
    "split": "per-IP",
    "n": 2794,
    "att": 1582,
-   "fp": 43
+   "fp": 6
   },
   "N2 WAF-hit, per-IP+window": {
    "source": "N2 WAF-hit",
    "split": "per-IP plus 10 minute window",
    "n": 2027,
    "att": 1780,
-   "fp": 31
+   "fp": 6
   },
   "N3 scanner, per-IP": {
    "source": "N3 scanner",
    "split": "per-IP",
    "n": 8,
    "att": 6,
-   "fp": 4
+   "fp": 2
   },
   "N3 scanner, per-IP+window": {
    "source": "N3 scanner",
    "split": "per-IP plus 10 minute window",
    "n": 10,
    "att": 7,
-   "fp": 4
+   "fp": 2
   }
  },
- "class_definition": "attacker class = actors whose user-agent blob is classified browser or tool; crawler and no-user-agent actors are reported separately because their false-positive rate is markedly higher."
+ "class_definition": "attacker class = actors whose user-agent blob is classified browser or tool; crawler and no-user-agent actors are reported separately because their false-positive rate is markedly higher.",
+ "note": "False-positive counts recomputed with the current rule weights (E2 0.03, E6 0.02)."
 }

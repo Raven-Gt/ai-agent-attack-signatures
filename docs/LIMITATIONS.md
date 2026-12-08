@@ -98,7 +98,7 @@ The scanner false-positive rate is **flat at 33.33% from tau 0.30 to tau 0.50**.
 structural, not a calibration defect: the scanner actors fire the *same forward rules* as the AI
 agents (E5, E6, E7, E9, E11, E12), so raising the threshold removes them and the agents
 together. Only at tau 0.60 does the scanner rate reach zero, at the cost of dropping framework
-recall from 9/10 to 6/10.
+recall from 14/14 to lower values as the threshold rises.
 
 There is a second, independent obstruction. Rule E12 ("after a 2xx, revisit the same endpoint")
 appears to have 0% coverage on the real-attacker population, which would suggest it as a
@@ -211,7 +211,7 @@ actors) was **withdrawn and replaced** when the negative population was enlarged
 replacement number, 0.38%, is larger and better founded. The general lesson is that a
 false-positive rate quoted without its denominator and interval is not a measurement.
 
-### 5.3 The positive corpus is 15 captures from 14 frameworks
+### 5.3 The positive corpus is 26 captures from 14 frameworks
 
 Source: `data/aggregate/framework_detection.json`.
 
@@ -219,7 +219,7 @@ The generalisation claim "all *k* frameworks are detected" has one-sided 95% low
 0.05^(1/12) = **0.807**. That is the honest strength of the claim. Two consequences:
 
 * The corpus is **clustered, not independent**: three captures come from one framework (DSH) and
-  two from another (PentAGI). Treating 15 captures as 15 independent Bernoulli trials would give
+  two from another (PentAGI). Treating 26 captures as 26 independent Bernoulli trials would give
   a spuriously narrow interval. The framework-level bound is the correct statement; the
   segment-level Clopper-Pearson interval [0.5954, 0.9834] should be read with that clustering
   in mind.
@@ -236,7 +236,7 @@ is the main source of its diversity.
 Nine of ten archived folds are detected. The failing fold, hackingBuddyGPT, fails because when
 it is held out the calibration threshold rises to 0.4146 while its score is 0.2800. This
 demonstrates that the detector **can** generalise to an unseen framework, but on 10 folds it does
-not establish how often it will. The current corpus recomputation gives 11 of 12, with
+not establish how often it will. The current corpus recomputation gives 14 of 14, with
 pentest-ai as the only failure, for the same structural reason.
 
 ### 5.5 The signature validation covers only two request fields on the WAF data

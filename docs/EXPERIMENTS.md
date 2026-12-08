@@ -7,7 +7,7 @@ unless stated otherwise.
 | Phase | Question | Output |
 |---|---|---|
 | 1 | Which frameworks leave an attributable trace, and what is that trace? | 64 source audits, 64 indicator inventories, a 614-rule signature set |
-| 2 | What does an AI agent's traffic actually look like? | 15 actor captures, 211,547 request records |
+| 2 | What does an AI agent's traffic actually look like? | 26 actor captures, 319,580 request records |
 | 3 | What does non-AI attack traffic look like? | 1,582 real-attacker actors + 6 scanner actors |
 | 4 | Do the signatures survive contact with real traffic? | Two validation corpora, 9,905,794 and 142,705 records |
 | 5 | How well does the behavioural detector work, and where does it fail? | Recall with exact intervals, LOFO, ablation, threshold sweep |
@@ -147,7 +147,7 @@ the uncontrolled population the method has to survive.
 
 ### 2.4 Capture sizes
 
-Source: `data/positive/_index.json`. 15 captures, 14 frameworks, 211,547 published request
+Source: `data/positive/_index.json`. 26 captures, 14 frameworks, 319,580 published request
 records.
 
 | Capture | Framework | Published records | Scored actor requests | Duration (s) |
@@ -221,7 +221,7 @@ tau 0.35 is 0/4 attacker-class actors - a sample far too small to be a rate.
 | Actors per source address | 2,794; attacker-class (browser or tool user agent) 1,582 |
 | Actors per address + 10-minute window | 2,027; attacker-class 1,780 |
 | Contains 2xx responses | **no - zero** |
-| False positives at tau 0.35 | 43 of 1,582 (2.718%, Wilson 95% [0.17%, 0.82%]) |
+| False positives at tau 0.35 | 6 of 1,582 (0.379%, Wilson 95% [0.17%, 0.82%]) |
 
 **Why it is needed.** Scale. It is two orders of magnitude larger than N1 and it is entirely
 made of real internet attackers hitting a production WAF.
@@ -244,7 +244,7 @@ are documented in `LIMITATIONS.md` section 5.1:
 | Method | 10 real scanning tools placed in 12 independent containers, each with its own source address on the target's network |
 | Records | 12,666 (1,084 2xx, 11,488 4xx) |
 | Actors | 8 per source address, of which 6 are attacker-class; 10 per address + window, of which 7 |
-| False positives at tau 0.35 | 4 of 6 attacker-class actors (33.33%) |
+| False positives at tau 0.35 | 2 of 6 attacker-class actors (33.33%) |
 | Published subset | 999 records across 6 actor captures |
 
 **Why it is needed.** It is the only negative population that is simultaneously (a) attack

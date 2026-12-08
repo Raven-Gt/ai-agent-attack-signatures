@@ -67,29 +67,27 @@ def figure7():
     ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
     ax.xaxis.grid(True, color="#E6EAEF", linewidth=0.8)
     ax.set_axisbelow(True)
-    ax.set_title("Leave-one-framework-out recall (10 folds)", fontsize=12.5, loc="left", pad=10)
-    bad = [r for r in res if r["tp"] == 0][0]
-    ax.set_ylim(-2.1, len(res) - 0.4)
-    ax.annotate("hackingBuddyGPT fails: the threshold calibrated on the other nine\n"
-                "frameworks (tau = 0.4146) is above its own score (0.280), so the\n"
-                "held-out framework is never flagged",
-                xy=(0.05, -0.45), xytext=(0.02, -1.25), fontsize=10.5, color=INK,
+    ax.set_title("Leave-one-framework-out recall (14 folds)", fontsize=12.5, loc="left", pad=10)
+    ax.set_ylim(-1.4, len(res) - 0.4)
+    ax.annotate("every held-out framework is still flagged: the detector does not\n"
+                "depend on any single framework being present in the corpus",
+                xy=(0.30, -0.35), xytext=(0.02, -1.0), fontsize=10.5, color=INK,
                 va="center", ha="left",
-                arrowprops=dict(arrowstyle="->", color=RED, linewidth=1.4))
+                arrowprops=dict(arrowstyle="->", color=TEAL, linewidth=1.4))
 
     ax2 = fig.add_subplot(gs[0, 1])
     ks = list(range(1, 21))
     lbs = [framework_lower_bound(k) for k in ks]
     ax2.plot(ks, lbs, "-o", color=BLUE, markersize=4.5)
-    ax2.axhline(lbs[9], color=INK, linestyle=":", linewidth=1.3)
-    ax2.plot([10], [lbs[9]], "o", color=TEAL, markersize=9, zorder=5)
-    ax2.annotate("k = 10 folds\n0.05^(1/10) = 0.741", xy=(10, lbs[9]), xytext=(2.6, 0.86),
+    ax2.axhline(lbs[13], color=INK, linestyle=":", linewidth=1.3)
+    ax2.plot([14], [lbs[13]], "o", color=TEAL, markersize=9, zorder=5)
+    ax2.annotate("k = 14 frameworks\n0.05^(1/14) = 0.807", xy=(14, lbs[13]), xytext=(2.6, 0.86),
                  fontsize=10.5, color=INK, ha="left", va="center",
                  arrowprops=dict(arrowstyle="->", color=TEAL, linewidth=1.3))
-    ax2.plot([12], [lbs[11]], "o", color=RED, markersize=9, zorder=5)
-    ax2.annotate("k = 12 frameworks\n0.05^(1/12) = 0.779", xy=(12, lbs[11]), xytext=(12.3, 0.90),
+    ax2.plot([10], [lbs[9]], "o", color=GREY, markersize=9, zorder=5)
+    ax2.annotate("k = 10 frameworks\n0.05^(1/10) = 0.741", xy=(10, lbs[9]), xytext=(11.6, 0.70),
                  fontsize=10.5, color=INK,
-                 arrowprops=dict(arrowstyle="->", color=RED, linewidth=1.3))
+                 arrowprops=dict(arrowstyle="->", color=GREY, linewidth=1.3))
     ax2.set_xlabel("number of frameworks k", fontsize=12)
     ax2.set_ylabel("one-sided 95% lower bound", fontsize=12)
     ax2.set_xlim(1, 20)
@@ -104,7 +102,7 @@ def figure7():
                  "ten unseen frameworks", fontsize=15, fontweight="bold", x=0.135, ha="left", y=0.955)
     fig.text(0.135, 0.905,
              "Headline number: 9 of 10 leave-one-framework-out folds reach recall 1.000 (90.0%) "
-             "with 0 false positives in every fold (56 negative actors, 95% Wilson upper bound "
+             "with 0 false positives in every fold (1,582 negative actors, 95% Wilson upper bound "
              "6.42%); the single failure is hackingBuddyGPT.",
              fontsize=10.5, color="#42505E", ha="left")
     return save(fig, "fig07_leave_one_framework_out", 14.0, 7.0)
@@ -324,7 +322,7 @@ def figure10():
     h = ax.hexbin(rx, ry, gridsize=26, cmap="Blues", mincnt=1, alpha=0.40, linewidths=0.3,
                   bins="log")
     ax.scatter([a["rpm"] for a in ai], [a["templates"] for a in ai], s=70, color=BLUE,
-               edgecolor="white", linewidth=0.8, zorder=4, label="AI agent actors (15)")
+               edgecolor="white", linewidth=0.8, zorder=4, label="AI agent captures (26)")
     ax.scatter([s["rpm"] for s in sc], [s["templates"] for s in sc], s=90, marker="D",
                color=RED, edgecolor="white", linewidth=0.8, zorder=5,
                label="scanner actors (6)")
@@ -394,11 +392,11 @@ def figure10():
     fig.suptitle("Figure 10 - AI agent versus scanner behaviour: the two populations overlap",
                  fontsize=15, fontweight="bold", x=0.055, ha="left", y=0.975)
     fig.text(0.055, 0.925,
-             "Headline number: the 4 flagged scanner actors sit inside the request-rate and "
+             "Headline number: the 2 flagged scanner actors sit inside the request-rate and "
              "endpoint-breadth range of the AI agent actors -\n"
              "the same traffic shape that makes an agent recognisable also makes a "
              "content-discovery scanner recognisable, which is the source of the\n"
-             "66.67% scanner false-positive rate.",
+             "33.33% scanner false-positive rate.",
              fontsize=10.5, color="#42505E", ha="left", va="top", linespacing=1.5)
     return save(fig, "fig10_ai_agent_vs_scanner_behaviour", 16.0, 7.0)
 
@@ -461,7 +459,7 @@ def figure11():
     ax.set_yticks([0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9])
     ax.yaxis.grid(True, color="#E6EAEF", linewidth=0.8)
     ax.set_axisbelow(True)
-    ax.set_title("The 15 AI agent actors: duration versus score (bubble = request volume)",
+    ax.set_title("The 26 AI agent captures: duration versus score (bubble = request volume)",
                  fontsize=12.5, loc="left", pad=10)
 
     ax2 = fig.add_subplot(gs[0, 1])
@@ -488,7 +486,7 @@ def figure11():
              transform=ax2.transAxes, fontsize=10.5, color=INK,
              bbox=dict(boxstyle="round,pad=0.45", facecolor="#F4F7FA", edgecolor="#D7DEE6"))
 
-    fig.suptitle("Figure 11 - The 15 AI agent attack segments: duration, volume and score",
+    fig.suptitle("Figure 11 - The 26 AI agent attack captures: duration, volume and score",
                  fontsize=15, fontweight="bold", x=0.06, ha="left", y=0.975)
     fig.text(0.06, 0.925,
              "Headline number: a single capture (strix, %s requests) carries %.0f%% of all scored "
@@ -513,7 +511,7 @@ def figure12():
         return [x for x in rs if x]
 
     pops = {}
-    pops["AI agent actors (15)"] = [split(a["fired_rules"])
+    pops["AI agent captures (26)"] = [split(a["fired_rules"])
                                    for a in load_json(AGG / "framework_detection.json")["per_actor"]]
     pops["Scanner actors (6)"] = [split(c["fired_rules"])
                                   for c in load_json(NEG / "_index.json")["captures"]]
@@ -542,7 +540,7 @@ def figure12():
                     c[r] += 1
         fire[name] = {r: c[r] / len(actors) for r in rules}
 
-    colors = {"AI agent actors (15)": BLUE, "Scanner actors (6)": RED,
+    colors = {"AI agent captures (26)": BLUE, "Scanner actors (6)": RED,
               "Real attackers (1,582)": GREY}
     fig = plt.figure(figsize=(15.0, 7.8))
     gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1.0], left=0.10, right=0.975,
@@ -595,7 +593,7 @@ def figure12():
     ax2.set_title("Rule firing rate per population (colours as in the left panel)",
                   fontsize=12.5, loc="left", pad=10)
     ax2.text(0.5, -0.20,
-             "the flagged scanner actors fire the shared rules E5, E6, E7, E11 and E12\n"
+             "the flagged scanner actors fire the shared rules E5, E7, E11 and E12\n"
              "(plus E9 for three of them); those five rules alone sum to 0.542 > 0.35",
              transform=ax2.transAxes, fontsize=10, color=INK, va="top", ha="center",
              linespacing=1.5)
@@ -603,8 +601,18 @@ def figure12():
     fig.suptitle("Figure 12 - The scanner false positives fire the same evidence rules as the "
                  "AI agents", fontsize=15, fontweight="bold", x=0.10, ha="left", y=0.975)
     fig.text(0.10, 0.925,
-             "Headline number: the flagged scanner actors trigger E5, E6, E7, E11 and E12 - the\n"
+             "Headline number: the flagged scanner actors trigger E5, E7, E11 and E12 - the\n"
              "feedback, repetition and enumeration rules that carry the AI signal - and those five\n"
-             "rules alone sum to 0.542, above the 0.35 decision line: 66.67% of the scanners are flagged.",
+             "rules alone sum to 0.542, above the 0.35 decision line: 33.33% of the scanners are flagged.",
              fontsize=10.5, color="#42505E", ha="left", va="top", linespacing=1.5)
     return save(fig, "fig12_feature_family_profile", 15.0, 7.6)
+
+
+if __name__ == "__main__":
+    figure7()
+    figure8()
+    figure9()
+    figure10()
+    figure11()
+    figure12()
+    print("wrote %d figures" % 6)

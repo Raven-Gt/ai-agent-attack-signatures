@@ -34,18 +34,18 @@ open to outside contributions - see `CONTRIBUTING.md`.
 
 | | |
 |---|---|
-| Current | 141 features, 17 evidence rules, 86.7% segment recall at a 2.72% false-positive rate on 1,582 real attackers |
-| Target | false-positive rate below 1% with a defensible confidence interval, which requires roughly 3,000 negative actors |
+| Current | 160 features (141 HTTP, 19 terminal), 17 evidence rules, 61.5% segment recall at a 0.38% false-positive rate on 1,582 real attackers |
+| Target | false-positive rate below 1% with a defensible confidence interval, which requires roughly 3,000 negative actors. The rate is now below 1%; the interval is what still needs the larger sample |
 
 ### In progress
 
 - [ ] Grow the negative actor set from 1,582 to 3,000+ (the sample size is currently the
       binding constraint on any sub-1% claim, not the detector)
 - [ ] Balance the scanner negative sample - it is currently ffuf-dominated (910 of 999
-      records), so the 66.67% figure characterises one tool rather than a population
+      records), so the 33.33% figure characterises one tool rather than a population
 - [ ] Add a corpus with successful (2xx) responses: the WAF-derived negative set contains
       none, because a WAF records only the requests it flags
-- [ ] Extend leave-one-framework-out beyond the ten frameworks that have been executed
+- [ ] Extend leave-one-framework-out beyond the fourteen frameworks that have been executed
 
 ### Explicitly out of scope
 

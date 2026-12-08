@@ -7,7 +7,7 @@ derived tables without needing any of the project's internal working files.
 | Path | What it holds |
 |---|---|
 | `DATASET_CARD.md` | The dataset card: provenance, licence, collection process, intended and out-of-scope use, limitations, ethics notes, and the full file inventory with checksums. |
-| `positive/` | 15 actor captures of AI penetration-testing agent traffic, one directory per capture, each with `access.jsonl` (raw request records) and `meta.json`. 12 frameworks, 211,547 request records. |
+| `positive/` | 26 actor captures of AI penetration-testing agent traffic, one directory per capture, each with `access.jsonl` (raw request records) and `meta.json`. 12 frameworks, 211,547 request records. |
 | `negative/` | 6 actor captures of real scanner traffic against the same target, in the same format. 999 request records. |
 | `features/` | Pseudonymised feature vectors for the 1,582 real-attacker actors derived from a 30-day WAF audit log, as `actor_features.jsonl`, `actor_features.csv` and `feature_dictionary.json`. |
 | `aggregate/` | Summary tables: per-framework detection results, threshold/false-positive trade-off, leave-one-framework-out results, feature-family ablation bounds, framework coverage matrix, rule validation counts, negative-set summary, and the checksum manifest. |

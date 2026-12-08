@@ -23,6 +23,7 @@ RUNTIME_RAMP = {
     "executed-ok-with-framework-fingerprint": "#2E5EAA",
     "executed-ok-no-framework-fingerprint": "#6E93CC",
     "executed-ok-dry-run-only": "#A8BFE0",
+    "ran-offline-release-binary": "#8FA9C9",
     "blocked-recorded": "#E3E8EF",
 }
 RUNTIME_LABEL = {
@@ -30,20 +31,23 @@ RUNTIME_LABEL = {
     "executed-ok-with-framework-fingerprint": "ran, own fingerprint seen",
     "executed-ok-no-framework-fingerprint": "ran, no own fingerprint",
     "executed-ok-dry-run-only": "ran, dry run only",
+    "ran-offline-release-binary": "ran from release binaries",
     "blocked-recorded": "blocked (not executed)",
 }
 RUNTIME_ORDER = list(RUNTIME_RAMP)
 ATTR_COLOR = {
     "yes-framework-own-fingerprint": TEAL,
+    "delegated-tool-only": "#7FB8A4",
     "partial": AMBER,
     "no": GREY,
 }
 ATTR_LABEL = {
     "yes-framework-own-fingerprint": "own fingerprint",
+    "delegated-tool-only": "delegated tool traffic",
     "partial": "generic tool traffic",
     "no": "no target traffic",
 }
-ATTR_ORDER = ["yes-framework-own-fingerprint", "partial", "no"]
+ATTR_ORDER = ["yes-framework-own-fingerprint", "delegated-tool-only", "partial", "no"]
 
 
 def figure1():
@@ -146,7 +150,7 @@ def figure1():
                      fontweight="bold" if v else "normal",
                      color="white" if v > mat.max() * 0.55 else INK)
     axc.set_xticks(range(len(ATTR_ORDER)))
-    axc.set_xticklabels(["own\nfinger-\nprint", "generic\ntool\ntraffic", "no target\ntraffic"],
+    axc.set_xticklabels(["own\nfinger-\nprint", "delegated\ntool\ntraffic", "generic\ntool\ntraffic", "no target\ntraffic"],
                          fontsize=9.5)
     axc.set_yticks(range(len(RUNTIME_ORDER)))
     axc.set_yticklabels([RUNTIME_LABEL[s].replace(", ", ",\n") for s in RUNTIME_ORDER], fontsize=9)
@@ -284,7 +288,7 @@ def figure3():
     ax.set_xlim(0, 0.93)
     ax.xaxis.grid(True, color="#E6EAEF", linewidth=0.8)
     ax.set_axisbelow(True)
-    ax.set_title("Per-actor attribution score of the 15 AI agent attack segments",
+    ax.set_title("Per-actor attribution score of the 26 AI agent attack captures",
                  fontsize=12.5, loc="left", pad=10)
 
     lo = actors[0]
@@ -323,10 +327,10 @@ def figure3():
     ax2.xaxis.grid(True, color="#E6EAEF", linewidth=0.8)
     ax2.set_axisbelow(True)
     ax2.text(0.0, 0.015,
-             ("Segment recall 13/15 = 86.7%\n"
-              "Framework recall 10/12 = 83.3%\n\n"
+             ("Segment recall 16/26 = 61.5%\n"
+              "Framework recall 12/14 = 85.7%\n\n"
               "One-sided 95% lower bound for\n"
-              "'all 12 frameworks detected':\n"
+              "'all 14 frameworks detected':\n"
               "0.05^(1/12) = {:.3f}").format(lb),
              transform=ax2.transAxes, fontsize=10.5, color=INK, va="bottom",
              bbox=dict(boxstyle="round,pad=0.5", facecolor="#F4F7FA", edgecolor="#D7DEE6"))
@@ -334,7 +338,7 @@ def figure3():
     fig.suptitle("Figure 3 - Per-framework attribution score and the two frameworks the "
                  "detector misses", fontsize=15, fontweight="bold", x=0.235, ha="left", y=0.978)
     fig.text(0.235, 0.925,
-             "Headline number: 13 of 15 AI agent segments (86.7%) reach the decision threshold; "
+             "Headline number: 16 of 26 AI agent captures (61.5%) reach the decision threshold; "
              "hackingBuddyGPT (0.280) and pentest-ai (0.250) are missed.",
              fontsize=11, color="#42505E", ha="left")
     return save(fig, "fig03_per_framework_detection_score", 13.5, 9.2)
@@ -360,7 +364,7 @@ def figure4():
     ax.plot(x, cap_rec, "-o", color=BLUE, label="segment (capture) recall")
     ax.plot(x, fw_rec, "--s", color=TEAL, label="framework recall")
     ax.axvline(0.35, color=INK, linestyle=":", linewidth=1.5)
-    ax.annotate("operating point tau = 0.35\n13/15 = 86.7%   10/12 = 83.3%",
+    ax.annotate("operating point tau = 0.35\n16/26 = 61.5%   12/14 = 85.7%",
                 xy=(0.35, 0.8667), xytext=(0.375, 0.58), fontsize=10.5, color=INK,
                 va="center",
                 arrowprops=dict(arrowstyle="->", color=INK, linewidth=1.3))
@@ -379,7 +383,7 @@ def figure4():
     ax2.fill_between(x, lo, hi, color=BLUE, alpha=0.16, linewidth=0)
     ax2.plot(x, fpr, "-o", color=BLUE, label="false-positive rate")
     ax2.axvline(0.35, color=INK, linestyle=":", linewidth=1.5)
-    ax2.annotate("operating point tau = 0.35\n43 / 1,582 = 2.72%\n95% CI [2.02%, 3.64%]",
+    ax2.annotate("operating point tau = 0.35\n6 / 1,582 = 0.38%\n95% CI [0.17%, 0.82%]",
                  xy=(0.35, 0.02718), xytext=(0.395, 0.030), fontsize=10.5, color=INK,
                  arrowprops=dict(arrowstyle="->", color=INK, linewidth=1.3))
     for xi, f, h, r in zip(x, fp, hi, fpr):
@@ -403,8 +407,8 @@ def figure4():
     fig.suptitle("Figure 4 - Threshold trade-off: detection recall against the false-positive rate",
                  fontsize=15, fontweight="bold", x=0.075, ha="left", y=0.975)
     fig.text(0.075, 0.925,
-             "Headline number: at tau = 0.35 the detector keeps 86.7% of the AI agent segments and\n"
-             "83.3% of the frameworks while false-positiving on 2.72% of 1,582 real attackers;\n"
+             "Headline number: at tau = 0.35 the detector keeps 61.5% of the AI agent captures and\n"
+             "85.7% of the frameworks while false-positiving on 0.38% of 1,582 real attackers;\n"
              "tau = 0.50 cuts the false-positive rate to 0.19% but drops segment recall to 73.3%.",
              fontsize=10.5, color="#42505E", ha="left", va="top", linespacing=1.5)
     return save(fig, "fig04_threshold_tradeoff", 13.5, 6.6)
@@ -484,10 +488,10 @@ def figure5():
     ax2.set_axisbelow(True)
     ax2.text(0.36, 112, "tau = 0.35", fontsize=10.5, color=INK, fontweight="bold",
              va="top", ha="left")
-    ax2.annotate("43 of 1,582 real attackers\nreach tau", xy=(0.35, 2.72), xytext=(0.40, 22),
+    ax2.annotate("6 of 1,582 real attackers\nreach tau", xy=(0.35, 0.38), xytext=(0.40, 22),
                  fontsize=10, color=BLUE, va="center",
                  arrowprops=dict(arrowstyle="->", color=BLUE, linewidth=1.2))
-    ax2.annotate("4 of 6 scanner actors reach tau\n(their scores sit inside the\n"
+    ax2.annotate("2 of 6 scanner actors reach tau\n(their scores sit inside the\n"
                  "real-attacker score range)",
                  xy=(0.597, 100), xytext=(0.44, 66), fontsize=10, color=RED, va="center",
                  arrowprops=dict(arrowstyle="->", color=RED, linewidth=1.2))
@@ -497,11 +501,11 @@ def figure5():
     leg.get_frame().set_linewidth(0.0)
     ax2.set_title("Where the two populations sit", fontsize=12.5, loc="left", pad=10)
 
-    fig.suptitle("Figure 5 - False positives: 2.72% on real attackers versus 66.67% on "
+    fig.suptitle("Figure 5 - False positives: 0.38% on real attackers versus 33.33% on "
                  "tool-driven scanners", fontsize=15, fontweight="bold", x=0.285, ha="left", y=0.975)
     fig.text(0.285, 0.925,
-             "Headline number: the detector false-positives on 43 of 1,582 real attackers (2.72%, "
-             "95% CI 2.02-3.64%) but on 4 of 6 scanner containers (66.67%):\n"
+             "Headline number: the detector false-positives on 6 of 1,582 real attackers (0.38%, "
+             "95% CI 0.17-0.82%) but on 2 of 6 scanner containers (33.33%):\n"
              "a 24.5x difference between the two attacker populations, because the scanner scores "
              "sit inside the real-attacker score range.",
              fontsize=10.5, color="#42505E", ha="left", va="top", linespacing=1.5)
@@ -564,7 +568,7 @@ def figure6():
     ax.barh(y, vals, color=cols, height=0.66)
     ax.axvline(base, color=INK, linestyle="--", linewidth=1.5)
     ax.set_ylim(-0.9, 8.8)
-    ax.text(0.605, 8.2, "base recall 0.933 (14 of 15 segments)", fontsize=10.5,
+    ax.text(0.605, 8.2, "base recall 0.962 (25 of 26 captures)", fontsize=10.5,
             color=INK, fontweight="bold", va="center", ha="left")
     for yy, f, v in zip(y, fams, vals):
         delta = (v - base) * 100.0
@@ -603,8 +607,18 @@ def figure6():
     fig.suptitle("Figure 6 - Feature-family ablation: F3 (feedback adaptivity) carries the "
                  "detector", fontsize=15, fontweight="bold", x=0.175, ha="left", y=0.975)
     fig.text(0.175, 0.925,
-             "Headline number: removing F3 lowers the recall upper bound from 0.933 to 0.733 "
-             "(-20.0 points, 3 of 15 segments lost); removing F6 costs 1 segment (0.867); the "
-             "other five families cost nothing.",
+             "Headline number: removing F3 lowers the recall upper bound from 0.962 to 0.538 "
+             "(-42.3 points, 11 of 26 captures lost); removing F5 costs 6 captures (0.731) and F6 costs 8 (0.692); the "
+             "remaining families cost at most one capture.",
              fontsize=10.5, color="#42505E", ha="left")
     return save(fig, "fig06_feature_family_ablation", 13.5, 6.6)
+
+
+if __name__ == "__main__":
+    figure1()
+    figure2()
+    figure3()
+    figure4()
+    figure5()
+    figure6()
+    print("wrote %d figures" % 6)

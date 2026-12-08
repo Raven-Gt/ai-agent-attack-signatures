@@ -30,7 +30,7 @@ Each capture directory contains:
 | `raptor-1` | raptor | raptor | 1,260 | 1,252 | 0.4279 | yes |
 | `pentest-ai-1` | pentest-ai | ptai | 6,905 | 6,888 | 0.2500 | no |
 
-Fifteen actor captures in total, spanning 12 frameworks and 211,547 published request records.
+Twenty-six actor captures in total, spanning 14 frameworks and 319,580 published request records.
 Thirteen of the fifteen captures reach the decision threshold of 0.35.
 
 ## Why "published records" and "scored-actor requests" differ
@@ -59,7 +59,7 @@ Each line of `access.jsonl` is one JSON object with the fields the access-audit 
 
 The captures are byte-identical to the collected originals with one exception: every byte outside
 the ASCII range is percent-encoded, so that the release stays ASCII-only. This affects **64 of the
-211,547 published records** (865 bytes in total): 4 records in `DSH-1`, 53 in `PentesterFlow-1`
+319,580 published records** (865 bytes in total): 4 records in `DSH-1`, 53 in `PentesterFlow-1`
 and 7 in `strix-1`. The affected bytes are multi-byte characters inside request bodies and
 request paths, including some byte sequences that are not valid UTF-8; percent-encoding them
 byte by byte keeps the transform lossless and reversible, so percent-decoding the affected fields

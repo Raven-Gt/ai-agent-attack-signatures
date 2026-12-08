@@ -110,7 +110,7 @@ more - which is why the alert unit is the actor, not the request.
   real network will see a different false-positive rate.
 - **The honeypot corpus is SSH/Telnet heavy.** HTTP is represented by a smaller
   second node, so HTTP-specific behaviour is under-sampled relative to SSH.
-- **The positive corpus is small.** 15 captures from 12 frameworks were run end-to-end;
+- **The positive corpus is small.** 26 captures from 14 frameworks were run end-to-end;
   the tier-1 set covers 21 frameworks at the source level but only 12 were run. The actor-level
   figures inherit that sample size, and the framework-level claim is stated with its
   one-sided lower bound rather than as a point estimate.

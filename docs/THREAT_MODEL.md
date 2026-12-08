@@ -140,7 +140,7 @@ Neither layer alone covers the population:
 | Layer | Covers | Fails on |
 |---|---|---|
 | Tier-1 signatures | Agents whose own client is visible: 10 of the 64 audited frameworks | The other 54; and any agent that changes its user agent |
-| Behavioural detection | Agents that issue requests themselves: 13 of 15 captures at 61.5% recall, 0.38% FPR on real attackers | Agents that delegate to tooling: 33.33% FPR on the scanner population |
+| Behavioural detection | Agents that issue requests themselves: 16 of 26 captures at 61.5% recall, 0.38% FPR on real attackers | Agents that delegate to tooling: 33.33% FPR on the scanner population |
 | Egress correlation | Every agent, including ones that delegate | Requires egress logs, which a purely passive deployment does not have |
 
 ### 3.1 Operational guidance

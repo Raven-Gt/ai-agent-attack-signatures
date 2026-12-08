@@ -8,7 +8,7 @@ README at run time, the expected values are computed from the data.
 
 Sources
 -------
-* `data/aggregate/framework_detection.json`   - the 15 AI agent attack segments.
+* `data/aggregate/framework_detection.json`   - the 26 AI agent attack captures.
 * `data/aggregate/lofo_framework.json`         - the leave-one-framework-out folds.
 * `data/aggregate/rule_validation_counts.json` - the signature validation results.
 * `data/aggregate/threshold_fpr_tradeoff.json`- the threshold trade-off.

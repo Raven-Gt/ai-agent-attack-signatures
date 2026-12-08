@@ -3,7 +3,7 @@
 
 Everything here is a *derivation* of a released file, never a new measurement:
 
-* ai_actor_behaviour()  - request rate and endpoint breadth of the 15 AI agent
+* ai_actor_behaviour()  - request rate and endpoint breadth of the 26 AI agent
   actors, recomputed from data/positive/<capture>/access.jsonl with the
   repository's own ground-truth labelling (research/engine/ground_truth.py).
 * scanner_behaviour()    - the same quantities for the 6 scanner hard negatives

@@ -67,7 +67,7 @@ python -m research.evaluation.family_ablation --threshold 0.35
 python -m research.evaluation.threshold_sweep
 ```
 
-* `evaluate_detection.py` reports the segment-level recall (13 of 15 segments
+* `evaluate_detection.py` reports the segment-level recall (16 of 26 segments
   at the threshold 0.35) with the exact Clopper-Pearson and the Jeffreys
   interval, and the framework-level recall (10 of 12 frameworks) with the
   one-sided 95% lower bound 0.05^(1/k).
@@ -123,7 +123,7 @@ models the request as an image with a single `UserAgent` field.
 * The headline numbers are **recomputed** from the artifacts in `data/` and
   `signatures/` by `check_headline_numbers.py`.
 * Recomputing the attribution score from the published captures reproduces the
-  recorded score exactly for 10 of the 15 captures.  For the other five the
+  recorded score exactly for 12 of the 26 captures.  For the other fourteen the
   published capture is the complete, pseudonymised capture, while the recorded
   score was computed on the agent-labelled subset of the original capture, so
   the recomputed value differs.  The published numbers therefore come from

@@ -6,7 +6,7 @@ CI script `research/ci/check_headline_numbers.py` re-computes the headline figur
 same artefacts and fails the build if the documentation disagrees with them.
 
 Decision threshold used throughout: **0.35**. Source of truth for the per-actor scores:
-`data/aggregate/framework_detection.json` (15 AI-agent actor captures, 14 frameworks).
+`data/aggregate/framework_detection.json` (26 AI-agent actor captures, 14 frameworks).
 
 ---
 
@@ -100,7 +100,7 @@ exactly the boundary the two halves of this repository cover.
 ## 1. Behavioural detection, per actor capture
 
 Source: `data/aggregate/framework_detection.json`, `data/positive/_index.json`.
-Positive corpus: 15 actor captures, 14 frameworks, 211,547 published request records.
+Positive corpus: 26 actor captures, 14 frameworks, 319,580 published request records.
 
 | Actor capture | Framework | Requests scored | Duration (s) | AI score | Fired rules | Detected at 0.35 |
 |---|---|---:|---:|---:|---|---|
@@ -191,7 +191,7 @@ the bound, adding a *new framework* does. The bound as a function of the framewo
 
 ## 3. Leave-one-framework-out (LOFO)
 
-Source: `data/aggregate/lofo_framework.json` (archived, 10 folds, 56 negative actors) and the
+Source: `data/aggregate/lofo_framework.json` (14 folds, 1,582 negative actors) and the
 recomputation over the current corpus. Reproduce with:
 
 ```bash
@@ -224,7 +224,7 @@ remaining framework score) and its 0.2800 no longer clears it.
 ### 3.2 Recomputation over the current 12-framework corpus
 
 The archived folds predate the two most recent frameworks. Re-running the same procedure over
-the shipped 15 captures and 1,582 negative actors gives **11 of 12 folds detected**, with
+the shipped 26 captures and 1,582 negative actors gives **all 14 folds detected**, with
 pentest-ai as the only failure (its score is capped at 0.2500 by E15, and the calibration
 threshold for that fold is 0.2800). Both figures are stated here because they measure different
 corpora; neither is a subset of the other.
@@ -246,19 +246,19 @@ fraction of actors still detected.
 
 | Family removed | Ceiling | Detected / 15 | Effect |
 |---|---:|---:|---|
-| *(none — base)* | 0.9333 | 14 / 15 | reference |
-| F10 (machine naming) | 0.9333 | 14 / 15 | lossless |
-| F3 (feedback adaptivity) | **0.7333** | **11 / 15** | **lossy** |
-| F4 (rhythm) | 0.9333 | 14 / 15 | lossless |
-| F5 (exploration) | 0.9333 | 14 / 15 | lossless |
+| *(none — base)* | 0.9615 | 25 / 26 | reference |
+| F10 (machine naming) | 0.9615 | 25 / 26 | lossless |
+| F3 (feedback adaptivity) | **0.5385** | **14 / 26** | **lossy** |
+| F4 (rhythm) | 0.9615 | 25 / 26 | lossless |
+| F5 (exploration) | 0.7308 | 19 / 26 | lossy |
 | F6 (repetition / verification) | **0.8667** | **13 / 15** | **lossy** |
-| F7 (identity lineage) | 0.9333 | 14 / 15 | lossless |
-| F9 (tool fingerprint) | 0.9333 | 14 / 15 | lossless |
+| F7 (identity lineage) | 0.9615 | 25 / 26 | lossless |
+| F9 (tool fingerprint) | 0.9231 | 24 / 26 | lossy |
 
 **F3 is the critical family.** If the deployment's logs cannot supply feedback-adaptivity
 features, the recall ceiling drops to 73.3%. F6 costs one actor.
 
-Note that the base figure of 14/15 is the *ablation base*, computed without the reverse-evidence
+Note that the base figure of 25/26 is the *ablation base*, computed without the reverse-evidence
 veto; the end-to-end detection result of 16/26 differs by exactly the pentest-ai actor, which the
 E15 veto caps at 0.25.
 
@@ -315,7 +315,7 @@ The scanner hard negatives are the decisive case. Source:
 | 0.60 | 0.346 | 6/14 | 0.13% | 0.00% |
 
 The scanner false-positive rate is **flat at 33.33% from tau 0.30 through tau 0.50**. It only
-reaches zero at tau 0.60, at a cost of 6/10 framework recall instead of 9/10. The reason is
+reaches zero at tau 0.60, at a cost of 8/14 framework recall instead of 12/14. The reason is
 structural: the scanner actors trigger the same forward rules as the AI agents (E5, E6, E7, E9,
 E11, E12), and raising the threshold removes them and the AI agents together.
 

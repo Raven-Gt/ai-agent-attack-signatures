@@ -30,7 +30,7 @@ whole-site crawl files (robots.txt, sitemap):
 A script requests both kinds in the same discovery action, so its ratio is identically
 one. A crawler is sweeping, not reading instructions first. A human reads neither.
 
-**What we do not know.** The agent signal concentrates in 13 of 15 actors; AutoPT and
+**What we do not know.** The agent signal concentrates in 16 of 26 actors; AutoPT and
 PentesterFlow barely read documentation at all, so this is not a universal agent
 feature. The scripted sample is eight actors and all of them come from one framework, so
 the 1.0 ratio may be an artefact of that framework's design.
