@@ -1,0 +1,28 @@
+/*
+ * The shape of an actor: how deep it goes, how much of its traffic is aimed at
+ * authentication endpoints, and how many distinct paths it touches.
+ *
+ * The same preference the Splunk query of the same name measures, written for
+ * Elasticsearch.  See the note in that file for why the preference exists.
+ *
+ * This is the aggregate form of the preference.  The consecutive form, where one
+ * request is compared with the request before it from the same actor, needs a
+ * consecutive-request form that this query language does not have; use the pipeline in
+ * the repository for that, or the Splunk query if you run Splunk.
+ */
+
+FROM logs-*
+| WHERE event.dataset == "http" AND url.path != ""
+| EVAL actor = source.ip,
+        path = url.path,
+        depth = MV_COUNT(SPLIT(url.path, "/")) - 1,
+        is_auth = CASE(REGEX_MATCH(url.path, "(?i)^/(login|signin|sign_on|auth|oauth|token|session|api/auth)"), 1, 0)
+| STATS requests = COUNT(*),
+        mean_depth = AVG(depth),
+        auth_share = AVG(is_auth),
+        distinct_paths = COUNT_DISTINCT(path)
+        BY actor
+| WHERE requests >= 50
+| WHERE (distinct_paths <= 10 AND mean_depth >= 3.0) OR auth_share >= 0.10
+| SORT auth_share DESC
+| LIMIT 100
