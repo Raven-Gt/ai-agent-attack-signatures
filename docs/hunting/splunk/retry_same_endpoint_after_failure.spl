@@ -1,4 +1,6 @@
 /*
+ * Preference 1 of 3 - the sequence preference.
+ *
  * The same endpoint retried after a failure.
  *
  * Why this preference exists
@@ -8,6 +10,13 @@
  * of an agent's requests as a retry of an endpoint that had just failed, against 0.34
  * percent for a scanner: a factor of 53.  This is the strongest single discriminator we
  * found, and it is what the E17 evidence rule is built on.
+ *
+ * What it selects in our own corpora
+ * ---------------------------------
+ *   AI agent captures   13 of 44 actors   (30 percent)
+ *   tool scanner        1 of 32 actors    (3 percent)
+ *   crawler             0 of 18 actors    (0 percent)
+ *   real attackers      not evaluated, the raw honeypot HTTP stream is not published
  *
  * Field mapping
  * -------------

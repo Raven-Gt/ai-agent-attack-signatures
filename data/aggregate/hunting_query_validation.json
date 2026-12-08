@@ -1,0 +1,125 @@
+{
+ "generated": "2026-12-08T15:19:37.413726+00:00",
+ "thresholds": {
+  "retry_same_endpoint_after_failure": {
+   "min_retries": 10,
+   "min_retry_rate": 0.1
+  },
+  "deep_and_broad": {
+   "min_requests": 50,
+   "min_mean_depth": 3.0,
+   "min_distinct_paths": 200
+  },
+  "auth_endpoint_share": {
+   "min_requests": 50,
+   "min_auth_share": 0.1
+  }
+ },
+ "populations": {
+  "ai_agent": {
+   "retry_same_endpoint_after_failure": {
+    "actors": 44,
+    "selected": 13,
+    "selection_rate": 0.29545454545454547,
+    "median_requests": 405,
+    "median_retry_rate": 0.0018304960644334614,
+    "median_mean_depth": 0.0,
+    "median_distinct_paths": 0,
+    "median_auth_share": 0.0
+   },
+   "deep_and_broad": {
+    "actors": 44,
+    "selected": 10,
+    "selection_rate": 0.22727272727272727,
+    "median_requests": 405,
+    "median_retry_rate": 0.0,
+    "median_mean_depth": 3.3480803007426125,
+    "median_distinct_paths": 94,
+    "median_auth_share": 0.003357269420871025
+   },
+   "auth_endpoint_share": {
+    "actors": 44,
+    "selected": 2,
+    "selection_rate": 0.045454545454545456,
+    "median_requests": 405,
+    "median_retry_rate": 0.0,
+    "median_mean_depth": 3.3480803007426125,
+    "median_distinct_paths": 94,
+    "median_auth_share": 0.003357269420871025
+   }
+  },
+  "tool_scanner": {
+   "retry_same_endpoint_after_failure": {
+    "actors": 32,
+    "selected": 1,
+    "selection_rate": 0.03125,
+    "median_requests": 9108,
+    "median_retry_rate": 0.0,
+    "median_mean_depth": 0.0,
+    "median_distinct_paths": 0,
+    "median_auth_share": 0.0
+   },
+   "deep_and_broad": {
+    "actors": 32,
+    "selected": 1,
+    "selection_rate": 0.03125,
+    "median_requests": 9108,
+    "median_retry_rate": 0.0,
+    "median_mean_depth": 2.0,
+    "median_distinct_paths": 1819,
+    "median_auth_share": 0.007132080647373474
+   },
+   "auth_endpoint_share": {
+    "actors": 32,
+    "selected": 0,
+    "selection_rate": 0.0,
+    "median_requests": 9108,
+    "median_retry_rate": 0.0,
+    "median_mean_depth": 2.0,
+    "median_distinct_paths": 1819,
+    "median_auth_share": 0.007132080647373474
+   }
+  },
+  "crawler": {
+   "retry_same_endpoint_after_failure": {
+    "actors": 18,
+    "selected": 0,
+    "selection_rate": 0.0,
+    "median_requests": 428,
+    "median_retry_rate": 0.0,
+    "median_mean_depth": 0.0,
+    "median_distinct_paths": 0,
+    "median_auth_share": 0.0
+   },
+   "deep_and_broad": {
+    "actors": 18,
+    "selected": 0,
+    "selection_rate": 0.0,
+    "median_requests": 428,
+    "median_retry_rate": 0.0,
+    "median_mean_depth": 3.2348804500703237,
+    "median_distinct_paths": 5,
+    "median_auth_share": 0.0
+   },
+   "auth_endpoint_share": {
+    "actors": 18,
+    "selected": 2,
+    "selection_rate": 0.1111111111111111,
+    "median_requests": 428,
+    "median_retry_rate": 0.0,
+    "median_mean_depth": 3.2348804500703237,
+    "median_distinct_paths": 5,
+    "median_auth_share": 0.0
+   }
+  },
+  "real_attacker": {
+   "auth_endpoint_share": {
+    "actors": 1336,
+    "actors_reaching_the_request_floor": 18,
+    "selected": 0,
+    "selection_rate": 0.0,
+    "note": "the raw honeypot HTTP stream is not published, so this uses the per actor feature vectors that ship with the dataset"
+   }
+  }
+ }
+}

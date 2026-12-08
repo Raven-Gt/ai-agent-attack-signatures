@@ -1,0 +1,109 @@
+{
+ "description": "Crawler traffic captured against the laboratory target. These are the hardest negative population we have: they are not agents and they are not the word list scanners, and they were the false positive source that the behavioural detector was re-weighted for.",
+ "provenance": "Exported from the honeypot corpus by research/analysis/export_crawler_negatives.py. The source addresses are the public addresses the crawls came from and are not masked, on the same grounds as the rest of the negative set: they are what makes the set useful for rule development.",
+ "fields": [
+  "ts",
+  "src",
+  "method",
+  "uri",
+  "ruri",
+  "args",
+  "status",
+  "bytes",
+  "host",
+  "ua"
+ ],
+ "note": "The header field of the original capture was dropped because the queries do not use it. Everything the queries read is here.",
+ "actors": [
+  {
+   "file": "101_126_22_227.jsonl",
+   "records": 277,
+   "source_address": "101.126.22.227"
+  },
+  {
+   "file": "101_91_148_86.jsonl",
+   "records": 291,
+   "source_address": "101.91.148.86"
+  },
+  {
+   "file": "112_74_61_206.jsonl",
+   "records": 76,
+   "source_address": "112.74.61.206"
+  },
+  {
+   "file": "121_200_53_233.jsonl",
+   "records": 428,
+   "source_address": "121.200.53.233"
+  },
+  {
+   "file": "122_227_52_58.jsonl",
+   "records": 694,
+   "source_address": "122.227.52.58"
+  },
+  {
+   "file": "124_219_111_57.jsonl",
+   "records": 1239,
+   "source_address": "124.219.111.57"
+  },
+  {
+   "file": "152_32_165_32.jsonl",
+   "records": 500,
+   "source_address": "152.32.165.32"
+  },
+  {
+   "file": "159_89_229_129.jsonl",
+   "records": 309,
+   "source_address": "159.89.229.129"
+  },
+  {
+   "file": "194_233_84_217.jsonl",
+   "records": 86,
+   "source_address": "194.233.84.217"
+  },
+  {
+   "file": "221_130_29_85.jsonl",
+   "records": 61,
+   "source_address": "221.130.29.85"
+  },
+  {
+   "file": "222_180_198_54.jsonl",
+   "records": 835,
+   "source_address": "222.180.198.54"
+  },
+  {
+   "file": "34_124_132_210.jsonl",
+   "records": 209,
+   "source_address": "34.124.132.210"
+  },
+  {
+   "file": "35_87_66_165.jsonl",
+   "records": 711,
+   "source_address": "35.87.66.165"
+  },
+  {
+   "file": "3_89_245_170.jsonl",
+   "records": 378,
+   "source_address": "3.89.245.170"
+  },
+  {
+   "file": "44_234_252_20.jsonl",
+   "records": 870,
+   "source_address": "44.234.252.20"
+  },
+  {
+   "file": "47_122_10_154.jsonl",
+   "records": 52,
+   "source_address": "47.122.10.154"
+  },
+  {
+   "file": "47_92_249_116.jsonl",
+   "records": 714,
+   "source_address": "47.92.249.116"
+  },
+  {
+   "file": "60_255_240_205.jsonl",
+   "records": 1479,
+   "source_address": "60.255.240.205"
+  }
+ ]
+}

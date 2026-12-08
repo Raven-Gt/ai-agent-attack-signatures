@@ -47,6 +47,14 @@ jobs:
       - name: Unit tests
         run: python -m pytest research/tests -q
 
+      # The hunting queries in docs/hunting are measured against the published
+      # corpora, and the measurement is what the documentation quotes.  The
+      # harness has to keep running, and it has to keep selecting what the
+      # documentation says it selects.
+      - name: Hunting query validation
+        run: |
+          python -m research.analysis.hunting_query_eval --check
+
       # The Sigma tree under sigma/ is a derived artefact.  It must be exactly
       # what the exporter produces, so that a change to the signature set can
       # never leave a stale rule behind in a tree that is meant to be submitted

@@ -1,0 +1,26 @@
+/*
+ * Preference 2 of 3 - the shape preference: deep and broad.
+ *
+ * The same preference the Splunk query of the same name measures, written for
+ * Elasticsearch.  See the note in that file for why the preference exists and for the
+ * correction that was made to it.
+ *
+ * What it selects in our own corpora
+ * ---------------------------------
+ *   AI agent captures   10 of 44 actors   (23 percent)
+ *   tool scanner        1 of 32 actors    (3 percent)
+ *   crawler             0 of 18 actors    (0 percent)
+ */
+
+FROM logs-*
+| WHERE event.dataset == "http" AND url.path != ""
+| EVAL actor = source.ip,
+        path = url.path,
+        depth = MV_COUNT(SPLIT(url.path, "/")) - 1
+| STATS requests = COUNT(*),
+        mean_depth = AVG(depth),
+        distinct_paths = COUNT_DISTINCT(path)
+        BY actor
+| WHERE requests >= 50 AND mean_depth >= 3.0 AND distinct_paths >= 200
+| SORT requests DESC
+| LIMIT 100

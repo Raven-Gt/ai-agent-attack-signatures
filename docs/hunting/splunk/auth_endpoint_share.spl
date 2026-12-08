@@ -1,0 +1,37 @@
+/*
+ * Preference 3 of 3 - the shape preference.
+ *
+ * A share of the actor's traffic aimed at authentication endpoints.
+ *
+ * Why this preference exists
+ * --------------------------
+ * A person browsing an application does not keep re-sending credentials.  An agent
+ * that is trying to log in sends a large share of its requests to authentication
+ * endpoints.  We measured 14.9 percent of an agent's requests against 0.0 percent for
+ * a person.
+ *
+ * What it selects in our own corpora
+ * ---------------------------------
+ *   AI agent captures   2 of 44 actors    (5 percent)
+ *   tool scanner        0 of 32 actors    (0 percent)
+ *   crawler             2 of 18 actors    (11 percent)
+ *   real attackers      0 of 1336 actors  (0 percent)
+ *
+ * Read that row before using it.  On its own this preference selects more crawlers
+ * than agents, because whether an agent touches an authentication endpoint depends on
+ * the task it was given rather than on the agent.  It is a useful triage signal, not a
+ * detector on its own.
+ *
+ * Field mapping
+ * -------------
+ *   src      the client address
+ *   uri_path the request path, without the query string
+ */
+
+index=<your-web-index> sourcetype=<your-access-log>
+| eval actor=src, path=uri_path
+| eval is_auth=if(match(path,"(?i)^/(login|signin|sign_on|auth|oauth|token|session|api/auth)"),1,0)
+| stats requests=count, auth_share=avg(is_auth) by actor
+| where requests >= 50 AND auth_share >= 0.10
+| sort - auth_share
+| table actor requests auth_share

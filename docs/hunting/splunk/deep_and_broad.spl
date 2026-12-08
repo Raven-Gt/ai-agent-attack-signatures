@@ -1,0 +1,39 @@
+/*
+ * Preference 2 of 3 - the shape preference.
+ *
+ * Deep and broad: the actor follows an interface.
+ *
+ * Why this preference exists
+ * --------------------------
+ * An agent that has read an interface walks a lot of different paths and walks them
+ * deep.  A word list scanner is broad and shallow: many paths, all of them at the top
+ * level.  A crawler is deep and narrow: it probes a handful of deep version paths and
+ * touches almost nothing else.
+ *
+ * The first version of this query selected actors that were narrow and deep, on the
+ * reading that an agent touches few targets.  Measured against our corpora that
+ * reading was wrong: narrow and deep is the crawler signature.  An agent is deep AND
+ * broad.  The condition below is the corrected one.
+ *
+ * What it selects in our own corpora
+ * ---------------------------------
+ *   AI agent captures   10 of 44 actors   (23 percent)
+ *   tool scanner        1 of 32 actors    (3 percent)
+ *   crawler             0 of 18 actors    (0 percent)
+ *
+ * Field mapping
+ * -------------
+ *   src      the client address
+ *   uri_path the request path, without the query string
+ *
+ * The depth definition is ours.  If your logs carry a different form of path, adjust
+ * the depth expression and re-measure rather than assuming ours carries over.
+ */
+
+index=<your-web-index> sourcetype=<your-access-log>
+| eval actor=src, path=uri_path
+| eval depth=len(split(path,"/"))
+| stats requests=count, mean_depth=avg(depth), distinct_paths=count_distinct(path) by actor
+| where requests >= 50 AND mean_depth >= 3.0 AND distinct_paths >= 200
+| sort - requests
+| table actor requests mean_depth distinct_paths

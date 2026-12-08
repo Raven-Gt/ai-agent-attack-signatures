@@ -1,0 +1,18 @@
+/*
+ * Preference 3 of 3 - the shape preference: the authentication budget.
+ *
+ * The same preference the Splunk query of the same name measures, written for
+ * Microsoft Sentinel.  See the note in that file for why the preference exists and
+ * for what it selects in our own corpora.
+ */
+
+let lookback = 1h;
+let minRequests = 50;
+CommonSecurityLog
+| where TimeGenerated > ago(lookback)
+| where isnotempty(Uri)
+| extend IsAuth = iff(Uri matches regex @"(?i)^/(login|signin|sign_on|auth|oauth|token|session|api/auth)", 1, 0)
+| summarize Requests = count(), AuthShare = avg(IsAuth) by SourceIP
+| where Requests >= minRequests and AuthShare >= 0.10
+| project SourceIP, Requests, AuthShare
+| order by AuthShare desc

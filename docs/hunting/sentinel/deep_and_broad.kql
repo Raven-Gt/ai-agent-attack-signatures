@@ -1,0 +1,24 @@
+/*
+ * Preference 2 of 3 - the shape preference: deep and broad.
+ *
+ * The same preference the Splunk query of the same name measures, written for
+ * Microsoft Sentinel.  See the note in that file for why the preference exists and
+ * for the correction that was made to it.
+ *
+ * What it selects in our own corpora
+ * ---------------------------------
+ *   AI agent captures   10 of 44 actors   (23 percent)
+ *   tool scanner        1 of 32 actors    (3 percent)
+ *   crawler             0 of 18 actors    (0 percent)
+ */
+
+let lookback = 1h;
+let minRequests = 50;
+CommonSecurityLog
+| where TimeGenerated > ago(lookback)
+| where isnotempty(Uri)
+| extend Path = tostring(Uri), Depth = countof(splitstring(tostring(Uri), "/")) - 1
+| summarize Requests = count(), MeanDepth = avg(Depth), DistinctPaths = dcount(Uri) by SourceIP
+| where Requests >= minRequests and MeanDepth >= 3.0 and DistinctPaths >= 200
+| project SourceIP, Requests, MeanDepth, DistinctPaths
+| order by Requests desc

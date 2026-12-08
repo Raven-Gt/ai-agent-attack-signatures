@@ -1,0 +1,17 @@
+/*
+ * Preference 3 of 3 - the shape preference: the authentication budget.
+ *
+ * The same preference the Splunk query of the same name measures, written for
+ * Elasticsearch.  See the note in that file for why the preference exists and for
+ * what it selects in our own corpora.
+ */
+
+FROM logs-*
+| WHERE event.dataset == "http" AND url.path != ""
+| EVAL actor = source.ip,
+        path = url.path,
+        is_auth = CASE(REGEX_MATCH(url.path, "(?i)^/(login|signin|sign_on|auth|oauth|token|session|api/auth)"), 1, 0)
+| STATS requests = COUNT(*), auth_share = AVG(is_auth) BY actor
+| WHERE requests >= 50 AND auth_share >= 0.10
+| SORT auth_share DESC
+| LIMIT 100

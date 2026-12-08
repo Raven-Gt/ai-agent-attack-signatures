@@ -1,0 +1,37 @@
+/*
+ * The egress preference: the shared inference endpoint.
+ *
+ * Why this preference exists
+ * --------------------------
+ * An AI pentesting agent has to call a model.  That call leaves the host, and in our
+ * own collection every one of the five AI scenarios connected to the same external
+ * host on port 15044 over a long lived TLS connection, every 60 to 78 seconds, carrying
+ * 7 to 71 kilobytes.  That host is the inference endpoint.
+ *
+ * The signal that generalises is not the port.  It is that one external host is shared
+ * by several internal hosts, is contacted often, and carries a lot of data each time.
+ *
+ * What we could not do
+ * --------------------
+ * This preference needs egress logs.  The captures we publish are the target side of
+ * an attack, so they contain no inference call at all, and we cannot report a
+ * selection rate for this query the way we can for the other three.
+ *
+ * The table below is the Azure Firewall NetworkSession table.  Any source of outbound
+ * connection records works.
+ */
+
+let lookback = 24h;
+let minPeers = 3;
+let minConnections = 50;
+let minBytesPerConnection = 10000;
+AzureFirewallNetworkSession
+| where TimeGenerated > ago(lookback)
+| where RemoteIP != LocalIP
+| summarize Peers = dcount(LocalIP), Connections = count(),
+            Bytes = sum(SessionDuration * 0 + ReceivedBytes + SentBytes)
+        by RemoteIP, RemotePort
+| where Peers >= minPeers and Connections >= minConnections
+        and Bytes / Connections >= minBytesPerConnection
+| project RemoteIP, RemotePort, Peers, Connections, Bytes
+| order by Peers desc
