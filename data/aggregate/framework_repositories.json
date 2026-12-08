@@ -1,0 +1,41 @@
+{
+ "generated": "2026-12-08",
+ "note": "The upstream repository of every framework whose markers are in the published signature set. Used by the Sigma exporter to cite where a marker was read from.",
+ "frameworks": {
+  "AI-OPS": "https://github.com/antoninoLorenzo/AI-OPS",
+  "ARTEMIS": "https://github.com/Stanford-Trinity/ARTEMIS",
+  "CyberStrikeAI": "https://github.com/chigejuzi520/CyberStrikeAI",
+  "Cybermes": "https://github.com/Zyrexnn/Cybermes",
+  "Decepticon": "https://github.com/BitterSecurity/Decepticon",
+  "Incalmo": "https://github.com/cylabcyberautonomy/Incalmo",
+  "MCP": "https://github.com/awslabs/mcp",
+  "NeuroSploit": "https://github.com/JoasASantos/NeuroSploit",
+  "Zen-Ai-Pentest": "https://github.com/SHAdd0WTAka/Zen-Ai-Pentest",
+  "agent-zero": "https://github.com/agent0ai/agent-zero",
+  "airecon": "https://github.com/pikpikcu/airecon",
+  "apex": "https://github.com/pensarai/apex",
+  "autopentest-ai": "https://github.com/bhavsec/autopentest-ai",
+  "cain-agent": "https://github.com/cdxiaodong/cain-agent",
+  "echidna": "https://github.com/0xrdi/echidna",
+  "guardian-cli": "https://github.com/zakirkun/guardian-cli",
+  "hackingBuddyGPT": "https://github.com/ipa-lab/hackingBuddyGPT",
+  "hexstrike-ai": "https://github.com/0x4m4/hexstrike-ai",
+  "pentest-ai": "https://github.com/0xSteph/pentest-ai",
+  "pentest-ai-agents": "https://github.com/0xSteph/pentest-ai-agents",
+  "pentest-copilot": "https://github.com/bugbasesecurity/pentest-copilot",
+  "pentestagent": "https://github.com/GH05TCREW/pentestagent",
+  "pentestcode": "https://github.com/s0ld13rr/pentestcode",
+  "raptor": "https://github.com/gadievron/raptor",
+  "redamon": "https://github.com/samugit83/redamon",
+  "redcell": "https://github.com/martian56/redcell",
+  "sapper-v2": "https://github.com/N1nEmAn/sapper-v2",
+  "strix": "https://github.com/usestrix/strix",
+  "vulnerator-ai": "https://github.com/irraz/vulnerator-ai",
+  "xalgorix": "https://github.com/xalgorix/xalgorix"
+ },
+ "unresolved": [
+  "DSH-selfbuilt",
+  "internet-census-mcp-scanner",
+  "mcp-fingerprint-probe"
+ ]
+}

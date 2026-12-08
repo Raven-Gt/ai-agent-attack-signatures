@@ -47,13 +47,22 @@ jobs:
       - name: Unit tests
         run: python -m pytest research/tests -q
 
+      # The Sigma tree under sigma/ is a derived artefact.  It must be exactly
+      # what the exporter produces, so that a change to the signature set can
+      # never leave a stale rule behind in a tree that is meant to be submitted
+      # upstream.
+      - name: The Sigma tree is the output of the exporter
+        run: |
+          python -m research.ci.export_sigma
+          git diff --exit-code -- sigma/
+
       # The published code, workflows and templates are kept in ASCII so that
       # the repository stays readable in every environment.
       - name: Check that the sources are ASCII only
         run: |
           python - <<'PY'
           import pathlib, sys
-          roots = ["research", ".github"]
+          roots = ["research", ".github", "sigma"]
           bad = []
           for root in roots:
               for path in pathlib.Path(root).rglob("*"):
