@@ -12,9 +12,13 @@ a link that a reviewer would click and find broken.
 
 Usage
 -----
-    python -m research.ci.framework_repositories \
-        --audit-dir "F:/UserData/Desktop/北京中关村/WP14_框架源码审计" \
-        --maintainers "F:/UserData/Desktop/北京中关村/对外沟通/框架作者联系/真实维护者名单.json"
+    python -m research.ci.framework_repositories
+ \
+        --audit-dir <audit directory> --maintainers <maintainer list>
+
+Both arguments point outside the repository: the audit directory holds the
+clones the markers were read from, and the maintainer list holds the owners
+of the frameworks.
 """
 
 from __future__ import annotations
