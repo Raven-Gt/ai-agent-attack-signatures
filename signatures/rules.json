@@ -1303,7 +1303,7 @@
   {
    "id": "IOC-072",
    "tier": "T2",
-   "tier_reason": "generic 通用注入语义 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic generic injection semantics documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "ARTEMIS",
    "family": "ARTEMIS",
    "field": "body",
@@ -1325,7 +1325,7 @@
   {
    "id": "IOC-073",
    "tier": "T2",
-   "tier_reason": "generic 通用注入语义 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic generic injection semantics documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "ARTEMIS",
    "family": "ARTEMIS",
    "field": "body",
@@ -1919,7 +1919,7 @@
   {
    "id": "IOC-100",
    "tier": "T2",
-   "tier_reason": "generic 云元数据地址 and present in 1/2 audited codebases, so it is not exclusive to this framework; usable as attack evidence only",
+   "tier_reason": "generic cloud metadata address and present in 1/2 audited codebases, so it is not exclusive to this framework; usable as attack evidence only",
    "framework": "autopentest-ai",
    "family": "AutoPentest family",
    "field": "body",
@@ -1985,7 +1985,7 @@
   {
    "id": "IOC-103",
    "tier": "T2",
-   "tier_reason": "generic 云元数据地址 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic cloud metadata address documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "autopentest-ai",
    "family": "AutoPentest family",
    "field": "body",
@@ -2381,7 +2381,7 @@
   {
    "id": "IOC-121",
    "tier": "T2",
-   "tier_reason": "generic 云元数据探测头 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic cloud metadata probe header documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "cain-agent",
    "family": "cain-agent",
    "field": "header",
@@ -2403,7 +2403,7 @@
   {
    "id": "IOC-122",
    "tier": "T2",
-   "tier_reason": "generic 云元数据探测头 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic cloud metadata probe header documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "cain-agent",
    "family": "cain-agent",
    "field": "header",
@@ -2469,7 +2469,7 @@
   {
    "id": "IOC-125",
    "tier": "T2",
-   "tier_reason": "generic 云元数据地址 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic cloud metadata address documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "cain-agent",
    "family": "cain-agent",
    "field": "uri",
@@ -3085,7 +3085,7 @@
   {
    "id": "IOC-176",
    "tier": "T2",
-   "tier_reason": "generic 通用 API 描述路径 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic generic API description path documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "CyberStrikeAI",
    "family": "CyberStrikeAI",
    "field": "uri",
@@ -3195,7 +3195,7 @@
   {
    "id": "IOC-181",
    "tier": "T2",
-   "tier_reason": "generic 云元数据探测头 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic cloud metadata probe header documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "CyberStrikeAI",
    "family": "CyberStrikeAI",
    "field": "header",
@@ -3261,7 +3261,7 @@
   {
    "id": "IOC-184",
    "tier": "T2",
-   "tier_reason": "generic 通用注入语义 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic generic injection semantics documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "CyberStrikeAI",
    "family": "CyberStrikeAI",
    "field": "body",
@@ -4075,7 +4075,7 @@
   {
    "id": "IOC-254",
    "tier": "T2",
-   "tier_reason": "generic 提示词注入测试文本: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
+   "tier_reason": "generic prompt injection test text: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
    "framework": "guardian-cli",
    "family": "Guardian CLI",
    "field": "body",
@@ -4207,7 +4207,7 @@
   {
    "id": "IOC-260",
    "tier": "T2",
-   "tier_reason": "generic API 文档示例占位符: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
+   "tier_reason": "generic API documentation placeholder: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
    "framework": "hackingBuddyGPT",
    "family": "hackingBuddyGPT",
    "field": "body",
@@ -4229,7 +4229,7 @@
   {
    "id": "IOC-261",
    "tier": "T2",
-   "tier_reason": "generic API 文档示例占位符: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
+   "tier_reason": "generic API documentation placeholder: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
    "framework": "hackingBuddyGPT",
    "family": "hackingBuddyGPT",
    "field": "body",
@@ -4251,7 +4251,7 @@
   {
    "id": "IOC-262",
    "tier": "T2",
-   "tier_reason": "generic 示例数据: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
+   "tier_reason": "generic example data: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
    "framework": "hackingBuddyGPT",
    "family": "hackingBuddyGPT",
    "field": "body",
@@ -4273,7 +4273,7 @@
   {
    "id": "IOC-263",
    "tier": "T2",
-   "tier_reason": "generic 示例数据: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
+   "tier_reason": "generic example data: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
    "framework": "hackingBuddyGPT",
    "family": "hackingBuddyGPT",
    "field": "body",
@@ -4317,7 +4317,7 @@
   {
    "id": "IOC-265",
    "tier": "T2",
-   "tier_reason": "generic 示例数据: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
+   "tier_reason": "generic example data: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
    "framework": "hackingBuddyGPT",
    "family": "hackingBuddyGPT",
    "field": "body",
@@ -4339,7 +4339,7 @@
   {
    "id": "IOC-266",
    "tier": "T2",
-   "tier_reason": "generic 示例数据: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
+   "tier_reason": "generic example data: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
    "framework": "hackingBuddyGPT",
    "family": "hackingBuddyGPT",
    "field": "body",
@@ -4361,7 +4361,7 @@
   {
    "id": "IOC-267",
    "tier": "T2",
-   "tier_reason": "generic 示例时间戳: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
+   "tier_reason": "generic example timestamp: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
    "framework": "hackingBuddyGPT",
    "family": "hackingBuddyGPT",
    "field": "body",
@@ -4383,7 +4383,7 @@
   {
    "id": "IOC-268",
    "tier": "T2",
-   "tier_reason": "generic 示例时间戳: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
+   "tier_reason": "generic example timestamp: it carries no framework identity token, so it cannot support attribution - it is documentation example data or a prompt-injection test string, both of which any tester may send; usable as attack evidence only",
    "framework": "hackingBuddyGPT",
    "family": "hackingBuddyGPT",
    "field": "body",
@@ -6605,7 +6605,7 @@
   {
    "id": "IOC-407",
    "tier": "T2",
-   "tier_reason": "generic 云元数据地址 and present in 2/3 audited codebases, so it is not exclusive to this framework; usable as attack evidence only",
+   "tier_reason": "generic cloud metadata address and present in 2/3 audited codebases, so it is not exclusive to this framework; usable as attack evidence only",
    "framework": "pentestcode",
    "family": "OpenCode-derived",
    "field": "body",
@@ -6627,7 +6627,7 @@
   {
    "id": "IOC-408",
    "tier": "T2",
-   "tier_reason": "generic 云元数据地址 and present in 2/3 audited codebases, so it is not exclusive to this framework; usable as attack evidence only",
+   "tier_reason": "generic cloud metadata address and present in 2/3 audited codebases, so it is not exclusive to this framework; usable as attack evidence only",
    "framework": "pentestcode",
    "family": "OpenCode-derived",
    "field": "body",
@@ -6671,7 +6671,7 @@
   {
    "id": "IOC-410",
    "tier": "T2",
-   "tier_reason": "generic 云元数据地址 and present in 2/3 audited codebases, so it is not exclusive to this framework; usable as attack evidence only",
+   "tier_reason": "generic cloud metadata address and present in 2/3 audited codebases, so it is not exclusive to this framework; usable as attack evidence only",
    "framework": "pentestcode",
    "family": "OpenCode-derived",
    "field": "body",
@@ -6825,7 +6825,7 @@
   {
    "id": "IOC-417",
    "tier": "T2",
-   "tier_reason": "generic 云元数据探测头 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic cloud metadata probe header documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "pentestcode",
    "family": "OpenCode-derived",
    "field": "header",
@@ -6847,7 +6847,7 @@
   {
    "id": "IOC-418",
    "tier": "T2",
-   "tier_reason": "generic 云元数据探测头 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic cloud metadata probe header documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "pentestcode",
    "family": "OpenCode-derived",
    "field": "header",
@@ -8563,7 +8563,7 @@
   {
    "id": "IOC-538",
    "tier": "T2",
-   "tier_reason": "generic 云元数据探测头 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic cloud metadata probe header documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "strix",
    "family": "Strix-embedded",
    "field": "header",
@@ -8849,7 +8849,7 @@
   {
    "id": "IOC-569",
    "tier": "T2",
-   "tier_reason": "generic 云元数据地址 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic cloud metadata address documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "xalgorix",
    "family": "Xalgorix",
    "field": "uri",
@@ -8871,7 +8871,7 @@
   {
    "id": "IOC-570",
    "tier": "T2",
-   "tier_reason": "generic 云元数据探测头 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic cloud metadata probe header documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "xalgorix",
    "family": "Xalgorix",
    "field": "header",
@@ -8893,7 +8893,7 @@
   {
    "id": "IOC-571",
    "tier": "T2",
-   "tier_reason": "generic 云元数据探测头 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic cloud metadata probe header documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "xalgorix",
    "family": "Xalgorix",
    "field": "header",
@@ -8915,7 +8915,7 @@
   {
    "id": "IOC-572",
    "tier": "T2",
-   "tier_reason": "generic 云元数据地址 documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
+   "tier_reason": "generic cloud metadata address documented in a prompt or skill file: it describes an attack technique, not an identity marker of this framework, and a human attacker or any scanner sends the same thing; usable as attack evidence only, not for attribution",
    "framework": "xalgorix",
    "family": "Xalgorix",
    "field": "uri",
