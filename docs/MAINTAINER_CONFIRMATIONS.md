@@ -19,6 +19,8 @@
 | [@JoasASantos](https://github.com/JoasASantos) | NeuroSploit | 14 signatures substantially correct; caught a mis-transcribed field name (`field` became `campo`); pointed out one rule we had wrongly promoted; contributed 3 signatures; provided the v4.5.0 release binaries | Rule corrected, 3 signatures added, deployment confirmed runnable |
 | [@0xSteph](https://github.com/0xSteph) | pentest-ai, pentest-ai-agents | 8 signatures accurate; 3 of them are generic attack semantics and belong in tier 2; the payload only appears when the probe actually runs; the `DESYNC-SMUGGLED:` prefix is followed by a random token, so it must be matched as a prefix | 3 rules demoted, usage text corrected, 2 rules fixed |
 | [@3clyp50](https://github.com/3clyp50) | Agent Zero | Its only signature is the default user agent of a downloaded library, not a framework marker | Rule demoted to tier 3; Agent Zero has no remaining entry in the deployable set |
+| [@antoninoLorenzo](https://github.com/antoninoLorenzo) | AI-OPS | One rule recorded the payload against the body when it travels in the query string; another carried a pattern that does not occur in the file we cited | Both entries corrected, including the rule's field and its pattern |
+| [@N1nEmAn](https://github.com/N1nEmAn) | sapper-v2 | All 15 signatures are generic payloads from the public knowledge base and none is exclusive to the framework; the runtime block is by design rather than a failed attempt | No correction needed; the tier-2 and tier-3 classification confirmed, and the coverage note rewritten to say so |
 
 ## What changed because of them
 
@@ -34,6 +36,9 @@
 | General user agent heuristic corrected, 7 framework-specific user agents restored to tier 1 | NeuroSploit | Repairs an early over-broad demotion |
 | `IOC-330` field name `field` corrected to `campo` | NeuroSploit | **That rule could never have matched anything** |
 | `IOC-612, 613, 614` added | NeuroSploit | Three markers we had missed |
+| `IOC-611` added | Cybermes | One target-facing user agent we had missed |
+| `IOC-004` field corrected from `body` to `uri` | AI-OPS | The payload travels in the query string, so the rule could never have matched |
+| `IOC-012` pattern replaced | AI-OPS | The cited pattern does not occur in the file; the skill performs a soft-404 probe instead |
 
 ## Why this matters more than the rule count
 
@@ -41,9 +46,9 @@ The number of signatures is not evidence. The number of signatures that **someon
 wrote the code has checked** is evidence, and it is the only kind that survives contact
 with the upstream project.
 
-Twenty-nine maintainers subscribe to issue #1. Four have now checked their own entries
-and every one of them corrected us - two tier changes and one pattern-matching
-correction each, all applied. That is the standard we hold every framework to, and it
+Twenty-nine maintainers subscribe to issue #1. Several have now checked their own entries
+and every one of them corrected us - tier changes, a field-name correction, two entries that
+could never have matched as written, and four markers we had missed, all applied. That is the standard we hold every framework to, and it
 is why the deployable set is 66 rules rather than the 272 our first cut proposed.
 
 ## Adding yours

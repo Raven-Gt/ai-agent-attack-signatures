@@ -167,12 +167,13 @@ for the full matrix and the reason for each.
 
 ## Independently confirmed
 
-Four framework maintainers have reviewed their own entries in
+Several framework maintainers have reviewed their own entries in
 [issue #1](https://github.com/Raven-Gt/ai-agent-attack-signatures/issues/1) and every one of
 them corrected us - Cybermes added a marker we had missed, NeuroSploit caught a
 mis-transcribed field name and demoted a User-Agent we had promoted, pentest-ai demoted two of
-our tier-1 rules to tier 2 because they are generic attack semantics, and Agent Zero demoted
-its only tier-1 signature for the same reason.
+our tier-1 rules to tier 2 because they are generic attack semantics, Agent Zero demoted
+its only tier-1 signature for the same reason, and AI-OPS pointed out two entries whose field
+or payload did not match the file we cited.
 
 *That is the standard we hold every framework to, and it is why the signature set is
 trustworthy rather than merely plausible.*
@@ -217,7 +218,7 @@ your own markers better than we do.
 
 You can also ask us to **remove** a signature for your framework; we will honour that.
 
-**Nobody needs to write code to contribute.** The four most valuable corrections this
+**Nobody needs to write code to contribute.** The most valuable corrections this
 repository has received were one sentence each: a maintainer saying a rule does not
 match their framework, or that a rule is really a generic attack string. If you tell us a
 rule is wrong we will check it, and we will either fix it or explain why you are right -
