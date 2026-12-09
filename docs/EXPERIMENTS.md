@@ -56,10 +56,15 @@ Verification is a separate step, not a by-product of extraction. The procedure:
    is confirmed to be present at that line, in that form. A candidate whose location cannot be
    re-found is dropped, not downgraded.
 2. **Scope determination.** The audit decides whether the literal is observable **on the target
-   side** (`scope = target`) or belongs to a third-party service (`api.github.com`, a
-   telemetry endpoint, a package registry), an internal service, an LLM gateway, or is of
-   unknown scope. Only `scope = target` literals can become deployment rules: a rule on a
-   self-update call to `api.github.com` matches nothing a target ever sees.
+   side** (`scope = target`) or not. The two other values are `operator`, for a literal that
+   lives on the operator's host or in the agent's client configuration, and `prompt`, for
+   text sent to the model rather than to the target. A literal that belongs to a third-party
+   service (`api.github.com`, a telemetry endpoint, a package registry), an internal
+   service, an LLM gateway, or is of unknown scope is likewise not target-observable.
+   Only `scope = target` literals can become deployment rules: a rule on a self-update call
+   to `api.github.com` matches nothing a target ever sees, and neither does a rule on a
+   `proxychains4` command line, because that command runs on the operator's host. The
+   check that enforces this is `check_scope` in `research/ci/check_signatures.py`.
 3. **Class-A target-side count.** For each framework the audit records how many of its
    indicators are class A *and* target-side. This is the number that predicts whether the
    framework can be attributed at all, and it is published per repository in
