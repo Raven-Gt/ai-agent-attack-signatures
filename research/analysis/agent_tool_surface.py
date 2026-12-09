@@ -99,7 +99,14 @@ def _source_files(root):
     for path in sorted(root.rglob("*")):
         if count >= MAX_FILES:
             return
-        if not path.is_file() or path.suffix.lower() not in SOURCE_SUFFIXES:
+        try:
+            # A broken symlink inside a virtual environment makes the stat call fail,
+            # and one framework ships one.
+            if not path.is_file():
+                continue
+        except OSError:
+            continue
+        if path.suffix.lower() not in SOURCE_SUFFIXES:
             continue
         if any(part in SKIP_DIRS for part in path.parts):
             continue

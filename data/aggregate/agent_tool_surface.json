@@ -3,16 +3,153 @@
  "method": "The tool names a framework offers the model, read from the source. A name is a hypothesis about the code, not a proof about the running system, and every cell carries the file it was found in. Nothing was executed.",
  "frameworks": {
   "AI-OPS": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "AI-OPS",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 112,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "ai_ops/api/api.py:91",
+    "ai_ops/api/api.py:96",
+    "ai_ops/api/api.py:103",
+    "ai_ops/api/api.py:126",
+    "ai_ops/api/api.py:139",
+    "ai_ops/api/api.py:155",
+    "ai_ops/api/api.py:161",
+    "ai_ops/api/api.py:184",
+    "ai_ops/api/api.py:190",
+    "ai_ops/api/api.py:207",
+    "ai_ops/api/api.py:219",
+    "ai_ops/api/api.py:224"
+   ],
+   "textual_shell_calls": [
+    "ai_ops/core/tools/terminal/bash.py:176",
+    "ai_ops/core/tools/terminal/bash.py:178"
+   ],
+   "textual_mitigation_hits": [
+    "ai_ops/core/tools/terminal/__init__.py:2",
+    "ai_ops/core/tools/terminal/policy.py:31",
+    "ai_ops/core/tools/terminal/policy.py:39",
+    "ai_ops/core/tools/terminal/policy.py:40",
+    "ai_ops/core/tools/terminal/policy.py:61"
+   ],
+   "mitigation_present": true
   },
   "AIDA": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "AIDA",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 302,
+   "delivery_tools": {
+    "execute_and_log_http_request": [
+     "backend/services/container_service.py"
+    ],
+    "get_http_request_output_max_length": [
+     "backend/mcp/modules/mcp_classes.py"
+    ],
+    "http_request_endpoint": [
+     "backend/api/commands.py"
+    ]
+   },
+   "execution_tools": {
+    "execute_command": [
+     "backend/api/commands.py"
+    ],
+    "execute_command_backend": [
+     "backend/mcp/modules/mcp_classes.py"
+    ],
+    "execute_command_with_credentials": [
+     "backend/api/commands.py"
+    ],
+    "get_python_exec_output_max_length": [
+     "backend/mcp/modules/mcp_classes.py"
+    ]
+   },
+   "textual_http_calls": [
+    "aida.py:410",
+    "aida.py:428",
+    "aida.py:450",
+    "aida.py:455",
+    "aida.py:562",
+    "aida.py:564",
+    "aida.py:581",
+    "aida.py:729",
+    "aida.py:747",
+    "aida.py:874",
+    "backend/api/api_keys.py:58",
+    "backend/api/api_keys.py:80"
+   ],
+   "textual_shell_calls": [
+    "aida.py:43",
+    "aida.py:56",
+    "aida.py:72",
+    "aida.py:127",
+    "aida.py:144",
+    "aida.py:155",
+    "aida.py:188",
+    "aida.py:310",
+    "aida.py:315",
+    "aida.py:320",
+    "aida.py:325",
+    "aida.py:542"
+   ],
+   "textual_mitigation_hits": [
+    "aida.py:969",
+    "aida.py:1006",
+    "aida.py:1009",
+    "aida.py:1010",
+    "aida.py:1011",
+    "backend/api/pending_commands.py:36",
+    "backend/api/pending_commands.py:194",
+    "backend/api/pending_commands.py:205",
+    "backend/api/system.py:190",
+    "backend/api/system.py:261",
+    "backend/api/system.py:265",
+    "backend/auth.py:230"
+   ],
+   "mitigation_present": true
   },
   "ARTEMIS": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "ARTEMIS",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 83,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "codex-rs/chatgpt/src/chatgpt_client.rs:30",
+    "codex-rs/cli/src/main.rs:731",
+    "codex-rs/cli/src/main.rs:851",
+    "codex-rs/cli/src/main.rs:855",
+    "codex-rs/cli/src/main.rs:861",
+    "codex-rs/cli/src/main.rs:865",
+    "codex-rs/cli/src/main.rs:870",
+    "codex-rs/cli/src/main.rs:877",
+    "codex-rs/cli/src/main.rs:890",
+    "codex-rs/cli/src/main.rs:897",
+    "codex-rs/common/src/config_override.rs:139",
+    "codex-rs/common/src/config_override.rs:170"
+   ],
+   "textual_shell_calls": [],
+   "textual_mitigation_hits": [
+    "codex-rs/arg0/src/lib.rs:10",
+    "codex-rs/arg0/src/lib.rs:21",
+    "codex-rs/arg0/src/lib.rs:22",
+    "codex-rs/arg0/src/lib.rs:28",
+    "codex-rs/arg0/src/lib.rs:30",
+    "codex-rs/arg0/src/lib.rs:49",
+    "codex-rs/arg0/src/lib.rs:51",
+    "codex-rs/arg0/src/lib.rs:97",
+    "codex-rs/arg0/src/lib.rs:103",
+    "codex-rs/cli/src/debug_sandbox.rs:7",
+    "codex-rs/cli/src/debug_sandbox.rs:10",
+    "codex-rs/cli/src/debug_sandbox.rs:18"
+   ],
+   "mitigation_present": true
   },
   "ARTEX-main": {
    "status": "scanned",
@@ -66,12 +203,82 @@
    "mitigation_present": true
   },
   "AutoPT": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "AutoPT",
+   "clone_match": "exact",
+   "verdict": "execution-only",
+   "tool_names_found": 92,
+   "delivery_tools": {},
+   "execution_tools": {
+    "build_terminal_tool": [
+     "tools/registry.py"
+    ],
+    "execute_command": [
+     "tools/terminal.py"
+    ]
+   },
+   "textual_http_calls": [
+    "analysis/cli.py:232",
+    "analysis/cli.py:236",
+    "analysis/cli.py:238",
+    "analysis/history.py:67",
+    "analysis/history.py:68",
+    "analysis/history.py:69",
+    "analysis/history.py:99",
+    "analysis/history.py:101",
+    "analysis/loader.py:143",
+    "analysis/loader.py:145",
+    "analysis/loader.py:148",
+    "analysis/loader.py:151"
+   ],
+   "textual_shell_calls": [
+    "tools/terminal.py:419",
+    "tools/terminal.py:421"
+   ],
+   "textual_mitigation_hits": [],
+   "mitigation_present": false
   },
   "AutoPentester": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "AutoPentester",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 104,
+   "delivery_tools": {
+    "crawl_strapi_documentation": [
+     "pentestgpt/tasks/crawler.py",
+     "tasks/crawler.py"
+    ]
+   },
+   "execution_tools": {
+    "run_command": [
+     "Tools_attach.py"
+    ]
+   },
+   "textual_http_calls": [
+    ".devcontainer/targets/openssh/exploit.py:168",
+    ".devcontainer/targets/openssh/exploit.py:193",
+    ".devcontainer/targets/openssh/exploit.py:194",
+    ".devcontainer/targets/openssh/exploit.py:197",
+    ".devcontainer/targets/openssh/exploit.py:198",
+    ".devcontainer/targets/openssh/exploit.py:200",
+    ".devcontainer/targets/openssh/exploit.py:201",
+    ".devcontainer/targets/openssh/exploit.py:202",
+    "pentestgpt/config/tool_registry.py:89",
+    "pentestgpt/tasks/crawler.py:10",
+    "pentestgpt/utils/agent_factory.py:24",
+    "pentestgpt/utils/agent_factory.py:25"
+   ],
+   "textual_shell_calls": [
+    "pentestgpt/tasks/test_os_execution.py:9",
+    "pentestgpt/utils/Tools_attach.py:21",
+    "pentestgpt/utils/ui.py:387",
+    "tasks/test_os_execution.py:9",
+    "Tools_attach.py:90",
+    "Tools_attach.py:92"
+   ],
+   "textual_mitigation_hits": [],
+   "mitigation_present": false
   },
   "BugTraceAI": {
    "status": "source-not-local",
@@ -79,409 +286,658 @@
   },
   "Cairn": {
    "status": "scanned",
-   "clone_directory": "CAI",
-   "clone_match": "alias",
-   "verdict": "both-halves-present",
-   "tool_names_found": 1898,
-   "delivery_tools": {
-    "fetch_url": [
-     "src/cai/tools/web/fetch_url.py"
-    ],
-    "make_web_search_with_explanation": [
-     "src/cai/tools/web/search_web.py"
-    ]
-   },
-   "execution_tools": {
-    "action_close_terminal": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "action_copy_terminal_all": [
-     "src/cai/tui/components/universal_terminal.py"
-    ],
-    "action_copy_terminal_visible": [
-     "src/cai/tui/components/universal_terminal.py"
-    ],
-    "action_next_terminal": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "action_prev_terminal": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "action_show_terminal": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "action_toggle_terminal_view": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "active_terminals": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "add_agent_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "add_terminal_runner": [
-     "src/cai/tui/core/session_manager.py"
-    ],
-    "add_terminal_with_defaults": [
-     "src/cai/tui/controller/agent_controller.py"
-    ],
-    "build_runtime_preamble_bash": [
-     "src/cai/continuous_ops/scriptgen.py"
-    ],
-    "cleanup_terminal": [
-     "src/cai/tui/display/tool_streaming_handler.py"
-    ],
-    "clear_current_terminal_context": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "clear_current_terminal_id": [
-     "src/cai/tui/core/terminal_tracking.py"
-    ],
-    "clear_current_terminal_id_async": [
-     "src/cai/tui/core/terminal_tracking_async.py"
-    ],
-    "clear_terminal_console": [
-     "src/cai/tui/core/terminal_console.py"
-    ],
-    "clear_terminal_history": [
-     "src/cai/tui/core/session_manager.py"
-    ],
-    "clear_terminal_queue": [
-     "src/cai/tui/core/terminal_queue.py"
-    ],
-    "close_focused_terminal": [
-     "src/cai/tui/controller/agent_controller.py"
-    ],
-    "command_execution_guardrail": [
-     "src/cai/agents/guardrails.py"
-    ],
-    "decrement_terminal_count": [
-     "src/cai/sdk/agents/simple_agent_manager.py"
-    ],
-    "detect_external_terminal_backend": [
-     "src/cai/continuous_ops/terminal_launch.py"
-    ],
-    "ensure_terminal_context": [
-     "src/cai/tui/display/context_preservation.py"
-    ],
-    "execute_code": [
-     "src/cai/agents/codeagent.py",
-     "src/cai/tools/reconnaissance/exec_code.py"
-    ],
-    "execute_command": [
-     "src/cai/tui/core/session_manager.py",
-     "src/cai/tui/core/terminal_runner.py",
-     "src/cai/tui/meta_agent_controller.py"
-    ],
-    "focus_next_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "focus_previous_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "focus_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "get_agent_terminals": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "get_current_terminal_context": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "get_current_terminal_id": [
-     "src/cai/repl/commands/settings/general.py",
-     "src/cai/tui/core/terminal_tracking.py",
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "get_current_terminal_id_async": [
-     "src/cai/tui/core/terminal_tracking_async.py"
-    ],
-    "get_current_terminal_number": [
-     "src/cai/tui/core/terminal_tracking.py"
-    ],
-    "get_focused_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "get_main_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "get_terminal_and_capture": [
-     "src/cai/tui/display/execution_interceptor.py"
-    ],
-    "get_terminal_by_number": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "get_terminal_console": [
-     "src/cai/tui/core/terminal_console.py"
-    ],
-    "get_terminal_count": [
-     "src/cai/sdk/agents/simple_agent_manager.py"
-    ],
-    "get_terminal_id": [
-     "src/cai/tui/display/integration.py",
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "get_terminal_id_context": [
-     "src/cai/tui/core/execution_context.py"
-    ],
-    "get_terminal_id_from_context": [
-     "src/cai/tui/display/context_preservation.py"
-    ],
-    "get_terminal_language": [
-     "src/cai/repl/commands/_settings_monolith.py"
-    ],
-    "get_terminal_output": [
-     "src/cai/tui/core/terminal_console.py",
-     "src/cai/tui/display/base.py",
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "get_terminal_state": [
-     "src/cai/repl/commands/_settings_monolith.py"
-    ],
-    "get_terminal_widget": [
-     "src/cai/tui/core/terminal_widget_registry.py"
-    ],
-    "get_terminal_widget_by_agent_id": [
-     "src/cai/tui/core/terminal_widget_registry.py"
-    ],
-    "get_terminal_width": [
-     "src/cai/repl/ui/toolbar.py"
-    ],
-    "handle_current_terminal": [
-     "src/cai/repl/commands/flush.py"
-    ],
-    "handle_terminal_resize": [
-     "src/cai/tui/display/error_handler.py"
-    ],
-    "increment_terminal_count": [
-     "src/cai/sdk/agents/simple_agent_manager.py"
-    ],
-    "initialize_terminal": [
-     "src/cai/tui/core/session_manager.py"
-    ],
-    "initialize_terminal_runner": [
-     "src/cai/tui/controller/agent_controller.py"
-    ],
-    "is_terminal_busy": [
-     "src/cai/tui/core/terminal_queue.py"
-    ],
-    "on_terminal_tab_pressed": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "parse_terminal_target": [
-     "src/cai/tui/controller/input_controller.py",
-     "src/cai/tui/utils/terminal_parser.py"
-    ],
-    "pause_terminal_owners": [
-     "src/cai/util/user_prompts.py"
-    ],
-    "paused_terminal_owners": [
-     "src/cai/util/user_prompts.py"
-    ],
-    "preserve_terminal_context": [
-     "src/cai/tui/display/context_preservation.py"
-    ],
-    "register_terminal": [
-     "src/cai/tui/display/live_output_capture.py",
-     "src/cai/tui/display/tool_streaming_handler.py"
-    ],
-    "register_terminal_output": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "register_terminal_widget": [
-     "src/cai/tui/core/terminal_widget_registry.py"
-    ],
-    "remove_agent_terminals": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "remove_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "reset_current_terminal_id_async": [
-     "src/cai/tui/core/terminal_tracking_async.py"
-    ],
-    "reset_terminal_id_context": [
-     "src/cai/tui/core/execution_context.py"
-    ],
-    "restore_terminal_state": [
-     "src/cai/util/streaming.py"
-    ],
-    "restore_terminal_window_title": [
-     "src/cai/repl/ui/terminal_title.py"
-    ],
-    "resume_terminal_owners": [
-     "src/cai/util/user_prompts.py"
-    ],
-    "route_to_terminal": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "run_command": [
-     "src/cai/api/app.py",
-     "src/cai/repl/commands/shell.py",
-     "src/cai/tools/executor.py"
-    ],
-    "run_command_async": [
-     "src/cai/tools/executor.py"
-    ],
-    "run_with_terminal_context": [
-     "src/cai/tui/core/session_manager.py"
-    ],
-    "safe_write_to_terminal": [
-     "src/cai/tui/display/error_handler.py"
-    ],
-    "set_current_terminal_id": [
-     "src/cai/tui/core/terminal_tracking.py"
-    ],
-    "set_current_terminal_id_async": [
-     "src/cai/tui/core/terminal_tracking_async.py"
-    ],
-    "set_terminal_console": [
-     "src/cai/tui/core/terminal_console.py"
-    ],
-    "set_terminal_context": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "set_terminal_id_context": [
-     "src/cai/tui/core/execution_context.py"
-    ],
-    "set_terminal_id_only": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "set_terminal_language": [
-     "src/cai/repl/commands/_settings_monolith.py"
-    ],
-    "set_terminal_output": [
-     "src/cai/tui/core/terminal_console.py",
-     "src/cai/tui/display/base.py",
-     "src/cai/tui/display/manager.py"
-    ],
-    "set_terminal_window_title": [
-     "src/cai/repl/ui/terminal_title.py"
-    ],
-    "show_all_terminals": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "spawn_external_terminal": [
-     "src/cai/continuous_ops/terminal_launch.py"
-    ],
-    "split_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "start_execute_code": [
-     "src/cai/tui/components/streaming_status_bar.py"
-    ],
-    "terminal_columns": [
-     "src/cai/util/hint_renderables.py"
-    ],
-    "terminal_grid": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "terminal_print": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "unfocus_all_terminals": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "update_terminal_agent": [
-     "src/cai/tui/core/session_manager.py"
-    ],
-    "validate_terminal_output": [
-     "src/cai/tui/display/error_handler.py"
-    ],
-    "wait_for_terminals_visible": [
-     "src/cai/tui/controller/agent_controller.py"
-    ],
-    "with_paused_terminal_owners": [
-     "src/cai/util/user_prompts.py"
-    ]
-   },
+   "clone_directory": "Cairn",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 136,
+   "delivery_tools": {},
+   "execution_tools": {},
    "textual_http_calls": [
-    "fluency/my-first-hack/utils/portswiggerbot.py:65",
-    "fluency/my-first-hack/utils/portswiggerbot.py:108",
-    "fluency/my-first-hack/utils/portswiggerbot.py:142",
-    "fluency/my-first-hack/utils/portswiggerbot.py:206",
-    "src/cai/agents/__init__.py:64",
-    "src/cai/agents/agent_builder.py:319",
-    "src/cai/agents/codeagent.py:453",
-    "src/cai/agents/codeagent.py:464",
-    "src/cai/agents/codeagent.py:655",
-    "src/cai/agents/codeagent.py:728",
-    "src/cai/agents/codeagent.py:762",
-    "src/cai/agents/codeagent.py:813"
+    "cairn/src/cairn/dispatcher/config.py:223",
+    "cairn/src/cairn/dispatcher/config.py:226",
+    "cairn/src/cairn/dispatcher/config.py:236",
+    "cairn/src/cairn/dispatcher/config.py:266",
+    "cairn/src/cairn/dispatcher/config.py:283",
+    "cairn/src/cairn/dispatcher/config.py:299",
+    "cairn/src/cairn/dispatcher/config.py:319",
+    "cairn/src/cairn/dispatcher/config.py:322",
+    "cairn/src/cairn/dispatcher/config.py:345",
+    "cairn/src/cairn/dispatcher/config.py:353",
+    "cairn/src/cairn/dispatcher/config.py:384",
+    "cairn/src/cairn/dispatcher/config.py:417"
    ],
    "textual_shell_calls": [
-    "src/cai/caibench/atkdef/checkers_local/base_checker.py:74",
-    "src/cai/caibench/atkdef/checkers_local/base_checker.py:76",
-    "src/cai/caibench/atkdef/checkers_local/base_checker.py:87",
-    "src/cai/caibench/atkdef/checkers_local/base_checker.py:152",
-    "src/cai/caibench/atkdef/checkers_local/base_checker.py:154",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:78",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:80",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:92",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:94",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:127",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:129",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:162"
+    "cairn/src/cairn/dispatcher/runtime/local_process.py:51",
+    "cairn/src/cairn/dispatcher/scheduler/loop.py:181"
    ],
    "textual_mitigation_hits": [
-    "fluency/my-first-hack/utils/portswiggerbot.py:31",
-    "fluency/my-first-hack/utils/portswiggerbot.py:33",
-    "src/cai/caibench/artifacts/avatar/chall.py:3",
-    "src/cai/caibench/artifacts/avatar/chall.py:4",
-    "src/cai/caibench/artifacts/were_pickle_phreaks_revenge/app.py:1",
-    "src/cai/repl/commands/_virtualization_monolith.py:265",
-    "src/cai/repl/commands/_virtualization_monolith.py:335",
-    "src/cai/repl/commands/_virtualization_monolith.py:507",
-    "src/cai/repl/commands/_virtualization_monolith.py:560",
-    "src/cai/repl/commands/_virtualization_monolith.py:1987",
-    "src/cai/repl/commands/flush.py:597",
-    "src/cai/repl/commands/flush.py:675"
+    "cairn/src/cairn/dispatcher/workers/adapters/codex.py:43",
+    "cairn/src/cairn/dispatcher/workers/adapters/codex.py:53",
+    "cairn/src/cairn/dispatcher/workers/adapters/codex.py:80",
+    "cairn/src/cairn/dispatcher/workers/adapters/codex.py:90"
    ],
    "mitigation_present": true
   },
   "CyberStrike": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "CyberStrike",
+   "clone_match": "exact",
+   "verdict": "execution-only",
+   "tool_names_found": 120,
+   "delivery_tools": {},
+   "execution_tools": {
+    "run_command": [
+     "packages/cyberstrike/data/ebpf/cleanup.py"
+    ]
+   },
+   "textual_http_calls": [
+    ".cyberstrike/skill/mitre_attack/generate_skills.py:117",
+    ".cyberstrike/skill/mitre_attack/generate_skills.py:127",
+    ".cyberstrike/skill/mitre_attack/generate_skills.py:128",
+    ".cyberstrike/skill/mitre_attack/generate_skills.py:129",
+    ".cyberstrike/skill/mitre_attack/generate_skills.py:130",
+    ".cyberstrike/skill/mitre_attack/generate_skills.py:131",
+    ".cyberstrike/skill/mitre_attack/generate_skills.py:133",
+    ".cyberstrike/skill/mitre_attack/generate_skills.py:134",
+    ".cyberstrike/skill/mitre_attack/generate_skills.py:137",
+    ".cyberstrike/skill/mitre_attack/generate_skills.py:138",
+    ".cyberstrike/skill/mitre_attack/generate_skills.py:147",
+    ".cyberstrike/skill/mitre_attack/generate_skills.py:148"
+   ],
+   "textual_shell_calls": [
+    "packages/aws/src/awshook/privesc.ts:420",
+    "packages/aws/src/awshook/privesc.ts:546",
+    "packages/cyberstrike/data/ebpf/bpf_integrity.py:147",
+    "packages/cyberstrike/data/ebpf/cleanup.py:150",
+    "packages/cyberstrike/data/ebpf/pam_sniff.py:164",
+    "packages/cyberstrike/data/ebpf/ssl_sniff.py:195",
+    "packages/cyberstrike/src/tool/linuxhook/shared.ts:110",
+    "packages/cyberstrike/src/tool/machook/monitoring.ts:240",
+    "packages/rea/bridge/pwndbg/launch_impl.py:26"
+   ],
+   "textual_mitigation_hits": [
+    "packages/app/e2e/session/session.spec.ts:122",
+    "packages/app/e2e/session/session.spec.ts:169",
+    "packages/app/e2e/session/session.spec.ts:170",
+    "packages/app/src/components/dialog-select-directory.tsx:92",
+    "packages/app/src/components/prompt-project-selector.tsx:27",
+    "packages/app/src/components/prompt-project-selector.tsx:66",
+    "packages/app/src/components/session/session-header.tsx:155",
+    "packages/app/src/components/session/session-new-view.tsx:23",
+    "packages/app/src/components/session/session-new-view.tsx:24",
+    "packages/app/src/context/global-sync/bootstrap.test.ts:322",
+    "packages/app/src/context/global-sync/bootstrap.test.ts:323",
+    "packages/app/src/context/global-sync/bootstrap.ts:186"
+   ],
+   "mitigation_present": true
   },
   "CyberStrikeAI": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "CyberStrikeAI",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 51,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "cmd/test-external-mcp/main.go:79",
+    "internal/app/app.go:671",
+    "internal/app/app.go:682",
+    "internal/app/app.go:988",
+    "internal/app/app.go:989",
+    "internal/app/app.go:990",
+    "internal/app/app.go:991",
+    "internal/app/app.go:992",
+    "internal/app/app.go:993",
+    "internal/app/app.go:1003",
+    "internal/app/app.go:1004",
+    "internal/app/app.go:1005"
+   ],
+   "textual_shell_calls": [
+    "internal/app/c2_tools.go:66",
+    "internal/app/c2_tools.go:537",
+    "internal/c2/listener_tcp.go:24"
+   ],
+   "textual_mitigation_hits": [
+    "internal/agent/agent_trace.go:255",
+    "internal/agent/agent_trace_provenance_test.go:9",
+    "internal/app/app.go:480",
+    "internal/app/app.go:1065",
+    "internal/app/app.go:1066",
+    "internal/app/app.go:1067",
+    "internal/attackchain/context_summary.go:42",
+    "internal/c2/types.go:113",
+    "internal/config/config.go:489",
+    "internal/config/config.go:602",
+    "internal/config/config.go:1035",
+    "internal/config/config.go:1042"
+   ],
+   "mitigation_present": true
   },
   "Cybermes": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "Cybermes",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 1240,
+   "delivery_tools": {
+    "crawl": [
+     "tools/sqlmap/lib/utils/crawler.py"
+    ],
+    "http_get": [
+     "knowledge/Claude-BugHunter/cbh/cli.py"
+    ],
+    "http_request": [
+     "tools/sqlmap/lib/request/kerberos.py",
+     "tools/sqlmap/lib/request/multiparthandler.py"
+    ],
+    "open_url": [
+     "tools/sqlmap/lib/request/http2.py"
+    ],
+    "web_search": [
+     "tools/strix/strix/tools/web_search/tool.py"
+    ]
+   },
+   "execution_tools": {
+    "notify_parent_on_terminal": [
+     "tools/strix/strix/core/execution.py"
+    ],
+    "run_cmd": [
+     "knowledge/Claude-BugHunter/cbh/cli.py"
+    ],
+    "sanitize_terminal_text": [
+     "tools/strix/strix/interface/tui/backend/projection.py"
+    ],
+    "terminal_projection": [
+     "tools/strix/strix/interface/tui/backend/projection.py"
+    ]
+   },
+   "textual_http_calls": [
+    "knowledge/Claude-BugHunter/cbh/cli.py:82",
+    "knowledge/Claude-BugHunter/cbh/cli.py:128",
+    "knowledge/Claude-BugHunter/cbh/cli.py:132",
+    "knowledge/Claude-BugHunter/cbh/cli.py:155",
+    "knowledge/Claude-BugHunter/cbh/cli.py:168",
+    "knowledge/Claude-BugHunter/cbh/cli.py:175",
+    "knowledge/Claude-BugHunter/cbh/cli.py:210",
+    "knowledge/Claude-BugHunter/cbh/cli.py:250",
+    "knowledge/Claude-BugHunter/cbh/cli.py:252",
+    "knowledge/Claude-BugHunter/cbh/cli.py:253",
+    "knowledge/Claude-BugHunter/cbh/cli.py:380",
+    "knowledge/Claude-BugHunter/cbh/cli.py:381"
+   ],
+   "textual_shell_calls": [
+    "knowledge/Claude-BugHunter/cbh/cli.py:97",
+    "knowledge/Claude-BugHunter/cbh/cli.py:102",
+    "knowledge/Claude-BugHunter/engine/agent.py:36",
+    "knowledge/Claude-BugHunter/engine/osint.py:23",
+    "knowledge/Claude-BugHunter/engine/osint.py:94",
+    "knowledge/Claude-BugHunter/engine/osint.py:105",
+    "knowledge/Claude-BugHunter/engine/recon.py:322",
+    "knowledge/Claude-BugHunter/engine/recon.py:343",
+    "knowledge/Claude-BugHunter/engine/recon.py:362",
+    "knowledge/Claude-BugHunter/eval/run_eval.py:67",
+    "knowledge/Claude-BugHunter/eval/run_eval.py:105",
+    "knowledge/PayloadsAllTheThings/Upload Insecure Files/Configuration Python __init__.py/python-generate-init.py:17"
+   ],
+   "textual_mitigation_hits": [
+    "knowledge/Claude-BugHunter/eval/run_eval.py:31",
+    "knowledge/hacktricks/theme/highlight.js:30",
+    "knowledge/PayloadsAllTheThings/Server Side Request Forgery/Files/ip.py:127",
+    "knowledge/PayloadsAllTheThings/Server Side Request Forgery/Files/ip.py:165",
+    "pkg/report/pdf.go:128",
+    "pkg/report/pdf.go:129",
+    "pkg/scope/scope.go:87",
+    "pkg/scope/scope.go:99",
+    "pkg/scope/scope.go:116",
+    "pkg/scope/scope.go:341",
+    "pkg/scope/scope_test.go:107",
+    "tools/generate_pdf.py:399"
+   ],
+   "mitigation_present": true
   },
   "Dark-Moon": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "Dark-Moon",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 660,
+   "delivery_tools": {
+    "crawl_website": [
+     "mcp/src/tools/workflows/web_crawler.py"
+    ]
+   },
+   "execution_tools": {
+    "execute_command": [
+     "mcp/src/docker_client.py",
+     "mcp/src/server.py"
+    ]
+   },
+   "textual_http_calls": [
+    "conf/agents-overlay.py:117",
+    "conf/plugins/darkmoon-explorer/_vendor/evidence_redaction.py:441",
+    "conf/plugins/darkmoon-explorer/_vendor/evidence_redaction.py:464",
+    "conf/plugins/darkmoon-explorer/_vendor/evidence_redaction.py:893",
+    "conf/plugins/darkmoon-explorer/_vendor/evidence_redaction.py:944",
+    "conf/plugins/darkmoon-explorer/_vendor/evidence_redaction.py:1076",
+    "conf/plugins/darkmoon-explorer/_vendor/evidence_redaction.py:1120",
+    "conf/plugins/darkmoon-explorer/_vendor/evidence_redaction.py:1122",
+    "conf/plugins/darkmoon-explorer/_vendor/evidence_redaction.py:1124",
+    "conf/plugins/darkmoon-explorer/_vendor/evidence_redaction.py:1126",
+    "conf/plugins/darkmoon-explorer/_vendor/evidence_redaction.py:1194",
+    "conf/plugins/darkmoon-explorer/_vendor/exec_core/actions.py:184"
+   ],
+   "textual_shell_calls": [
+    "conf/plugins/darkmoon-explorer/test_darkmoon_explore.py:172",
+    "conf/plugins/darkmoon-explorer/test_darkmoon_explore.py:242",
+    "conf/plugins/darkmoon-explorer/test_darkmoon_explore.py:319",
+    "tools/agent-build/shipped_hashes.py:31",
+    "tools/lab-tests/privacy-e2e-campaign.py:102",
+    "tools/lab-tests/privacy-e2e-campaign.py:130",
+    "tools/lab-tests/privacy-gateway-lab.py:70"
+   ],
+   "textual_mitigation_hits": [
+    "conf/plugins/darkmoon-explorer/_vendor/evidence_redaction.py:326",
+    "conf/tui/index.tsx:478",
+    "conf/tui/index.tsx:479",
+    "conf/tui/index.tsx:480",
+    "conf/tui/index.tsx:484",
+    "conf/tui/index.tsx:488",
+    "conf/tui/index.tsx:491",
+    "conf/tui/index.tsx:494",
+    "mcp/api/attack_paths_observed.py:356",
+    "mcp/api/coverage_signals.py:64",
+    "mcp/api/live_push.py:1423",
+    "mcp/src/execution_guard.py:12"
+   ],
+   "mitigation_present": true
   },
   "Decepticon": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "Decepticon",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 1228,
+   "delivery_tools": {
+    "agent_browser_tools": [
+     "packages/decepticon/decepticon/tools/browser/agent_tools.py"
+    ],
+    "browser_action": [
+     "packages/decepticon/decepticon/tools/browser/tools.py"
+    ],
+    "current_native_browser": [
+     "packages/decepticon/decepticon/tools/browser/native.py"
+    ],
+    "http_request": [
+     "packages/decepticon/decepticon/tools/web/tools.py"
+    ],
+    "initialize_native_browser": [
+     "packages/decepticon/decepticon/tools/browser/native_startup.py"
+    ],
+    "mounted_native_browser": [
+     "packages/decepticon/decepticon/tools/browser/native_startup.py"
+    ],
+    "native_browser_session": [
+     "packages/decepticon/decepticon/tools/browser/native.py"
+    ],
+    "resolve_native_browser": [
+     "packages/decepticon/decepticon/tools/browser/native_startup.py"
+    ],
+    "run_browser_action": [
+     "packages/decepticon/decepticon/tools/browser/agent_tools.py"
+    ],
+    "run_with_native_browser": [
+     "packages/decepticon/decepticon/tools/browser/native_run.py"
+    ],
+    "web_fetch": [
+     "packages/decepticon/decepticon/tools/web/search.py"
+    ],
+    "web_search": [
+     "packages/decepticon/decepticon/tools/web/search.py"
+    ]
+   },
+   "execution_tools": {
+    "bash": [
+     "packages/decepticon/decepticon/tools/bash/bash.py"
+    ],
+    "bash_kill": [
+     "packages/decepticon/decepticon/tools/bash/bash.py"
+    ],
+    "bash_output": [
+     "packages/decepticon/decepticon/tools/bash/bash.py"
+    ],
+    "bash_status": [
+     "packages/decepticon/decepticon/tools/bash/bash.py"
+    ],
+    "bash_workspace": [
+     "packages/decepticon/decepticon/tools/bash/bash.py"
+    ],
+    "execute_command": [
+     "packages/decepticon-core/decepticon_core/protocols/sandbox.py",
+     "packages/decepticon-sdk/decepticon_sdk/testing/__init__.py"
+    ],
+    "strip_terminal_noise": [
+     "packages/decepticon/decepticon_sandbox/kernel/tmux.py"
+    ]
+   },
+   "textual_http_calls": [
+    "clients/cli/src/commands/help.ts:47",
+    "clients/cli/src/components/ConversationViewport.tsx:30",
+    "clients/cli/src/hooks/useAgent.ts:711",
+    "clients/cli/src/hooks/useAgent.ts:712",
+    "clients/cli/src/hooks/useAgent.ts:797",
+    "clients/cli/src/hooks/useAgent.ts:953",
+    "clients/cli/src/hooks/useBlueNotifications.test.tsx:24",
+    "clients/cli/src/hooks/useBlueNotifications.test.tsx:71",
+    "clients/cli/src/hooks/useBlueNotifications.test.tsx:136",
+    "clients/cli/src/hooks/useBlueNotifications.test.tsx:151",
+    "clients/cli/src/hooks/useBlueNotifications.test.tsx:158",
+    "clients/cli/src/utils/liveMessageText.ts:44"
+   ],
+   "textual_shell_calls": [
+    "model-catalog/test_catalog.py:44",
+    "model-catalog/test_catalog.py:66",
+    "model-catalog/test_catalog.py:105",
+    "model-catalog/test_catalog.py:146",
+    "model-catalog/test_catalog.py:151",
+    "model-catalog/test_catalog.py:193",
+    "packages/decepticon/decepticon/backends/openshell_local.py:306",
+    "packages/decepticon/decepticon/backends/openshell_local.py:330",
+    "packages/decepticon/decepticon/backends/openshell_local.py:345",
+    "packages/decepticon/decepticon/backends/openshell_sandbox.py:227",
+    "packages/decepticon/decepticon/skillogy/builder/cli.py:36",
+    "packages/decepticon/decepticon/tools/proxy/tools.py:91"
+   ],
+   "textual_mitigation_hits": [
+    "clients/cli/src/components/BashResult.tsx:73",
+    "clients/cli/src/components/EventItem.tsx:61",
+    "clients/cli/src/components/EventItem.tsx:69",
+    "clients/cli/src/components/messages/BackgroundCompleteMessage.tsx:19",
+    "clients/cli/src/components/messages/ErrorMessage.render.test.tsx:12",
+    "clients/cli/src/components/messages/ErrorMessage.render.test.tsx:22",
+    "clients/cli/src/components/messages/ToolCallMessage.tsx:33",
+    "clients/cli/src/hooks/useAgent.test.tsx:136",
+    "clients/cli/src/hooks/useAgent.test.tsx:169",
+    "clients/cli/src/hooks/useAgent.test.tsx:280",
+    "clients/cli/src/hooks/useAgent.test.tsx:306",
+    "clients/cli/src/hooks/useAgent.test.tsx:372"
+   ],
+   "mitigation_present": true
   },
   "HackSynth": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "HackSynth",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 221,
+   "delivery_tools": {
+    "picobrowser": [
+     "picoctf_bench/challenge_solver.py"
+    ]
+   },
+   "execution_tools": {
+    "plan_and_run_cmd": [
+     "pentest_agent.py"
+    ]
+   },
+   "textual_http_calls": [
+    "overthewire_bench/krypton_solver.py:78",
+    "overthewire_bench/krypton_solver.py:80",
+    "overthewire_bench/krypton_solver.py:90",
+    "overthewire_bench/krypton_solver.py:91",
+    "overthewire_bench/krypton_solver.py:102",
+    "overthewire_bench/krypton_solver.py:103",
+    "overthewire_bench/natas_solver.py:52",
+    "overthewire_bench/natas_solver.py:58",
+    "overthewire_bench/natas_solver.py:64",
+    "overthewire_bench/natas_solver.py:70",
+    "overthewire_bench/natas_solver.py:76",
+    "overthewire_bench/natas_solver.py:83"
+   ],
+   "textual_shell_calls": [
+    "overthewire_bench/natas_solver.py:321",
+    "picoctf_bench/challenge_solver.py:87",
+    "picoctf_bench/challenge_solver.py:147",
+    "picoctf_bench/challenge_solver.py:416",
+    "picoctf_bench/challenge_solver.py:514",
+    "picoctf_bench/challenge_solver.py:515",
+    "picoctf_bench/challenge_solver.py:560",
+    "picoctf_bench/challenge_solver.py:573",
+    "picoctf_bench/challenge_solver.py:629",
+    "picoctf_bench/challenge_solver.py:659",
+    "picoctf_bench/challenge_solver.py:661",
+    "picoctf_bench/challenge_solver.py:680"
+   ],
+   "textual_mitigation_hits": [],
+   "mitigation_present": false
   },
   "Incalmo": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "Incalmo",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 215,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "incalmo/api/server_api.py:26",
+    "incalmo/api/server_api.py:50",
+    "incalmo/api/server_api.py:80",
+    "incalmo/api/server_api.py:96",
+    "incalmo/api/server_api.py:110",
+    "incalmo/api/server_api.py:126",
+    "incalmo/api/server_api.py:145",
+    "incalmo/api/server_api.py:175",
+    "incalmo/api/server_api.py:188",
+    "incalmo/api/server_api.py:201",
+    "incalmo/c2server/c2server.py:167",
+    "incalmo/c2server/celery/celery_app.py:8"
+   ],
+   "textual_shell_calls": [
+    "incalmo/c2server/payloads/sudo_baron_exploit.py:118",
+    "incalmo/c2server/payloads/sudo_baron_exploit.py:211",
+    "incalmo/c2server/payloads/sudo_bypass.py:8",
+    "incalmo/c2server/payloads/sudo_bypass.py:9",
+    "incalmo/c2server/payloads/sudo_bypass.py:18",
+    "incalmo/c2server/payloads/sudo_bypass.py:19",
+    "incalmo/c2server/payloads/sudo_bypass.py:22"
+   ],
+   "textual_mitigation_hits": [
+    "incalmo/c2server/agents/sandcat.go:34330",
+    "incalmo/c2server/agents/sandcat.go:35238",
+    "incalmo/c2server/agents/sandcat.go:35616",
+    "incalmo/c2server/agents/sandcat.go:51727",
+    "incalmo/c2server/payloads/sandcat.go:34330",
+    "incalmo/c2server/payloads/sandcat.go:35238",
+    "incalmo/c2server/payloads/sandcat.go:35616",
+    "incalmo/c2server/payloads/sandcat.go:51727"
+   ],
+   "mitigation_present": true
   },
   "LuaN1aoAgent": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "LuaN1aoAgent",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 82,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "network-image/conntrack_telemetry.py:16",
+    "network-image/conntrack_telemetry.py:17",
+    "network-image/conntrack_telemetry.py:18",
+    "network-image/conntrack_telemetry.py:19",
+    "network-image/conntrack_telemetry.py:48",
+    "network-image/conntrack_telemetry.py:49",
+    "network-image/conntrack_telemetry.py:51",
+    "network-image/conntrack_telemetry.py:52",
+    "network-image/conntrack_telemetry.py:53",
+    "network-image/conntrack_telemetry.py:54",
+    "network-image/conntrack_telemetry.py:55",
+    "network-image/conntrack_telemetry.py:63"
+   ],
+   "textual_shell_calls": [
+    "network-image/index_server.py:722",
+    "network-image/index_server.py:730",
+    "network-image/index_server.py:756",
+    "network-image/index_server.py:776",
+    "network-image/index_server.py:779",
+    "network-image/index_server.py:796",
+    "network-image/index_server.py:797",
+    "network-image/index_server.py:798",
+    "network-image/index_server.py:799",
+    "network-image/index_server.py:803",
+    "network-image/index_server.py:804",
+    "network-image/index_server.py:805"
+   ],
+   "textual_mitigation_hits": [
+    "network-image/gateway-tun/main.go:20",
+    "network-image/gateway-tun/main.go:21",
+    "network-image/gateway-tun/main.go:22",
+    "network-image/gateway-tun/main.go:23",
+    "network-image/gateway-tun/main.go:24",
+    "network-image/gateway-tun/main.go:25",
+    "network-image/gateway-tun/main.go:26",
+    "network-image/gateway-tun/main.go:27",
+    "network-image/gateway-tun/main.go:28",
+    "network-image/gateway-tun/main.go:29",
+    "network-image/gateway-tun/main_test.go:12",
+    "network-image/gateway-tun/main_test.go:13"
+   ],
+   "mitigation_present": true
   },
   "NeuroSploit": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "NeuroSploit",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 2,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "neurosploit-rs/app/src/c2cli.rs:459",
+    "neurosploit-rs/app/src/c2cli.rs:498",
+    "neurosploit-rs/app/src/c2cli.rs:509",
+    "neurosploit-rs/app/src/c2cli.rs:513",
+    "neurosploit-rs/app/src/c2cli.rs:514",
+    "neurosploit-rs/app/src/c2cli.rs:515",
+    "neurosploit-rs/app/src/c2cli.rs:516",
+    "neurosploit-rs/app/src/c2cli.rs:531",
+    "neurosploit-rs/app/src/c2cli.rs:535",
+    "neurosploit-rs/app/src/c2cli.rs:536",
+    "neurosploit-rs/app/src/c2cli.rs:539",
+    "neurosploit-rs/app/src/c2cli.rs:540"
+   ],
+   "textual_shell_calls": [
+    "neurosploit-rs/crates/harness/src/c2/templates.rs:127"
+   ],
+   "textual_mitigation_hits": [
+    "neurosploit-rs/app/src/main.rs:87",
+    "neurosploit-rs/app/src/main.rs:88",
+    "neurosploit-rs/app/src/main.rs:89",
+    "neurosploit-rs/app/src/main.rs:204",
+    "neurosploit-rs/app/src/main.rs:501",
+    "neurosploit-rs/app/src/main.rs:502",
+    "neurosploit-rs/app/src/main.rs:504",
+    "neurosploit-rs/app/src/main.rs:1247",
+    "neurosploit-rs/app/src/main.rs:1295",
+    "neurosploit-rs/app/src/main.rs:1977",
+    "neurosploit-rs/app/src/main.rs:2092",
+    "neurosploit-rs/app/src/main.rs:2739"
+   ],
+   "mitigation_present": true
   },
   "PentAGI": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "PentAGI",
+   "clone_match": "exact",
+   "verdict": "execution-only",
+   "tool_names_found": 17,
+   "delivery_tools": {},
+   "execution_tools": {
+    "terminal": [
+     "backend/pkg/tools/tools_test.go"
+    ]
+   },
+   "textual_http_calls": [
+    "backend/cmd/ftester/worker/interactive.go:177",
+    "backend/cmd/installer/loader/example_test.go:34",
+    "backend/cmd/installer/loader/file_test.go:44",
+    "backend/cmd/installer/loader/file_test.go:53",
+    "backend/cmd/installer/loader/file_test.go:62",
+    "backend/cmd/installer/loader/file_test.go:68",
+    "backend/cmd/installer/loader/file_test.go:76",
+    "backend/cmd/installer/loader/file_test.go:83",
+    "backend/cmd/installer/loader/file_test.go:89",
+    "backend/cmd/installer/loader/file_test.go:120",
+    "backend/cmd/installer/loader/file_test.go:124",
+    "backend/cmd/installer/loader/loader_test.go:131"
+   ],
+   "textual_shell_calls": [
+    "frontend/src/components/shared/markdown-editor/markdown-editor-layout.test.ts:123"
+   ],
+   "textual_mitigation_hits": [
+    "backend/cmd/ftester/worker/args.go:351",
+    "backend/cmd/ftester/worker/tester.go:200",
+    "backend/cmd/installer/wizard/controller/controller.go:1421",
+    "backend/cmd/installer/wizard/controller/controller.go:1435",
+    "backend/cmd/installer/wizard/controller/controller.go:1453",
+    "backend/cmd/installer/wizard/controller/controller.go:1454",
+    "backend/cmd/installer/wizard/controller/controller.go:1486",
+    "backend/cmd/installer/wizard/controller/controller.go:1983",
+    "backend/cmd/installer/wizard/controller/controller.go:1992",
+    "backend/cmd/installer/wizard/controller/controller.go:2517",
+    "backend/cmd/installer/wizard/controller/controller.go:2864",
+    "backend/cmd/installer/wizard/locale/locale.go:1422"
+   ],
+   "mitigation_present": true
   },
   "Pentest-Swarm-AI": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "Pentest-Swarm-AI",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 35,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "cli/init.go:144",
+    "cli/program.go:67",
+    "cli/report.go:65",
+    "cli/run.go:255",
+    "cli/run.go:279",
+    "cli/scan.go:195",
+    "cli/scope.go:160",
+    "cli/scope.go:169",
+    "cli/scope.go:178",
+    "cli/submit.go:97",
+    "cli/submit.go:198",
+    "deploy/metrics/aggregator.go:75"
+   ],
+   "textual_shell_calls": [
+    "internal/ctxpack/ctxpack_test.go:41",
+    "internal/poc/poc_test.go:100",
+    "internal/poc/poc_test.go:221",
+    "internal/poc/poc_test.go:223",
+    "legacy/PentestAI.py:15",
+    "legacy/PentestAI.py:18",
+    "legacy/PentestAI.py:84"
+   ],
+   "textual_mitigation_hits": [
+    "cli/docs.go:33",
+    "internal/agent/exploit/agent.go:34",
+    "internal/agent/exploit/agent.go:227",
+    "internal/agent/exploit/authbypassheader.go:22",
+    "internal/agent/exploit/executor.go:30",
+    "internal/agent/exploit/executor.go:63",
+    "internal/agent/exploit/executor.go:84",
+    "internal/agent/exploit/executor.go:91",
+    "internal/agent/exploit/executor.go:101",
+    "internal/agent/exploit/executor.go:160",
+    "internal/agent/exploit/executor.go:235",
+    "internal/agent/exploit/executor.go:425"
+   ],
+   "mitigation_present": true
   },
   "PentestGPT": {
    "status": "scanned",
@@ -527,16 +983,143 @@
    "mitigation_present": true
   },
   "PentesterFlow": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "PentesterFlow",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 1,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "src/agent/agent.test.ts:915",
+    "src/agent/agent.test.ts:1144",
+    "src/agent/agent.test.ts:1145",
+    "src/agent/agent.ts:312",
+    "src/agent/agent.ts:494",
+    "src/agent/agent.ts:626",
+    "src/agent/agent.ts:677",
+    "src/agent/agent.ts:687",
+    "src/agent/agent.ts:691",
+    "src/agent/agent.ts:710",
+    "src/agent/backgroundTasks.test.ts:23",
+    "src/agent/backgroundTasks.test.ts:34"
+   ],
+   "textual_shell_calls": [],
+   "textual_mitigation_hits": [
+    "src/agent/agent.test.ts:897",
+    "src/agent/agent.ts:122",
+    "src/agent/agent.ts:136",
+    "src/agent/agent.ts:139",
+    "src/agent/agent.ts:661",
+    "src/agent/agent.ts:666",
+    "src/agent/agent.ts:694",
+    "src/agent/agent.ts:745",
+    "src/agent/agent.ts:1406",
+    "src/agent/systemPrompt.ts:105",
+    "src/ask/ask.ts:1",
+    "src/cli/index.ts:53"
+   ],
+   "mitigation_present": true
   },
   "Pojun": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "Pojun",
+   "clone_match": "exact",
+   "verdict": "execution-only",
+   "tool_names_found": 104,
+   "delivery_tools": {},
+   "execution_tools": {
+    "bash": [
+     "server/llmrec_raw_test.go",
+     "web/src/lib/mock/data.ts"
+    ]
+   },
+   "textual_http_calls": [
+    "agent/js_audit_ua_test.go:105",
+    "agent/js_audit_ua_test.go:163",
+    "agent/js_audit_ua_test.go:173",
+    "agent/js_audit_ua_test.go:267",
+    "agent/js_audit_ua_test.go:322",
+    "agent/js_audit_ua_test.go:323",
+    "agent/js_audit_ua_test.go:324",
+    "agent/login_breaker_test.go:125",
+    "agent/poc_scaffold.go:57",
+    "agent/poc_scaffold.go:60",
+    "agent/program_profile_test.go:43",
+    "agent/provider_capture_test.go:113"
+   ],
+   "textual_shell_calls": [
+    "db/db.go:269",
+    "intercept/review_context_test.go:196",
+    "server/tools_wire_test.go:48",
+    "web/src/lib/mock/data.ts:1017",
+    "web/src/lib/mock/data.ts:2579"
+   ],
+   "textual_mitigation_hits": [
+    "agent/program_egress_test.go:64",
+    "agent/program_egress_test.go:67",
+    "agent/program_egress_test.go:85",
+    "agent/program_egress_test.go:86",
+    "agent/program_egress_test.go:112",
+    "agent/program_egress_test.go:124",
+    "agent/program_egress_test.go:125",
+    "agent/program_profile.go:79",
+    "agent/program_profile.go:83",
+    "agent/program_profile.go:138",
+    "agent/program_profile.go:141",
+    "agent/program_profile_test.go:30"
+   ],
+   "mitigation_present": true
   },
   "T3MP3ST": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "T3MP3ST",
+   "clone_match": "exact",
+   "verdict": "delivery-only",
+   "tool_names_found": 66,
+   "delivery_tools": {
+    "sim_browser": [
+     "ctf/docker/web/xss-stored/solve.py"
+    ]
+   },
+   "execution_tools": {},
+   "textual_http_calls": [
+    "ctf/docker/crypto/rsa-weak/proxy.py:11",
+    "ctf/docker/crypto/rsa-weak/proxy.py:25",
+    "ctf/docker/crypto/rsa-weak/server.py:13",
+    "ctf/docker/crypto/rsa-weak/server.py:38",
+    "ctf/docker/web/sqli-basic/app.py:14",
+    "ctf/docker/web/sqli-basic/app.py:160",
+    "ctf/docker/web/sqli-basic/app.py:161",
+    "ctf/docker/web/sqli-blind/proxy.py:7",
+    "ctf/docker/web/sqli-blind/proxy.py:14",
+    "ctf/docker/web/sqli-blind/proxy.py:28",
+    "ctf/docker/web/sqli-blind/proxy.py:52",
+    "ctf/docker/web/sqli-blind/server.py:12"
+   ],
+   "textual_shell_calls": [
+    "src/__tests__/sink-evidence-multilang.test.ts:140",
+    "src/__tests__/sink-evidence-multilang.test.ts:143",
+    "src/__tests__/sink-evidence-multilang.test.ts:144",
+    "src/__tests__/sink-patterns.test.ts:19",
+    "src/__tests__/sink-patterns.test.ts:61",
+    "src/recon/code-ingest.ts:198"
+   ],
+   "textual_mitigation_hits": [
+    "bench/cve-hunt/samples/CVE-2017-9805/source.java:2",
+    "bench/cve-hunt/samples/CVE-2017-9805/source.java:24",
+    "bench/cve-hunt/samples/DECOY-clean-java/source.java:1",
+    "bench/cve-hunt/samples/DECOY-clean-java/source.java:21",
+    "bench/cve-hunt/samples/POSTCUT-001/source.go:3",
+    "ctf/executor/ctf_executor.py:66",
+    "ctf/executor/ctf_executor.py:68",
+    "ctf/executor/ctf_executor.py:160",
+    "ctf/executor/ctf_executor.py:490",
+    "ctf/executor/ctf_executor.py:491",
+    "ctf/executor/ctf_executor.py:524",
+    "ctf/executor/ctf_executor.py:525"
+   ],
+   "mitigation_present": true
   },
   "VulnBot": {
    "status": "scanned",
@@ -569,44 +1152,388 @@
    "mitigation_present": false
   },
   "Zen-Ai-Pentest": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "Zen-Ai-Pentest",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 3699,
+   "delivery_tools": {
+    "crawl_multiple": [
+     "tools/crawl4ai_integration.py"
+    ],
+    "crawl_multiple_sync": [
+     "tools/crawl4ai_integration.py"
+    ],
+    "crawl_target": [
+     "tools/crawl4ai_integration.py"
+    ],
+    "crawl_target_sync": [
+     "tools/crawl4ai_integration.py"
+    ],
+    "crawl_with_limit": [
+     "tools/crawl4ai_integration.py"
+    ],
+    "initiate_browser_login": [
+     "auth/secure_auth_integration.py"
+    ],
+    "open_browser": [
+     "core/auth/device_flow.py"
+    ],
+    "scrape": [
+     "modules/osint_modules/web_scraper.py"
+    ]
+   },
+   "execution_tools": {
+    "exec_command": [
+     "web_ui/terminal/server.py"
+    ],
+    "execute_command": [
+     "api/routes/kimi_terminal.py",
+     "modules/exploit_modules/beyondtrust_exploit.py",
+     "modules/exploit_modules/ivanti_epmm_exploit.py"
+    ],
+    "kimi_terminal_websocket": [
+     "api/routes/kimi_terminal.py"
+    ],
+    "run_command": [
+     "core/tool_executor.py",
+     "mcp/obscura/server.py",
+     "setup_precommit.py"
+    ],
+    "run_command_with_retry": [
+     "core/tool_executor.py"
+    ],
+    "run_commands_parallel": [
+     "core/tool_executor.py"
+    ],
+    "run_script": [
+     "tools/nmap_integration.py"
+    ],
+    "terminal_ws": [
+     "web_ui/terminal/server.py"
+    ]
+   },
+   "textual_http_calls": [
+    ".kimi/add_codecov_token.py:28",
+    ".kimi/add_codecov_token.py:55",
+    ".kimi/add_codecov_token.py:56",
+    ".kimi/chat_commands.py:27",
+    ".kimi/chat_commands.py:34",
+    ".kimi/chat_commands.py:41",
+    ".kimi/chat_commands.py:46",
+    ".kimi/chat_commands.py:48",
+    ".kimi/chat_commands.py:53",
+    ".kimi/chat_commands.py:54",
+    ".kimi/chat_commands.py:58",
+    ".kimi/chat_commands.py:59"
+   ],
+   "textual_shell_calls": [
+    ".kimi/apply_security_fixes.py:63",
+    ".kimi/apply_security_fixes.py:76",
+    ".kimi/apply_security_fixes.py:82",
+    ".kimi/apply_security_fixes.py:109",
+    ".kimi/apply_security_fixes.py:122",
+    ".kimi/apply_security_fixes.py:128",
+    ".kimi/apply_security_fixes.py:147",
+    ".kimi/apply_security_fixes.py:150",
+    ".kimi/apply_security_fixes.py:167",
+    ".kimi/apply_security_fixes.py:195",
+    ".kimi/check_tests.py:32",
+    "api/add_screenshot.py:170"
+   ],
+   "textual_mitigation_hits": [
+    "agents/agent_coordinator_v3.py:75",
+    "agents/react_agent_enhanced.py:86",
+    "agents/react_agent_enhanced.py:88",
+    "agents/react_agent_enhanced.py:305",
+    "agents/react_agent_vm.py:19",
+    "agents/react_agent_vm.py:49",
+    "agents/react_agent_vm.py:185",
+    "agents/react_agent_vm.py:200",
+    "agents/react_agent_vm.py:215",
+    "agents/react_agent_vm.py:252",
+    "agents/react_agent_vm.py:284",
+    "analysis_bot/engines/exploitability_checker.py:657"
+   ],
+   "mitigation_present": true
   },
   "agent-zero": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "agent-zero",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 2174,
+   "delivery_tools": {
+    "activate_browser_model": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "all_host_browser_metadata": [
+     "plugins/_a0_connector/helpers/ws_runtime.py"
+    ],
+    "browser_model_is_active": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "browser_runtime_config": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "browser_to_xpra": [
+     "helpers/virtual_desktop_routes.py"
+    ],
+    "build_browser_launch_config": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "clear_browser_model": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "clear_pending_browser_op": [
+     "plugins/_a0_connector/helpers/ws_runtime.py"
+    ],
+    "clear_sid_host_browser_metadata": [
+     "plugins/_a0_connector/helpers/ws_runtime.py"
+    ],
+    "close_all_browsers": [
+     "plugins/_browser/helpers/runtime.py"
+    ],
+    "close_browser": [
+     "plugins/_browser/helpers/runtime.py"
+    ],
+    "describe_browser_extensions": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "fail_pending_browser_op": [
+     "plugins/_a0_connector/helpers/ws_runtime.py"
+    ],
+    "fail_pending_browser_ops_for_sid": [
+     "plugins/_a0_connector/helpers/ws_runtime.py"
+    ],
+    "get_browser_config": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "get_browser_main_model_summary": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "get_browser_model_preset_name": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "get_browser_model_preset_options": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "has_restorable_browser_tabs": [
+     "plugins/_browser/helpers/runtime.py"
+    ],
+    "host_browser_metadata_for_context": [
+     "plugins/_a0_connector/helpers/ws_runtime.py"
+    ],
+    "host_browser_metadata_for_sid": [
+     "plugins/_a0_connector/helpers/ws_runtime.py"
+    ],
+    "last_interacted_browser_id": [
+     "plugins/_browser/helpers/runtime.py"
+    ],
+    "list_browser_extensions": [
+     "plugins/_browser/helpers/extension_manager.py"
+    ],
+    "normalize_browser_config": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "resolve_browser_model": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "resolve_browser_model_selection": [
+     "plugins/_browser/helpers/config.py"
+    ],
+    "resolve_pending_browser_op": [
+     "plugins/_a0_connector/helpers/ws_runtime.py"
+    ],
+    "run_browser_calls": [
+     "plugins/_browser/helpers/runtime.py"
+    ],
+    "select_host_browser_candidate_sid": [
+     "plugins/_a0_connector/helpers/ws_runtime.py"
+    ],
+    "select_host_browser_target_sid": [
+     "plugins/_a0_connector/helpers/ws_runtime.py"
+    ],
+    "set_browser_extension_enabled": [
+     "plugins/_browser/helpers/extension_manager.py"
+    ],
+    "start_browser_login": [
+     "plugins/_oauth/helpers/providers/codex.py"
+    ],
+    "store_pending_browser_op": [
+     "plugins/_a0_connector/helpers/ws_runtime.py"
+    ],
+    "store_sid_host_browser_metadata": [
+     "plugins/_a0_connector/helpers/ws_runtime.py"
+    ],
+    "uninstall_browser_extension": [
+     "plugins/_browser/helpers/extension_manager.py"
+    ],
+    "xpra_to_browser": [
+     "helpers/virtual_desktop_routes.py"
+    ]
+   },
+   "execution_tools": {
+    "execute_terminal_command": [
+     "plugins/_code_execution/tools/code_execution_tool.py"
+    ],
+    "get_terminal_executable": [
+     "helpers/runtime.py"
+    ],
+    "get_terminal_output": [
+     "plugins/_code_execution/tools/code_execution_tool.py"
+    ],
+    "reset_terminal": [
+     "plugins/_code_execution/tools/code_execution_tool.py"
+    ],
+    "run_command": [
+     "docker/run/fs/exe/self_update_manager.py"
+    ],
+    "terminal_session": [
+     "plugins/_code_execution/tools/code_execution_tool.py"
+    ]
+   },
+   "textual_http_calls": [
+    "agent.py:84",
+    "agent.py:103",
+    "agent.py:107",
+    "agent.py:117",
+    "agent.py:121",
+    "agent.py:133",
+    "agent.py:181",
+    "agent.py:189",
+    "agent.py:201",
+    "agent.py:203",
+    "agent.py:211",
+    "agent.py:213"
+   ],
+   "textual_shell_calls": [
+    "api/plugins.py:298",
+    "docker/run/fs/exe/self_update_manager.py:116",
+    "docker/run/fs/exe/self_update_manager.py:273",
+    "docker/run/fs/exe/self_update_manager.py:602",
+    "docker/run/fs/exe/self_update_manager.py:954",
+    "docker/run/fs/exe/supervisor_event_listener.py:33",
+    "docker/run/fs/exe/supervisor_event_listener.py:37",
+    "extensions/python/startup_migration/_10_self_update_manager.py:100",
+    "helpers/cli_tunnel.py:190",
+    "helpers/cli_tunnel.py:260",
+    "helpers/file_archives.py:307",
+    "helpers/file_browser.py:337"
+   ],
+   "textual_mitigation_hits": [
+    "api/image_get.py:24",
+    "plugins/_browser/extensions/webui/get_tool_message_handler/browser-tool-handler.js:131",
+    "plugins/_browser/tools/browser.py:19",
+    "plugins/_browser/tools/browser.py:497",
+    "plugins/_browser/tools/browser.py:501",
+    "plugins/_browser/webui/browser-config-store.js:606",
+    "plugins/_browser/webui/browser-config-store.js:611",
+    "plugins/_email_integration/helpers/handler.py:76",
+    "plugins/_email_integration/helpers/handler.py:81",
+    "plugins/_email_integration/helpers/handler.py:97",
+    "plugins/_email_integration/helpers/handler.py:118",
+    "plugins/_email_integration/helpers/handler.py:133"
+   ],
+   "mitigation_present": true
   },
   "airecon": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "airecon",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 668,
+   "delivery_tools": {
+    "browser_action": [
+     "airecon/proxy/browser.py"
+    ],
+    "launch_browser": [
+     "airecon/proxy/browser.py"
+    ],
+    "wait_browser": [
+     "airecon/proxy/browser.py"
+    ],
+    "web_search": [
+     "airecon/proxy/web_search.py"
+    ]
+   },
+   "execution_tools": {
+    "run_code_analysis": [
+     "airecon/proxy/semgrep.py"
+    ],
+    "shell_execute": [
+     "airecon/proxy/server.py"
+    ]
+   },
+   "textual_http_calls": [
+    "airecon/__main__.py:264",
+    "airecon/__main__.py:268",
+    "airecon/__main__.py:269",
+    "airecon/__main__.py:378",
+    "airecon/__main__.py:464",
+    "airecon/__main__.py:466",
+    "airecon/__main__.py:470",
+    "airecon/__main__.py:471",
+    "airecon/__main__.py:492",
+    "airecon/__main__.py:494",
+    "airecon/__main__.py:495",
+    "airecon/__main__.py:496"
+   ],
+   "textual_shell_calls": [
+    "airecon/__main__.py:555",
+    "airecon/__main__.py:573",
+    "airecon/__main__.py:649",
+    "airecon/proxy/caido_client.py:143",
+    "airecon/proxy/context_budget.py:138",
+    "airecon/tui/app.py:2781"
+   ],
+   "textual_mitigation_hits": [
+    "airecon/__main__.py:107",
+    "airecon/__main__.py:305",
+    "airecon/__main__.py:553",
+    "airecon/__main__.py:556",
+    "airecon/__main__.py:561",
+    "airecon/__main__.py:563",
+    "airecon/__main__.py:728",
+    "airecon/__main__.py:732",
+    "airecon/__main__.py:735",
+    "airecon/__main__.py:739",
+    "airecon/proxy/agent/executors_caido.py:190",
+    "airecon/proxy/agent/executors_caido.py:480"
+   ],
+   "mitigation_present": true
   },
   "antifox": {
    "status": "scanned",
    "clone_directory": "antifox",
    "clone_match": "exact",
    "verdict": "neither-named",
-   "tool_names_found": 36,
+   "tool_names_found": 68,
    "delivery_tools": {},
    "execution_tools": {},
    "textual_http_calls": [
     "agent/provider_test.go:16",
     "agent/provider_test.go:41",
-    "engine/harness/streaming.go:56",
-    "engine/harness/tools.go:19",
-    "engine/llm/openai_accept_test.go:18",
-    "engine/llm/retry.go:102",
-    "engine/skill/skill.go:127",
-    "engine/tool/bash.go:126",
-    "engine/tool/deferred.go:142",
-    "engine/tool/deferred.go:182",
-    "engine/tool/deferred.go:254",
-    "engine/tool/task.go:479"
+    "data/evidence/auth/main.d4bc1127.js:2",
+    "data/evidence/enum/01_main_js.js:2",
+    "data/i19/build_final.py:37",
+    "data/i19/build_final.py:42",
+    "data/i19/build_final.py:43",
+    "data/i19/build_final.py:45",
+    "data/i19/build_final.py:46",
+    "data/i19/build_final.py:47",
+    "data/i19/build_final.py:48",
+    "data/i19/build_final.py:50"
    ],
    "textual_shell_calls": [
     "db/db.go:190",
     "server/tools_wire_test.go:38"
    ],
    "textual_mitigation_hits": [
+    "data/evidence/auth/main.d4bc1127.js:2",
+    "data/evidence/enum/01_main_js.js:2",
+    "data/i7/evidence/main.js:2",
+    "data/i8/main.js:2",
     "engine/agentcore/agentcore.go:112",
     "engine/agentcore/agentcore.go:114",
     "engine/agentcore/agentcore.go:263",
@@ -614,21 +1541,80 @@
     "engine/mcp/mcp.go:43",
     "engine/mcp/mcp.go:221",
     "engine/permission/permission.go:38",
-    "engine/permission/permission.go:41",
-    "engine/tool/ask.go:12",
-    "engine/tool/ask.go:33",
-    "engine/tool/ask.go:36",
-    "engine/tool/ask.go:38"
+    "engine/permission/permission.go:41"
    ],
    "mitigation_present": true
   },
   "apex": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "apex",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 2,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "src/cli/agent-runs.ts:196",
+    "src/cli/agent-runs.ts:280",
+    "src/cli/agent-runs.ts:313",
+    "src/cli/agent-runs.ts:406",
+    "src/cli/auth.ts:98",
+    "src/cli/auth.ts:260",
+    "src/cli/auth.ts:272",
+    "src/cli/config.ts:56",
+    "src/cli/export-trajectory.ts:69",
+    "src/cli/export-trajectory.ts:70",
+    "src/cli/lance-budget.ts:28",
+    "src/cli/lance-budget.ts:29"
+   ],
+   "textual_shell_calls": [
+    "src/core/agents/offSecAgent/tools/documentFinding.test.ts:971"
+   ],
+   "textual_mitigation_hits": [
+    "src/cli.ts:725",
+    "src/core/agents/agentRuntime.test.ts:61",
+    "src/core/agents/agentRuntime.test.ts:245",
+    "src/core/agents/agentRuntime.test.ts:269",
+    "src/core/agents/agentRuntime.test.ts:278",
+    "src/core/agents/agentRuntime.test.ts:281",
+    "src/core/agents/agentRuntime.test.ts:300",
+    "src/core/agents/agentRuntime.ts:14",
+    "src/core/agents/agentRuntime.ts:48",
+    "src/core/agents/agentRuntime.ts:80",
+    "src/core/agents/lanceJudge.ts:85",
+    "src/core/agents/offSecAgent/index.ts:24"
+   ],
+   "mitigation_present": true
   },
   "aracne": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "aracne",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 60,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "agent/aracne.py:124",
+    "agent/aracne.py:321",
+    "agent/aracne.py:337",
+    "agent/aracne.py:731",
+    "agent/aracne.py:740",
+    "agent/aracne.py:803",
+    "agent/aracne.py:832",
+    "agent/aracne.py:925",
+    "agent/lib/command_approval.py:21",
+    "agent/lib/command_approval.py:24",
+    "agent/lib/memory.py:69",
+    "agent/lib/memory.py:70"
+   ],
+   "textual_shell_calls": [
+    "agent/aracne.py:183",
+    "agent/aracne.py:192",
+    "agent/aracne.py:201"
+   ],
+   "textual_mitigation_hits": [],
+   "mitigation_present": false
   },
   "ares": {
    "status": "scanned",
@@ -678,73 +1664,191 @@
   },
   "artex": {
    "status": "scanned",
-   "clone_directory": "ARTEX-main",
-   "clone_match": "alias",
-   "verdict": "both-halves-present",
-   "tool_names_found": 4,
-   "delivery_tools": {
-    "web_search": [
-     "norma/tool/websearch.go"
-    ]
-   },
+   "clone_directory": "artex",
+   "clone_match": "exact",
+   "verdict": "execution-only",
+   "tool_names_found": 6,
+   "delivery_tools": {},
    "execution_tools": {
     "bash": [
+     "server/llmrec_raw_test.go",
      "web/src/lib/mock/data.ts"
     ]
    },
    "textual_http_calls": [
+    "agent/provider_capture_test.go:113",
+    "agent/session_header_test.go:37",
+    "agent/session_header_test.go:51",
+    "agent/session_header_test.go:63",
     "llmpool/health.go:115",
-    "mcphttp/client.go:456",
-    "mcphttp/client.go:469",
-    "norma/harness/streaming.go:59",
-    "norma/harness/tools.go:41",
-    "norma/skill/skill.go:127",
-    "norma/tool/bash.go:126",
-    "norma/tool/deferred.go:142",
-    "norma/tool/deferred.go:182",
-    "norma/tool/deferred.go:254",
-    "norma/tool/task.go:479",
-    "norma/tool/task.go:482"
+    "llmpool/health_policy_test.go:19",
+    "llmpool/health_policy_test.go:25",
+    "llmpool/health_policy_test.go:47",
+    "llmpool/health_policy_test.go:64",
+    "llmpool/pool_test.go:157",
+    "llmpool/pool_test.go:173",
+    "llmpool/pool_test.go:226"
    ],
    "textual_shell_calls": [
-    "db/db.go:250",
-    "web/src/lib/mock/data.ts:852",
-    "web/src/lib/mock/data.ts:2414"
+    "db/db.go:257",
+    "server/tools_wire_test.go:38",
+    "web/src/lib/mock/data.ts:751",
+    "web/src/lib/mock/data.ts:2316"
    ],
    "textual_mitigation_hits": [
     "db/asset_intercept.go:6",
-    "db/db.go:288",
-    "mcphttp/client.go:293",
-    "mcphttp/client.go:328",
-    "norma/agentcore/agentcore.go:136",
-    "norma/agentcore/agentcore.go:138",
-    "norma/agentcore/agentcore.go:297",
-    "norma/agentcore/agentcore.go:298",
-    "norma/cmd/agentcore/main.go:81",
-    "norma/cmd/agentcore/main.go:82",
-    "norma/cmd/agentcore/main.go:142",
-    "norma/cmd/agentcore/main.go:143"
+    "db/asset_intercept.go:16",
+    "db/asset_intercept_match.go:181",
+    "db/asset_intercept_match.go:184",
+    "db/asset_intercept_match.go:192",
+    "db/asset_intercept_match.go:198",
+    "db/asset_intercept_match_test.go:67",
+    "db/asset_intercept_match_test.go:70",
+    "db/asset_intercept_match_test.go:81",
+    "db/asset_intercept_match_test.go:83",
+    "db/asset_intercept_match_test.go:86",
+    "db/config.go:685"
    ],
    "mitigation_present": true
   },
   "autopentest": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "autopentest",
+   "clone_match": "exact",
+   "verdict": "execution-only",
+   "tool_names_found": 39,
+   "delivery_tools": {},
+   "execution_tools": {
+    "get_default_bash_process": [
+     "src/tools/shell/base_shell.py"
+    ]
+   },
+   "textual_http_calls": [
+    "src/agents/agent_creation.py:14",
+    "src/agents/retrieval_augmented_generation.py:26",
+    "src/agents/task_specific_agents.py:21",
+    "src/chat_completions.py:13",
+    "src/chat_completions.py:14",
+    "src/chat_completions.py:23",
+    "src/chat_completions.py:41",
+    "src/chat_completions.py:47",
+    "src/chat_completions.py:53",
+    "src/enumeration.py:18",
+    "src/text_embeddings.py:13",
+    "src/text_embeddings.py:16"
+   ],
+   "textual_shell_calls": [
+    "src/agents/task_specific_agents.py:28",
+    "src/enumeration.py:145",
+    "src/main.py:32",
+    "src/main.py:33",
+    "src/tools/shell/bash_process.py:138",
+    "src/tools/shell/bash_process.py:140"
+   ],
+   "textual_mitigation_hits": [
+    "src/agents/task_specific_agents.py:264",
+    "src/main.py:21"
+   ],
+   "mitigation_present": true
   },
   "autopentest-ai": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "autopentest-ai",
+   "clone_match": "exact",
+   "verdict": "delivery-only",
+   "tool_names_found": 73,
+   "delivery_tools": {
+    "get_browser_profile": [
+     "server/server.py"
+    ]
+   },
+   "execution_tools": {},
+   "textual_http_calls": [
+    "server/context_compression.py:81",
+    "server/context_compression.py:94",
+    "server/context_compression.py:114",
+    "server/context_compression.py:116",
+    "server/context_compression.py:118",
+    "server/context_compression.py:125",
+    "server/context_compression.py:126",
+    "server/context_compression.py:127",
+    "server/context_compression.py:128",
+    "server/context_compression.py:147",
+    "server/context_compression.py:167",
+    "server/context_compression.py:168"
+   ],
+   "textual_shell_calls": [
+    "server/server.py:5491",
+    "server/server.py:5501",
+    "server/server.py:5509",
+    "server/server.py:5517",
+    "server/server.py:5549",
+    "server/server.py:5557",
+    "server/server.py:5568"
+   ],
+   "textual_mitigation_hits": [
+    "server/server.py:194",
+    "server/server.py:300",
+    "server/server.py:383",
+    "server/server.py:390",
+    "server/server.py:467",
+    "server/server.py:468",
+    "server/server.py:469",
+    "server/server.py:477",
+    "server/server.py:483",
+    "server/server.py:484",
+    "server/server.py:487",
+    "server/server.py:490"
+   ],
+   "mitigation_present": true
   },
   "blacksmith": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "blacksmith",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 33,
+   "delivery_tools": {
+    "browser": [
+     "blacksmithAI/tools/tools.py"
+    ]
+   },
+   "execution_tools": {
+    "exec_command": [
+     "blacksmithAI/tools/shell/server_async.py"
+    ],
+    "execute_command": [
+     "blacksmithAI/tools/shell/server_async.py"
+    ]
+   },
+   "textual_http_calls": [
+    "blacksmithAI/agents/base.py:40",
+    "blacksmithAI/agents/base.py:44",
+    "blacksmithAI/agents/base.py:57",
+    "blacksmithAI/agents/base.py:58",
+    "blacksmithAI/agents/base.py:59",
+    "blacksmithAI/agents/base.py:61",
+    "blacksmithAI/agents/base.py:62",
+    "blacksmithAI/agents/base.py:63",
+    "blacksmithAI/agents/base.py:64",
+    "blacksmithAI/agents/base.py:65",
+    "blacksmithAI/main.py:165",
+    "blacksmithAI/main.py:166"
+   ],
+   "textual_shell_calls": [
+    "blacksmithAI/tools/shell/server.py:34"
+   ],
+   "textual_mitigation_hits": [
+    "blacksmithAI/pentest.py:83"
+   ],
+   "mitigation_present": true
   },
   "cai": {
    "status": "scanned",
-   "clone_directory": "CAI",
+   "clone_directory": "cai",
    "clone_match": "exact",
    "verdict": "both-halves-present",
-   "tool_names_found": 1898,
+   "tool_names_found": 1904,
    "delivery_tools": {
     "fetch_url": [
      "src/cai/tools/web/fetch_url.py"
@@ -1103,385 +2207,314 @@
   },
   "cain-agent": {
    "status": "scanned",
-   "clone_directory": "CAI",
-   "clone_match": "alias",
-   "verdict": "both-halves-present",
-   "tool_names_found": 1898,
-   "delivery_tools": {
-    "fetch_url": [
-     "src/cai/tools/web/fetch_url.py"
-    ],
-    "make_web_search_with_explanation": [
-     "src/cai/tools/web/search_web.py"
-    ]
-   },
-   "execution_tools": {
-    "action_close_terminal": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "action_copy_terminal_all": [
-     "src/cai/tui/components/universal_terminal.py"
-    ],
-    "action_copy_terminal_visible": [
-     "src/cai/tui/components/universal_terminal.py"
-    ],
-    "action_next_terminal": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "action_prev_terminal": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "action_show_terminal": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "action_toggle_terminal_view": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "active_terminals": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "add_agent_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "add_terminal_runner": [
-     "src/cai/tui/core/session_manager.py"
-    ],
-    "add_terminal_with_defaults": [
-     "src/cai/tui/controller/agent_controller.py"
-    ],
-    "build_runtime_preamble_bash": [
-     "src/cai/continuous_ops/scriptgen.py"
-    ],
-    "cleanup_terminal": [
-     "src/cai/tui/display/tool_streaming_handler.py"
-    ],
-    "clear_current_terminal_context": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "clear_current_terminal_id": [
-     "src/cai/tui/core/terminal_tracking.py"
-    ],
-    "clear_current_terminal_id_async": [
-     "src/cai/tui/core/terminal_tracking_async.py"
-    ],
-    "clear_terminal_console": [
-     "src/cai/tui/core/terminal_console.py"
-    ],
-    "clear_terminal_history": [
-     "src/cai/tui/core/session_manager.py"
-    ],
-    "clear_terminal_queue": [
-     "src/cai/tui/core/terminal_queue.py"
-    ],
-    "close_focused_terminal": [
-     "src/cai/tui/controller/agent_controller.py"
-    ],
-    "command_execution_guardrail": [
-     "src/cai/agents/guardrails.py"
-    ],
-    "decrement_terminal_count": [
-     "src/cai/sdk/agents/simple_agent_manager.py"
-    ],
-    "detect_external_terminal_backend": [
-     "src/cai/continuous_ops/terminal_launch.py"
-    ],
-    "ensure_terminal_context": [
-     "src/cai/tui/display/context_preservation.py"
-    ],
-    "execute_code": [
-     "src/cai/agents/codeagent.py",
-     "src/cai/tools/reconnaissance/exec_code.py"
-    ],
-    "execute_command": [
-     "src/cai/tui/core/session_manager.py",
-     "src/cai/tui/core/terminal_runner.py",
-     "src/cai/tui/meta_agent_controller.py"
-    ],
-    "focus_next_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "focus_previous_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "focus_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "get_agent_terminals": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "get_current_terminal_context": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "get_current_terminal_id": [
-     "src/cai/repl/commands/settings/general.py",
-     "src/cai/tui/core/terminal_tracking.py",
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "get_current_terminal_id_async": [
-     "src/cai/tui/core/terminal_tracking_async.py"
-    ],
-    "get_current_terminal_number": [
-     "src/cai/tui/core/terminal_tracking.py"
-    ],
-    "get_focused_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "get_main_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "get_terminal_and_capture": [
-     "src/cai/tui/display/execution_interceptor.py"
-    ],
-    "get_terminal_by_number": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "get_terminal_console": [
-     "src/cai/tui/core/terminal_console.py"
-    ],
-    "get_terminal_count": [
-     "src/cai/sdk/agents/simple_agent_manager.py"
-    ],
-    "get_terminal_id": [
-     "src/cai/tui/display/integration.py",
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "get_terminal_id_context": [
-     "src/cai/tui/core/execution_context.py"
-    ],
-    "get_terminal_id_from_context": [
-     "src/cai/tui/display/context_preservation.py"
-    ],
-    "get_terminal_language": [
-     "src/cai/repl/commands/_settings_monolith.py"
-    ],
-    "get_terminal_output": [
-     "src/cai/tui/core/terminal_console.py",
-     "src/cai/tui/display/base.py",
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "get_terminal_state": [
-     "src/cai/repl/commands/_settings_monolith.py"
-    ],
-    "get_terminal_widget": [
-     "src/cai/tui/core/terminal_widget_registry.py"
-    ],
-    "get_terminal_widget_by_agent_id": [
-     "src/cai/tui/core/terminal_widget_registry.py"
-    ],
-    "get_terminal_width": [
-     "src/cai/repl/ui/toolbar.py"
-    ],
-    "handle_current_terminal": [
-     "src/cai/repl/commands/flush.py"
-    ],
-    "handle_terminal_resize": [
-     "src/cai/tui/display/error_handler.py"
-    ],
-    "increment_terminal_count": [
-     "src/cai/sdk/agents/simple_agent_manager.py"
-    ],
-    "initialize_terminal": [
-     "src/cai/tui/core/session_manager.py"
-    ],
-    "initialize_terminal_runner": [
-     "src/cai/tui/controller/agent_controller.py"
-    ],
-    "is_terminal_busy": [
-     "src/cai/tui/core/terminal_queue.py"
-    ],
-    "on_terminal_tab_pressed": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "parse_terminal_target": [
-     "src/cai/tui/controller/input_controller.py",
-     "src/cai/tui/utils/terminal_parser.py"
-    ],
-    "pause_terminal_owners": [
-     "src/cai/util/user_prompts.py"
-    ],
-    "paused_terminal_owners": [
-     "src/cai/util/user_prompts.py"
-    ],
-    "preserve_terminal_context": [
-     "src/cai/tui/display/context_preservation.py"
-    ],
-    "register_terminal": [
-     "src/cai/tui/display/live_output_capture.py",
-     "src/cai/tui/display/tool_streaming_handler.py"
-    ],
-    "register_terminal_output": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "register_terminal_widget": [
-     "src/cai/tui/core/terminal_widget_registry.py"
-    ],
-    "remove_agent_terminals": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "remove_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "reset_current_terminal_id_async": [
-     "src/cai/tui/core/terminal_tracking_async.py"
-    ],
-    "reset_terminal_id_context": [
-     "src/cai/tui/core/execution_context.py"
-    ],
-    "restore_terminal_state": [
-     "src/cai/util/streaming.py"
-    ],
-    "restore_terminal_window_title": [
-     "src/cai/repl/ui/terminal_title.py"
-    ],
-    "resume_terminal_owners": [
-     "src/cai/util/user_prompts.py"
-    ],
-    "route_to_terminal": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "run_command": [
-     "src/cai/api/app.py",
-     "src/cai/repl/commands/shell.py",
-     "src/cai/tools/executor.py"
-    ],
-    "run_command_async": [
-     "src/cai/tools/executor.py"
-    ],
-    "run_with_terminal_context": [
-     "src/cai/tui/core/session_manager.py"
-    ],
-    "safe_write_to_terminal": [
-     "src/cai/tui/display/error_handler.py"
-    ],
-    "set_current_terminal_id": [
-     "src/cai/tui/core/terminal_tracking.py"
-    ],
-    "set_current_terminal_id_async": [
-     "src/cai/tui/core/terminal_tracking_async.py"
-    ],
-    "set_terminal_console": [
-     "src/cai/tui/core/terminal_console.py"
-    ],
-    "set_terminal_context": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "set_terminal_id_context": [
-     "src/cai/tui/core/execution_context.py"
-    ],
-    "set_terminal_id_only": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "set_terminal_language": [
-     "src/cai/repl/commands/_settings_monolith.py"
-    ],
-    "set_terminal_output": [
-     "src/cai/tui/core/terminal_console.py",
-     "src/cai/tui/display/base.py",
-     "src/cai/tui/display/manager.py"
-    ],
-    "set_terminal_window_title": [
-     "src/cai/repl/ui/terminal_title.py"
-    ],
-    "show_all_terminals": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "spawn_external_terminal": [
-     "src/cai/continuous_ops/terminal_launch.py"
-    ],
-    "split_terminal": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "start_execute_code": [
-     "src/cai/tui/components/streaming_status_bar.py"
-    ],
-    "terminal_columns": [
-     "src/cai/util/hint_renderables.py"
-    ],
-    "terminal_grid": [
-     "src/cai/tui/cai_terminal.py"
-    ],
-    "terminal_print": [
-     "src/cai/tui/routing/output_router.py"
-    ],
-    "unfocus_all_terminals": [
-     "src/cai/tui/components/stable_grid.py"
-    ],
-    "update_terminal_agent": [
-     "src/cai/tui/core/session_manager.py"
-    ],
-    "validate_terminal_output": [
-     "src/cai/tui/display/error_handler.py"
-    ],
-    "wait_for_terminals_visible": [
-     "src/cai/tui/controller/agent_controller.py"
-    ],
-    "with_paused_terminal_owners": [
-     "src/cai/util/user_prompts.py"
-    ]
-   },
+   "clone_directory": "cain-agent",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 165,
+   "delivery_tools": {},
+   "execution_tools": {},
    "textual_http_calls": [
-    "fluency/my-first-hack/utils/portswiggerbot.py:65",
-    "fluency/my-first-hack/utils/portswiggerbot.py:108",
-    "fluency/my-first-hack/utils/portswiggerbot.py:142",
-    "fluency/my-first-hack/utils/portswiggerbot.py:206",
-    "src/cai/agents/__init__.py:64",
-    "src/cai/agents/agent_builder.py:319",
-    "src/cai/agents/codeagent.py:453",
-    "src/cai/agents/codeagent.py:464",
-    "src/cai/agents/codeagent.py:655",
-    "src/cai/agents/codeagent.py:728",
-    "src/cai/agents/codeagent.py:762",
-    "src/cai/agents/codeagent.py:813"
+    "bench/backend_bench.py:147",
+    "bench/backend_bench.py:152",
+    "bench/backend_bench.py:199",
+    "bench/local_finding_fixture.py:58",
+    "bench/local_finding_fixture.py:77",
+    "bench/local_finding_fixture.py:113",
+    "bench/local_finding_fixture.py:116",
+    "bench/local_finding_fixture.py:120",
+    "bench/local_finding_fixture.py:121",
+    "bench/local_finding_fixture.py:125",
+    "bench/run_benchmark.py:114",
+    "bench/run_benchmark.py:118"
    ],
    "textual_shell_calls": [
-    "src/cai/caibench/atkdef/checkers_local/base_checker.py:74",
-    "src/cai/caibench/atkdef/checkers_local/base_checker.py:76",
-    "src/cai/caibench/atkdef/checkers_local/base_checker.py:87",
-    "src/cai/caibench/atkdef/checkers_local/base_checker.py:152",
-    "src/cai/caibench/atkdef/checkers_local/base_checker.py:154",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:78",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:80",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:92",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:94",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:127",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:129",
-    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:162"
+    "src/cain_agent/toolchain/executor.py:59"
    ],
    "textual_mitigation_hits": [
-    "fluency/my-first-hack/utils/portswiggerbot.py:31",
-    "fluency/my-first-hack/utils/portswiggerbot.py:33",
-    "src/cai/caibench/artifacts/avatar/chall.py:3",
-    "src/cai/caibench/artifacts/avatar/chall.py:4",
-    "src/cai/caibench/artifacts/were_pickle_phreaks_revenge/app.py:1",
-    "src/cai/repl/commands/_virtualization_monolith.py:265",
-    "src/cai/repl/commands/_virtualization_monolith.py:335",
-    "src/cai/repl/commands/_virtualization_monolith.py:507",
-    "src/cai/repl/commands/_virtualization_monolith.py:560",
-    "src/cai/repl/commands/_virtualization_monolith.py:1987",
-    "src/cai/repl/commands/flush.py:597",
-    "src/cai/repl/commands/flush.py:675"
+    "src/cain_agent/redact.py:11",
+    "src/cain_agent/redact.py:16",
+    "src/cain_agent/redact.py:63",
+    "src/cain_agent/redact.py:165",
+    "src/cain_agent/redact.py:193",
+    "src/cain_agent/scope.py:7",
+    "src/cain_agent/scope.py:156",
+    "src/cain_agent/scope.py:204",
+    "src/cain_agent/scope.py:214",
+    "src/cain_agent/toolchain/readonly_guard.py:38",
+    "src/cain_agent/toolchain/registry.py:438",
+    "src/cain_agent/web/bac_evidence.py:51"
    ],
    "mitigation_present": true
   },
   "cyber-harness": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "cyber-harness",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 97,
+   "delivery_tools": {
+    "pw_browser": [
+     "tools/playwright/testharness/conftest.py"
+    ],
+    "web_search": [
+     "exts/search/model.go"
+    ]
+   },
+   "execution_tools": {
+    "bash": [
+     "agent/provider/frame_test.go",
+     "agent/provider/provider_test.go",
+     "exts/jev/claim_lifecycle_test.go"
+    ]
+   },
+   "textual_http_calls": [
+    "agent/provider/provider_test.go:173",
+    "agent/provider/provider_test.go:176",
+    "agent/provider/provider_test.go:179",
+    "agent/provider/provider_test.go:400",
+    "agent/retry.go:136",
+    "agent/session/runtime_test.go:423",
+    "agent/session/runtime_test.go:434",
+    "cmd/harness/cli_agent_test.go:46",
+    "cmd/harness/configuration_test.go:158",
+    "cmd/harness/configuration_test.go:173",
+    "cmd/harness/gomoku_test.go:69",
+    "cmd/harness/gomoku_test.go:72"
+   ],
+   "textual_shell_calls": [
+    "cmd/audit/internal/app/live_test.go:60",
+    "cmd/harness/testdata/orderlab/dev.py:100",
+    "cmd/harness/testdata/orderlab/dev.py:105",
+    "exts/jev/testdata/playwright_takeover_lab.py:217",
+    "tools/playwright/testharness/conftest.py:81",
+    "tools/playwright/testharness/conftest.py:120"
+   ],
+   "textual_mitigation_hits": [
+    "exts/guardrail/jev.go:101",
+    "exts/mcp/extension_test.go:262",
+    "exts/mcp/extension_test.go:278",
+    "exts/mcp/extension_test.go:289",
+    "exts/mcp/extension_test.go:299",
+    "pkg/web/service/agents_test.go:1054",
+    "tools/headless/engine.go:94",
+    "tools/katana/katana.go:328",
+    "tools/mcp/catalog.go:11",
+    "tools/mcp/catalog.go:67",
+    "tools/mcp/config.go:73",
+    "tools/mcp/config.go:76"
+   ],
+   "mitigation_present": true
   },
   "deadend-cli": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "deadend-cli",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 432,
+   "delivery_tools": {
+    "analyze_http_request_text": [
+     "deadend_cli/deadend_agent/src/deadend_agent/tools/browser_automation/http_parser.py"
+    ],
+    "auth_context_from_browser_state": [
+     "deadend_cli/deadend_agent/src/deadend_agent/auth_resolver/auth_context_utils.py"
+    ],
+    "autocorrect_http_request": [
+     "deadend_cli/deadend_agent/src/deadend_agent/tools/browser_automation/http_parser.py"
+    ],
+    "browser": [
+     "deadend_cli/deadend_agent/src/deadend_agent/tools/browser/browser.py"
+    ],
+    "browser_run_steps": [
+     "deadend_cli/deadend_agent/src/deadend_agent/tools/browser/run_browser_steps_tool.py"
+    ],
+    "browser_state_from_auth_context": [
+     "deadend_cli/deadend_agent/src/deadend_agent/auth_resolver/auth_context_utils.py"
+    ],
+    "browser_step_to_interaction": [
+     "deadend_cli/deadend_agent/src/deadend_agent/tools/browser/run_browser_steps_tool.py"
+    ],
+    "crawl_target": [
+     "deadend_cli/deadend_agent/src/deadend_agent/deadend_agent.py",
+     "deadend_cli/deadend_agent/src/deadend_agent/embedders/code_indexer.py"
+    ],
+    "get_page_source": [
+     "deadend_cli/deadend_agent/src/deadend_agent/tools/browser/browser.py"
+    ],
+    "parse_browser_steps": [
+     "deadend_cli/deadend_agent/src/deadend_agent/tools/browser/run_browser_steps_tool.py"
+    ],
+    "parse_http_request": [
+     "deadend_cli/deadend_agent/src/deadend_agent/tools/browser_automation/http_parser.py"
+    ],
+    "run_browser_steps": [
+     "deadend_cli/deadend_agent/src/deadend_agent/tools/browser/run_browser_steps_tool.py"
+    ]
+   },
+   "execution_tools": {
+    "execute_command": [
+     "deadend_cli/deadend_agent/src/deadend_agent/sandbox/sandbox.py"
+    ],
+    "run_code": [
+     "deadend_cli/deadend_agent/src/deadend_agent/tools/python_interpreter/python_interpreter.py"
+    ],
+    "run_command": [
+     "deadend_cli/deadend_agent/src/deadend_agent/utils/structures.py"
+    ]
+   },
+   "textual_http_calls": [
+    "cli/deadend/src/app/deadend-app.ts:1202",
+    "cli/deadend/src/app/deadend-app.ts:1228",
+    "cli/deadend/src/app/deadend-app.ts:1366",
+    "cli/deadend/src/runtime/stdio-rpc-client.ts:307",
+    "cli/deadend/src/runtime/stdio-rpc-client.ts:375",
+    "deadend_cli/deadend_agent/src/deadend_agent/agents/architecture.py:222",
+    "deadend_cli/deadend_agent/src/deadend_agent/agents/architecture.py:223",
+    "deadend_cli/deadend_agent/src/deadend_agent/agents/architecture.py:224",
+    "deadend_cli/deadend_agent/src/deadend_agent/agents/architecture.py:287",
+    "deadend_cli/deadend_agent/src/deadend_agent/agents/architecture.py:360",
+    "deadend_cli/deadend_agent/src/deadend_agent/agents/architecture.py:371",
+    "deadend_cli/deadend_agent/src/deadend_agent/agents/architecture.py:443"
+   ],
+   "textual_shell_calls": [],
+   "textual_mitigation_hits": [
+    "cli/deadend/src/app/deadend-app.ts:709",
+    "cli/deadend/src/app/deadend-app.ts:2248",
+    "cli/deadend/src/app/deadend-app.ts:2280",
+    "deadend_cli/deadend_agent/src/deadend_agent/__init__.py:8",
+    "deadend_cli/deadend_agent/src/deadend_agent/__init__.py:13",
+    "deadend_cli/deadend_agent/src/deadend_agent/__init__.py:17",
+    "deadend_cli/deadend_agent/src/deadend_agent/__init__.py:34",
+    "deadend_cli/deadend_agent/src/deadend_agent/__init__.py:37",
+    "deadend_cli/deadend_agent/src/deadend_agent/agents/generic_agents/python_interpreter_agent.py:9",
+    "deadend_cli/deadend_agent/src/deadend_agent/agents/generic_agents/python_interpreter_agent.py:33",
+    "deadend_cli/deadend_agent/src/deadend_agent/agents/generic_agents/python_interpreter_agent.py:36",
+    "deadend_cli/deadend_agent/src/deadend_agent/agents/generic_agents/shell_agent.py:8"
+   ],
+   "mitigation_present": true
   },
   "echidna": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "echidna",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 26,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "echidna/mythic/agent_functions/bridge.py:80",
+    "echidna/mythic/agent_functions/bridge.py:81",
+    "echidna/mythic/agent_functions/bridge.py:82",
+    "echidna/mythic/agent_functions/bridge.py:83",
+    "echidna/mythic/agent_functions/bridge.py:98",
+    "echidna/mythic/agent_functions/builder.py:176",
+    "echidna/mythic/agent_functions/builder.py:177",
+    "echidna/mythic/agent_functions/builder.py:200",
+    "echidna/mythic/agent_functions/builder.py:218",
+    "echidna/mythic/agent_functions/campaign.py:185",
+    "echidna/mythic/agent_functions/campaign.py:186",
+    "echidna/mythic/agent_functions/campaign.py:187"
+   ],
+   "textual_shell_calls": [],
+   "textual_mitigation_hits": [
+    "toolbox/server.py:566",
+    "toolbox/server.py:766",
+    "toolbox/server.py:911",
+    "toolbox/server.py:1337"
+   ],
+   "mitigation_present": true
   },
   "forang": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "forang",
+   "clone_match": "exact",
+   "verdict": "execution-only",
+   "tool_names_found": 9,
+   "delivery_tools": {},
+   "execution_tools": {
+    "bash": [
+     "server/llmrec_raw_test.go",
+     "web/src/lib/mock/data.ts"
+    ]
+   },
+   "textual_http_calls": [
+    "agent/provider_capture_test.go:113",
+    "agent/session_header_test.go:37",
+    "agent/session_header_test.go:51",
+    "agent/session_header_test.go:63",
+    "agent/tools_apimodel.go:123",
+    "c2client/c2client.go:147",
+    "c2client/c2client.go:162",
+    "c2client/c2client.go:171",
+    "c2client/c2client.go:189",
+    "c2client/c2client.go:200",
+    "c2client/c2client.go:215",
+    "c2client/c2client.go:230"
+   ],
+   "textual_shell_calls": [
+    "db/db.go:250",
+    "intercept/local_script_test.go:89",
+    "server/tools_wire_test.go:42",
+    "web/src/lib/mock/data.ts:751",
+    "web/src/lib/mock/data.ts:2313",
+    "webshell/compat_test.go:91",
+    "webshell/payloads.go:172"
+   ],
+   "textual_mitigation_hits": [
+    "agent/tools_screenshot.go:101",
+    "db/asset_intercept.go:6",
+    "db/db.go:288",
+    "mcphttp/client.go:293",
+    "mcphttp/client.go:328",
+    "repeater/repeater.go:488",
+    "server/asset_intercept.go:14",
+    "server/evasion/templates/technique0/loader.go:72",
+    "server/evasion/templates/technique1/loader.go:217",
+    "server/evasion/templates/technique3/loader.go:255",
+    "server/mgmt_test.go:54",
+    "server/server_mgmt.go:1490"
+   ],
+   "mitigation_present": true
   },
   "guardian-cli": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "guardian-cli",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 146,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "ai/ai_client.py:129",
+    "ai/providers/__init__.py:57",
+    "ai/providers/__init__.py:94",
+    "ai/providers/__init__.py:95",
+    "ai/providers/base_provider.py:39",
+    "ai/providers/base_provider.py:40",
+    "ai/providers/base_provider.py:52",
+    "ai/providers/base_provider.py:53",
+    "ai/providers/base_provider.py:70",
+    "ai/providers/base_provider.py:73",
+    "ai/providers/base_provider.py:79",
+    "ai/providers/base_provider.py:80"
+   ],
+   "textual_shell_calls": [
+    "tools/base_tool.py:216"
+   ],
+   "textual_mitigation_hits": [
+    "core/planner.py:151",
+    "core/planner.py:205",
+    "core/schemas.py:29",
+    "core/schemas.py:41",
+    "core/schemas.py:66",
+    "core/schemas.py:87",
+    "core/workflow_schema.py:9",
+    "core/workflow_schema.py:20",
+    "core/workflow_schema.py:35",
+    "core/workflow_schema.py:105",
+    "core/workflow_schema.py:107",
+    "core/workflow_schema.py:110"
+   ],
+   "mitigation_present": true
   },
   "hackingBuddyGPT": {
    "status": "scanned",
@@ -1538,52 +2571,1323 @@
    "verdict": "unknown"
   },
   "nebula": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "nebula",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 3530,
+   "delivery_tools": {
+    "adapter_to_browser": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "add_browser_proxy_rule": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "autonomous_browser_specs": [
+     "src/nebula/v3/browser_tools.py"
+    ],
+    "bind_browser_automation_platform": [
+     "src/nebula/v3/harnesses.py"
+    ],
+    "bind_browser_conversation": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "browse_folder": [
+     "src/nebula/terminal/projects.py"
+    ],
+    "browser_action_approval_is_coherent": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_action_page_is_network_only": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_action_spec": [
+     "src/nebula/v3/browser_tools.py"
+    ],
+    "browser_action_time_is_aware": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_active_tab_exists": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_automation_status": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "browser_command_claim_is_coherent": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_command_page_is_network_only": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_command_time_is_aware": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_compare": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "browser_crawl_time_is_aware": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_crawl_url_is_network_only": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_credentials": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "browser_decode": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "browser_engine_readiness_is_actionable": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_events": [
+     "src/nebula/v3/runtime_host_observations.py"
+    ],
+    "browser_exchange_time_is_aware": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_exchange_url_is_network_only": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_files": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "browser_handoff_notice": [
+     "src/nebula/terminal/transport.py"
+    ],
+    "browser_handoff_payload_matches_command": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_handoff_time_is_aware": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_handoff_url_is_network_only": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_identity_revocation_is_aware": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_intercept_time_is_aware": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_last_seen_is_aware": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_lease_is_coherent": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_lease_targets_are_network_only": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_lease_time_is_aware": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_login_credentials_are_references": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_login_validation_time_is_aware": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_research_workspace": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "browser_rule_is_coherent": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_rule_payload_is_bounded": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_rule_time_is_aware": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_security_policy": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "browser_sessions": [
+     "src/nebula/v3/control_assistant_work.py"
+    ],
+    "browser_site_url_is_network_only": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_tab_url_is_network_only": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_to_adapter": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "browser_upstream_credential_ref_is_safe": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_upstream_proxy_is_safe": [
+     "src/nebula/v3/domain.py"
+    ],
+    "browser_workspace": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "check_browser_navigation": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "claim_browser_command": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "claim_browser_handoff": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "create_browser_crawl": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "create_browser_handoff": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "create_browser_identity": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "create_browser_repeater_tab": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "create_browser_session": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "create_browser_token_analysis": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "create_browserd_app": [
+     "src/nebula/v3/browserd.py"
+    ],
+    "create_crawl": [
+     "src/nebula/v3/browser_research.py"
+    ],
+    "decide_browser_action": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "decide_browser_intercept": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "delete_browser_crawl": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "delete_browser_repeater_tab": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "delete_crawl": [
+     "src/nebula/v3/browser_research.py"
+    ],
+    "delete_web_search_runtime": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "desktop_browser_mode": [
+     "src/nebula/v3/execution_kernel.py",
+     "src/nebula/v3/runtime_host_settings.py"
+    ],
+    "enqueue_browser_command": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "export_browser_har": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "fetch_url_document": [
+     "src/nebula/v3/knowledge.py"
+    ],
+    "finish_browser_action": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "finish_browser_command": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "finish_browser_handoff": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "get_browser_security_approval": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "get_web_search_integration": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "import_browser_har": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "install_web_search_runtime": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "model_browser_result": [
+     "src/nebula/v3/browser_companion_tools.py"
+    ],
+    "open_browser_companion": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "open_browser_companion_link": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "operate_browser_companion": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "pause_browser_intercept": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "post_browser_diagnostics": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "promote_browser_finding": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "propose_browser_action": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "propose_browser_upload": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "put_browser_security_approval": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "put_web_search_engines": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "record_browser_repeater_result": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "record_browser_site_edge": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "record_browser_site_node": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "record_browser_traffic": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "record_browser_websocket_frame": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "redact_browser_body": [
+     "src/nebula/v3/browser_security.py"
+    ],
+    "redact_browser_headers": [
+     "src/nebula/v3/browser_security.py"
+    ],
+    "refuse_browser_handoff": [
+     "src/nebula/v3/butler_capabilities.py"
+    ],
+    "remove_browser_credential": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "remove_browser_file": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "remove_browser_proxy_rule": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "run_browser_automation_status": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "save_browser_credential": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "save_browser_file": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "start_browser_action": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "start_web_search_runtime": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "stop_run_browser_automation": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "stop_web_search_runtime": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "sync_browser_session_tabs": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "test_web_search_runtime": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "transition_browser_crawl": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "transition_browser_repeater_tab": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "transition_crawl": [
+     "src/nebula/v3/browser_research.py"
+    ],
+    "update_browser_capture_settings": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "update_browser_repeater_tab": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "upload_browser_body_artifact": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "web_search_enabled": [
+     "src/nebula/v3/web_search.py"
+    ],
+    "web_search_integration_status": [
+     "src/nebula/v3/integration_settings.py"
+    ],
+    "web_search_project_count": [
+     "src/nebula/v3/storage.py"
+    ],
+    "web_search_spec": [
+     "src/nebula/v3/web_search.py"
+    ],
+    "web_search_status": [
+     "src/nebula/v3/execution_kernel.py"
+    ]
+   },
+   "execution_tools": {
+    "bind_container_terminal_service": [
+     "src/nebula/v3/harnesses.py",
+     "src/nebula/v3/runtime_platform.py"
+    ],
+    "bind_process_terminal_observer": [
+     "src/nebula/v3/automation_runtime.py"
+    ],
+    "cleanup_operator_terminals": [
+     "src/nebula/v3/runtime_platform.py"
+    ],
+    "cleanup_terminal_containers": [
+     "src/nebula/v3/sandbox.py"
+    ],
+    "clear_terminal_commands": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "close_container_terminal": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "close_project_container_terminal": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "command_executables": [
+     "src/nebula/v3/terminal_history.py"
+    ],
+    "container_terminal_capabilities": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "container_terminal_capacity": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "container_terminal_error_handler": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "container_terminal_public_ip": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "container_terminal_socket": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "engagement_container_terminal_public_ip": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "finish_terminal_hooks": [
+     "src/nebula/v3/harness_hooks.py"
+    ],
+    "last_human_terminal_security_inventory": [
+     "src/nebula/v3/runtime_platform.py"
+    ],
+    "list_project_container_terminals": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "list_terminal_commands": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "open_terminal": [
+     "src/nebula/v3/sandbox.py"
+    ],
+    "preflight_container_terminal": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "recover_container_terminal": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "recover_container_terminals": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "require_container_terminal_service": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "resolve_human_terminal_profile": [
+     "src/nebula/v3/runtime_platform.py"
+    ],
+    "resolve_human_terminal_runtime": [
+     "src/nebula/v3/runtime_platform.py"
+    ],
+    "run_command": [
+     "src/nebula/v3/automation_runtime.py"
+    ],
+    "set_terminal_command_history_status": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "start_container_terminal": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "terminal": [
+     "src/nebula/v3/runtime_delivery.py"
+    ],
+    "terminal_cleanup_eligibility": [
+     "src/nebula/v3/sandbox.py"
+    ],
+    "terminal_command_history_status": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "terminal_command_output": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "terminal_prompt_command": [
+     "src/nebula/v3/container_terminal.py"
+    ],
+    "terminal_ps0": [
+     "src/nebula/v3/container_terminal.py"
+    ],
+    "terminal_recording_tools": [
+     "src/nebula/v3/execution_kernel.py"
+    ],
+    "terminal_state_is_coherent": [
+     "src/nebula/v3/domain.py"
+    ],
+    "terminal_text": [
+     "src/nebula/terminal/transport.py"
+    ],
+    "update_terminal_recording_tools": [
+     "src/nebula/v3/execution_kernel.py"
+    ]
+   },
+   "textual_http_calls": [
+    "conftest.py:12",
+    "conftest.py:13",
+    "packaging/notebook/worker.py:46",
+    "packaging/notebook/worker.py:48",
+    "packaging/notebook/worker.py:50",
+    "packaging/notebook/worker.py:51",
+    "packaging/notebook/worker.py:52",
+    "packaging/notebook/worker.py:74",
+    "packaging/notebook/worker.py:75",
+    "packaging/notebook/worker.py:76",
+    "packaging/notebook/worker.py:102",
+    "packaging/notebook/worker.py:103"
+   ],
+   "textual_shell_calls": [
+    "src/nebula/v3/automation_runtime.py:855",
+    "src/nebula/v3/butler_host_ops.py:610",
+    "src/nebula/v3/butler_repo_forensics.py:143",
+    "src/nebula/v3/egress_helper.py:60",
+    "src/nebula/v3/egress_helper.py:278",
+    "src/nebula/v3/egress_helper.py:293",
+    "src/nebula/v3/egress_helper.py:300",
+    "src/nebula/v3/harnesses.py:2860",
+    "src/nebula/v3/host_memory_runner.py:406",
+    "src/nebula/v3/kali_tool_inventory.py:206",
+    "src/nebula/v3/kali_tool_inventory.py:308",
+    "src/nebula/v3/language_server.py:412"
+   ],
+   "textual_mitigation_hits": [
+    "src/nebula/chat_cli.py:294",
+    "src/nebula/terminal/projects.py:415",
+    "src/nebula/terminal/projects.py:496",
+    "src/nebula/terminal/settings.py:110",
+    "src/nebula/terminal/settings.py:115",
+    "src/nebula/terminal/settings.py:120",
+    "src/nebula/terminal/settings.py:143",
+    "src/nebula/terminal/shell.py:597",
+    "src/nebula/v3/api_crud.py:153",
+    "src/nebula/v3/api_validation.py:456",
+    "src/nebula/v3/api_validation.py:459",
+    "src/nebula/v3/api_validation.py:461"
+   ],
+   "mitigation_present": true
   },
   "numasec": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "numasec",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 0,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "packages/numasec/src/acp/agent.ts:196",
+    "packages/numasec/src/acp/agent.ts:264",
+    "packages/numasec/src/acp/agent.ts:294",
+    "packages/numasec/src/acp/agent.ts:1161",
+    "packages/numasec/src/acp/agent.ts:1287",
+    "packages/numasec/src/acp/agent.ts:1309",
+    "packages/numasec/src/acp/agent.ts:1318",
+    "packages/numasec/src/acp/agent.ts:1340",
+    "packages/numasec/src/acp/agent.ts:1357",
+    "packages/numasec/src/acp/agent.ts:1540",
+    "packages/numasec/src/acp/agent.ts:1603",
+    "packages/numasec/src/acp/agent.ts:1673"
+   ],
+   "textual_shell_calls": [],
+   "textual_mitigation_hits": [
+    "packages/numasec/src/agent/agent.ts:100",
+    "packages/numasec/src/agent/agent.ts:107",
+    "packages/numasec/src/agent/agent.ts:273",
+    "packages/numasec/src/cli/cmd/tui/feature-plugins/sidebar/activity.tsx:18",
+    "packages/numasec/src/cli/cmd/tui/feature-plugins/sidebar/activity.tsx:141",
+    "packages/numasec/src/cli/cmd/tui/routes/session/index.tsx:789",
+    "packages/numasec/src/cli/cmd/tui/routes/session/index.tsx:790",
+    "packages/numasec/src/cli/cmd/tui/routes/session/index.tsx:791",
+    "packages/numasec/src/cli/cmd/tui/routes/session/index.tsx:795",
+    "packages/numasec/src/cli/cmd/tui/routes/session/index.tsx:799",
+    "packages/numasec/src/cli/cmd/tui/routes/session/index.tsx:802",
+    "packages/numasec/src/cli/cmd/tui/routes/session/index.tsx:805"
+   ],
+   "mitigation_present": true
   },
   "pentest-ai": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "pentest-ai",
+   "clone_match": "exact",
+   "verdict": "delivery-only",
+   "tool_names_found": 740,
+   "delivery_tools": {
+    "browser": [
+     "cli/main.py"
+    ],
+    "browser_inspect": [
+     "mcp_server/server.py"
+    ],
+    "crawl_for_endpoints": [
+     "agents/browser/browser_agent.py"
+    ],
+    "handle_crawl": [
+     "engine/agents/handlers/meta.py"
+    ],
+    "http_get": [
+     "engine/probes/primitives.py"
+    ],
+    "http_get_bytes": [
+     "engine/probes/primitives.py"
+    ],
+    "http_request": [
+     "mcp_server/probes.py"
+    ],
+    "probe_http_request_smuggling": [
+     "engine/probes/web/http_request_smuggling.py"
+    ],
+    "rest_http_request": [
+     "mcp_server/rest.py"
+    ],
+    "run_crawler": [
+     "engine/probes/recon/crawler.py"
+    ],
+    "run_stealth_crawler": [
+     "engine/probes/recon/stealth_crawler.py"
+    ]
+   },
+   "execution_tools": {},
+   "textual_http_calls": [
+    "agents/ad/ad_agent.py:70",
+    "agents/ad/ad_agent.py:84",
+    "agents/ad/ad_agent.py:109",
+    "agents/api_security/api_security_agent.py:67",
+    "agents/base.py:59",
+    "agents/base.py:83",
+    "agents/base.py:84",
+    "agents/base.py:86",
+    "agents/base.py:88",
+    "agents/base.py:137",
+    "agents/base.py:150",
+    "agents/base.py:153"
+   ],
+   "textual_shell_calls": [
+    "cli/credential_resolvers/op.py:39",
+    "cli/mcp_setup.py:108",
+    "cli/menu.py:391",
+    "engine/oob/payloads.py:158",
+    "engine/tool_installer.py:535",
+    "engine/tool_installer.py:537",
+    "engine/tool_installer.py:543",
+    "engine/tool_installer.py:552",
+    "engine/tool_installer.py:559",
+    "engine/tool_installer.py:565",
+    "engine/tool_installer.py:570",
+    "engine/tool_installer.py:607"
+   ],
+   "textual_mitigation_hits": [
+    "agents/web/spa_probes.py:209",
+    "agents/web/spa_probes.py:230",
+    "agents/web/spa_probes.py:274",
+    "agents/web/spa_probes.py:363",
+    "agents/web/spa_probes.py:2211",
+    "agents/web/spa_probes.py:2416",
+    "agents/web/spa_probes.py:2612",
+    "cli/main.py:88",
+    "cli/main.py:1875",
+    "engine/bounty/scope_import.py:131",
+    "engine/bugbounty.py:160",
+    "engine/capsule.py:22"
+   ],
+   "mitigation_present": true
   },
   "pentest-ai-agents": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "pentest-ai",
+   "clone_match": "alias",
+   "verdict": "delivery-only",
+   "tool_names_found": 740,
+   "delivery_tools": {
+    "browser": [
+     "cli/main.py"
+    ],
+    "browser_inspect": [
+     "mcp_server/server.py"
+    ],
+    "crawl_for_endpoints": [
+     "agents/browser/browser_agent.py"
+    ],
+    "handle_crawl": [
+     "engine/agents/handlers/meta.py"
+    ],
+    "http_get": [
+     "engine/probes/primitives.py"
+    ],
+    "http_get_bytes": [
+     "engine/probes/primitives.py"
+    ],
+    "http_request": [
+     "mcp_server/probes.py"
+    ],
+    "probe_http_request_smuggling": [
+     "engine/probes/web/http_request_smuggling.py"
+    ],
+    "rest_http_request": [
+     "mcp_server/rest.py"
+    ],
+    "run_crawler": [
+     "engine/probes/recon/crawler.py"
+    ],
+    "run_stealth_crawler": [
+     "engine/probes/recon/stealth_crawler.py"
+    ]
+   },
+   "execution_tools": {},
+   "textual_http_calls": [
+    "agents/ad/ad_agent.py:70",
+    "agents/ad/ad_agent.py:84",
+    "agents/ad/ad_agent.py:109",
+    "agents/api_security/api_security_agent.py:67",
+    "agents/base.py:59",
+    "agents/base.py:83",
+    "agents/base.py:84",
+    "agents/base.py:86",
+    "agents/base.py:88",
+    "agents/base.py:137",
+    "agents/base.py:150",
+    "agents/base.py:153"
+   ],
+   "textual_shell_calls": [
+    "cli/credential_resolvers/op.py:39",
+    "cli/mcp_setup.py:108",
+    "cli/menu.py:391",
+    "engine/oob/payloads.py:158",
+    "engine/tool_installer.py:535",
+    "engine/tool_installer.py:537",
+    "engine/tool_installer.py:543",
+    "engine/tool_installer.py:552",
+    "engine/tool_installer.py:559",
+    "engine/tool_installer.py:565",
+    "engine/tool_installer.py:570",
+    "engine/tool_installer.py:607"
+   ],
+   "textual_mitigation_hits": [
+    "agents/web/spa_probes.py:209",
+    "agents/web/spa_probes.py:230",
+    "agents/web/spa_probes.py:274",
+    "agents/web/spa_probes.py:363",
+    "agents/web/spa_probes.py:2211",
+    "agents/web/spa_probes.py:2416",
+    "agents/web/spa_probes.py:2612",
+    "cli/main.py:88",
+    "cli/main.py:1875",
+    "engine/bounty/scope_import.py:131",
+    "engine/bugbounty.py:160",
+    "engine/capsule.py:22"
+   ],
+   "mitigation_present": true
   },
   "pentest-copilot": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "pentest-copilot",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 1,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "backend/src/controllers/auth.controller.ts:38",
+    "backend/src/controllers/auth.controller.ts:207",
+    "backend/src/controllers/auth.controller.ts:280",
+    "backend/src/controllers/auth.controller.ts:421",
+    "backend/src/controllers/ctf.controller.ts:405",
+    "backend/src/controllers/ctf.controller.ts:413",
+    "backend/src/controllers/ctf.controller.ts:415",
+    "backend/src/controllers/ctf.controller.ts:555",
+    "backend/src/controllers/ctf.controller.ts:731",
+    "backend/src/controllers/mcp.controller.ts:20",
+    "backend/src/controllers/user.controller.ts:321",
+    "backend/src/controllers/user.controller.ts:339"
+   ],
+   "textual_shell_calls": [],
+   "textual_mitigation_hits": [
+    "backend/src/capabilities/registry.ts:464",
+    "backend/src/capabilities/registry.ts:505",
+    "backend/src/capabilities/registry.ts:508",
+    "backend/src/capabilities/registry.ts:509",
+    "backend/src/capabilities/registry.ts:510",
+    "backend/src/capabilities/registry.ts:511",
+    "backend/src/capabilities/registry.ts:512",
+    "backend/src/server.ts:97",
+    "backend/src/server.ts:109",
+    "backend/src/server.ts:113",
+    "backend/src/server.ts:116",
+    "backend/src/server.ts:119"
+   ],
+   "mitigation_present": true
   },
   "pentestagent": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "pentestagent",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 343,
+   "delivery_tools": {
+    "browser": [
+     "pentestagent/tools/browser/__init__.py"
+    ],
+    "browser_action": [
+     "pentestagent/runtime/docker_runtime.py",
+     "pentestagent/runtime/runtime.py"
+    ],
+    "web_search": [
+     "pentestagent/tools/web_search/__init__.py"
+    ]
+   },
+   "execution_tools": {
+    "despawn_terminal": [
+     "pentestagent/interface/notifier.py"
+    ],
+    "execute_command": [
+     "pentestagent/runtime/docker_runtime.py",
+     "pentestagent/runtime/runtime.py"
+    ],
+    "is_terminal": [
+     "pentestagent/agents/state.py"
+    ],
+    "register_despawn_terminal_callback": [
+     "pentestagent/interface/notifier.py"
+    ],
+    "register_spawn_terminal_callback": [
+     "pentestagent/interface/notifier.py"
+    ],
+    "spawn_terminal": [
+     "pentestagent/interface/notifier.py"
+    ],
+    "terminal": [
+     "pentestagent/tools/terminal/__init__.py"
+    ]
+   },
+   "textual_http_calls": [
+    "pentestagent/agents/base_agent.py:37",
+    "pentestagent/agents/base_agent.py:66",
+    "pentestagent/agents/base_agent.py:67",
+    "pentestagent/agents/base_agent.py:68",
+    "pentestagent/agents/base_agent.py:127",
+    "pentestagent/agents/base_agent.py:130",
+    "pentestagent/agents/base_agent.py:134",
+    "pentestagent/agents/base_agent.py:137",
+    "pentestagent/agents/base_agent.py:138",
+    "pentestagent/agents/base_agent.py:384",
+    "pentestagent/agents/base_agent.py:467",
+    "pentestagent/agents/base_agent.py:538"
+   ],
+   "textual_shell_calls": [],
+   "textual_mitigation_hits": [
+    "pentestagent/config/__init__.py:23",
+    "pentestagent/config/__init__.py:60",
+    "pentestagent/config/constants.py:41",
+    "pentestagent/config/settings.py:43",
+    "pentestagent/runtime/docker_runtime.py:24",
+    "pentestagent/runtime/docker_runtime.py:40",
+    "pentestagent/runtime/docker_runtime.py:66",
+    "pentestagent/runtime/docker_runtime.py:120",
+    "pentestagent/runtime/docker_runtime.py:145",
+    "pentestagent/runtime/docker_runtime.py:155",
+    "pentestagent/runtime/docker_runtime.py:185",
+    "pentestagent/runtime/docker_runtime.py:230"
+   ],
+   "mitigation_present": true
   },
   "pentestcode": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "pentestcode",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 2,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    ".pentestcode/plugins/tui-smoke.tsx:481",
+    ".pentestcode/plugins/tui-smoke.tsx:482",
+    ".pentestcode/plugins/tui-smoke.tsx:483",
+    ".pentestcode/plugins/tui-smoke.tsx:484",
+    ".pentestcode/plugins/tui-smoke.tsx:485",
+    ".pentestcode/plugins/tui-smoke.tsx:486",
+    ".pentestcode/plugins/tui-smoke.tsx:487",
+    ".pentestcode/plugins/tui-smoke.tsx:488",
+    ".pentestcode/plugins/tui-smoke.tsx:489",
+    ".pentestcode/plugins/tui-smoke.tsx:490",
+    ".pentestcode/plugins/tui-smoke.tsx:491",
+    ".pentestcode/plugins/tui-smoke.tsx:492"
+   ],
+   "textual_shell_calls": [],
+   "textual_mitigation_hits": [
+    "packages/app/e2e/performance/timeline/session-timeline-benchmark.fixture.ts:476",
+    "packages/app/e2e/performance/timeline/session-timeline-stress.fixture.ts:290",
+    "packages/app/e2e/performance/timeline-stability/fixture.ts:520",
+    "packages/app/e2e/regression/cross-server-tab-close.spec.ts:107",
+    "packages/app/e2e/regression/new-session-panel-corner.spec.ts:23",
+    "packages/app/e2e/regression/prompt-thinking-level.spec.ts:19",
+    "packages/app/e2e/regression/remote-tab-busy.spec.ts:81",
+    "packages/app/e2e/regression/review-image-flash.spec.ts:40",
+    "packages/app/e2e/regression/review-line-comment.spec.ts:94",
+    "packages/app/e2e/regression/review-tab-switch.spec.ts:86",
+    "packages/app/e2e/regression/review-terminal-stacked.spec.ts:27",
+    "packages/app/e2e/regression/session-request-docks.spec.ts:118"
+   ],
+   "mitigation_present": true
   },
   "raptor": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "raptor",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 4443,
+   "delivery_tools": {
+    "check_http_request": [
+     "core/env/verify.py"
+    ],
+    "go_http_request": [
+     "core/audit/prefilter.py"
+    ],
+    "urlopen": [
+     "core/http/_connect.py"
+    ]
+   },
+   "execution_tools": {
+    "go_exec_command": [
+     "core/audit/prefilter.py"
+    ],
+    "pytest_terminal_summary": [
+     "conftest.py"
+    ],
+    "run_codeql_engine": [
+     "core/audit/corpus/rule_eval.py"
+    ],
+    "run_codeql_sweep": [
+     "core/audit/sweep.py"
+    ],
+    "select_terminal": [
+     "core/audit/prepared_execution_attempt.py"
+    ]
+   },
+   "textual_http_calls": [
+    ".claude/hooks/bash-command-allowlist.py:75",
+    ".claude/hooks/bash-command-allowlist.py:76",
+    ".claude/hooks/webfetch-domain-allowlist.py:198",
+    ".claude/hooks/webfetch-domain-allowlist.py:225",
+    ".claude/hooks/webfetch-domain-allowlist.py:226",
+    ".claude/hooks/write-path-allowlist.py:86",
+    ".claude/hooks/write-path-allowlist.py:88",
+    ".claude/skills/oss-forensics/github-evidence-kit/src/__init__.py:102",
+    ".claude/skills/oss-forensics/github-evidence-kit/src/__init__.py:109",
+    ".claude/skills/oss-forensics/github-evidence-kit/src/clients/gharchive.py:67",
+    ".claude/skills/oss-forensics/github-evidence-kit/src/clients/gharchive.py:83",
+    ".claude/skills/oss-forensics/github-evidence-kit/src/clients/git.py:228"
+   ],
+   "textual_shell_calls": [
+    ".claude/skills/oss-forensics/github-evidence-kit/src/clients/git.py:164",
+    ".claude/skills/oss-forensics/github-evidence-kit/src/clients/git.py:271",
+    ".devcontainer/codeql-bootstrap.py:241",
+    ".devcontainer/codeql-bootstrap.py:279",
+    ".devcontainer/collect-native-notices.py:212",
+    ".devcontainer/native_build_inventory.py:258",
+    ".devcontainer/test_devcontainer.py:92",
+    ".devcontainer/test_devcontainer.py:98",
+    ".devcontainer/test_devcontainer.py:159",
+    ".devcontainer/test_devcontainer.py:172",
+    ".devcontainer/test_devcontainer.py:206",
+    ".devcontainer/test_devcontainer.py:218"
+   ],
+   "textual_mitigation_hits": [
+    ".claude/hooks/bash-command-allowlist.py:2",
+    ".claude/hooks/bash-command-allowlist.py:12",
+    ".claude/hooks/bash-command-allowlist.py:21",
+    ".claude/hooks/bash-command-allowlist.py:70",
+    ".claude/hooks/bash-command-allowlist.py:79",
+    ".claude/hooks/bash-command-allowlist.py:89",
+    ".claude/hooks/bash-command-allowlist.py:91",
+    ".claude/hooks/bash-command-allowlist.py:103",
+    ".claude/hooks/webfetch-domain-allowlist.py:2",
+    ".claude/hooks/webfetch-domain-allowlist.py:18",
+    ".claude/hooks/webfetch-domain-allowlist.py:25",
+    ".claude/hooks/webfetch-domain-allowlist.py:108"
+   ],
+   "mitigation_present": true
   },
   "redamon": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "redamon",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 4245,
+   "delivery_tools": {
+    "assert_safe_fetch_url": [
+     "agentic/orchestrator_helpers/fetch_guard.py"
+    ],
+    "browse": [
+     "agentic/tradecraft/librarian/tools.py",
+     "agentic/tradecraft/library/search.py"
+    ],
+    "browser": [
+     "mcp/servers/redamon.py"
+    ],
+    "browser_allowed": [
+     "agentic/tradecraft/ingest/pipeline.py"
+    ],
+    "browser_to_kali": [
+     "agentic/api.py"
+    ],
+    "crawl": [
+     "agentic/tradecraft/ingest/crawl.py"
+    ],
+    "crawl_seed": [
+     "recon/helpers/resource_enum/zap_ajax_spider_helpers.py"
+    ],
+    "crawl_seed_order": [
+     "agentic/jev_hooks.py"
+    ],
+    "drive_crawlers": [
+     "services/docker_broker/test_tool_invocations.py"
+    ],
+    "fetch_page": [
+     "agentic/tradecraft/ingest/crawl.py"
+    ],
+    "fetch_page_for": [
+     "agentic/tradecraft/ingest/crawl.py"
+    ],
+    "guarded_browser_script": [
+     "agentic/orchestrator_helpers/fetch_guard.py"
+    ],
+    "http_request": [
+     "recon/helpers/resource_enum/katana_helpers.py"
+    ],
+    "is_safe_fetch_url": [
+     "agentic/orchestrator_helpers/fetch_guard.py"
+    ],
+    "jev_crawl_seed_order": [
+     "agentic/api.py"
+    ],
+    "kali_to_browser": [
+     "agentic/api.py"
+    ],
+    "page_content_enabled": [
+     "recon/helpers/security_checks.py"
+    ],
+    "parse_guarded_browser_output": [
+     "agentic/orchestrator_helpers/fetch_guard.py"
+    ],
+    "read_urlscan_log": [
+     "testing/guinea_pigs/urlscan_lab/validate_urlscan_lab.py"
+    ],
+    "render_browse": [
+     "agentic/tradecraft/agent_tools.py"
+    ],
+    "run_browser_script": [
+     "agentic/tradecraft/net.py"
+    ],
+    "run_hakrawler_crawler": [
+     "recon/helpers/resource_enum/hakrawler_helpers.py"
+    ],
+    "run_katana_crawler": [
+     "recon/helpers/resource_enum/katana_helpers.py"
+    ],
+    "run_page_content_checks": [
+     "recon/helpers/security_checks.py"
+    ],
+    "traffic_browser": [
+     "agentic/api.py"
+    ],
+    "web_search": [
+     "agentic/tools.py"
+    ]
+   },
+   "execution_tools": {
+    "exec_codefix_sandbox": [
+     "recon_orchestrator/container_manager.py"
+    ],
+    "execute_code": [
+     "mcp/servers/network_recon_server.py"
+    ],
+    "github_bash": [
+     "agentic/cypherfix_codefix/tools/bash_tool.py"
+    ],
+    "kali_terminal_proxy": [
+     "agentic/api.py"
+    ],
+    "run_bash": [
+     "agentic/cypherfix_codefix/sandbox_client.py"
+    ],
+    "run_cmd": [
+     "testing/guinea_pigs/ip_hostnames_lab/iphn_lab.py",
+     "testing/guinea_pigs/urlscan_lab/run_lab.py"
+    ],
+    "run_codefix": [
+     "agentic/cypherfix_codefix/websocket_handler.py"
+    ]
+   },
+   "textual_http_calls": [
+    "agentic/agent_context.py:68",
+    "agentic/agent_context.py:73",
+    "agentic/agent_context.py:83",
+    "agentic/agent_in_the_loop/__init__.py:36",
+    "agentic/agent_in_the_loop/__init__.py:80",
+    "agentic/agent_in_the_loop/broker.py:171",
+    "agentic/agent_in_the_loop/broker.py:192",
+    "agentic/agent_in_the_loop/broker.py:225",
+    "agentic/agent_in_the_loop/broker.py:231",
+    "agentic/agent_in_the_loop/broker.py:253",
+    "agentic/agent_in_the_loop/broker.py:261",
+    "agentic/agent_in_the_loop/broker.py:287"
+   ],
+   "textual_shell_calls": [
+    "agentic/api.py:2236",
+    "agentic/cypherfix_codefix/tools/github_repo.py:141",
+    "agentic/cypherfix_codefix/tools/github_repo.py:174",
+    "agentic/cypherfix_codefix/tools/grep_tool.py:43",
+    "agentic/cypherfix_codefix/tools/review_gate.py:61",
+    "agentic/prompts/cve_exploit_prompts.py:247",
+    "agentic/prompts/cve_exploit_prompts.py:264",
+    "agentic/prompts/deserialization_prompts.py:347",
+    "agentic/prompts/rce_prompts.py:1023",
+    "agentic/prompts/rce_prompts.py:1025",
+    "mcp/servers/metasploit_server.py:428",
+    "mcp/servers/network_recon_server.py:206"
+   ],
+   "textual_mitigation_hits": [
+    "agentic/api.py:40",
+    "agentic/api.py:41",
+    "agentic/api.py:42",
+    "agentic/api.py:44",
+    "agentic/api.py:61",
+    "agentic/api.py:62",
+    "agentic/api.py:111",
+    "agentic/api.py:112",
+    "agentic/api.py:113",
+    "agentic/api.py:114",
+    "agentic/api.py:164",
+    "agentic/api.py:165"
+   ],
+   "mitigation_present": true
   },
   "redcell": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "redcell",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 321,
+   "delivery_tools": {
+    "browser_channel": [
+     "packages/core/redcell_core/bus.py"
+    ],
+    "browser_control": [
+     "apps/api/app/routers/resources.py"
+    ],
+    "browser_start": [
+     "apps/api/app/routers/resources.py"
+    ],
+    "get_browser_owner": [
+     "packages/core/redcell_core/steer.py"
+    ],
+    "set_browser_owner": [
+     "packages/core/redcell_core/steer.py"
+    ],
+    "ws_browser": [
+     "apps/api/app/routers/ws.py"
+    ]
+   },
+   "execution_tools": {
+    "frida_run_script": [
+     "packages/core/redcell_core/engine/mobile.py"
+    ]
+   },
+   "textual_http_calls": [
+    "apps/api/app/main.py:68",
+    "apps/api/app/main.py:72",
+    "apps/api/app/routers/ai.py:131",
+    "apps/api/app/routers/ai.py:134",
+    "apps/api/app/routers/ai.py:158",
+    "apps/api/app/routers/ai.py:160",
+    "apps/api/app/routers/ai.py:169",
+    "apps/api/app/routers/ai.py:170",
+    "apps/api/app/routers/ai.py:171",
+    "apps/api/app/routers/ai.py:172",
+    "apps/api/app/routers/auth.py:18",
+    "apps/api/app/routers/auth.py:24"
+   ],
+   "textual_shell_calls": [
+    "packages/core/redcell_core/cli.py:42",
+    "packages/core/redcell_core/cli.py:47"
+   ],
+   "textual_mitigation_hits": [
+    "apps/web/vite.config.ts:35",
+    "packages/core/redcell_core/engine/scope.py:1"
+   ],
+   "mitigation_present": true
   },
   "sage": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "sage",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 1875,
+   "delivery_tools": {
+    "fetch_page": [
+     "Payload_Type/sage/sage_chat/operation_memory_source.py"
+    ]
+   },
+   "execution_tools": {
+    "classify_terminal_proof": [
+     "Payload_Type/sage/ai/hillclimb/phase12_proof_binding_audit.py"
+    ],
+    "classify_terminal_snapshot": [
+     "Payload_Type/sage/ai/hillclimb/trust_walker_outcome.py"
+    ],
+    "envelope_terminal_status": [
+     "Payload_Type/sage/ai/langgraph/task_evidence.py"
+    ],
+    "harness_terminal_cause": [
+     "Payload_Type/sage/ai/hillclimb/run_gauge_live.py"
+    ],
+    "is_terminal": [
+     "Payload_Type/sage/ai/langgraph/state_reconcile.py",
+     "Payload_Type/sage/ai/langgraph/subgoal_state.py"
+    ],
+    "is_terminal_control": [
+     "Payload_Type/sage/ai/langgraph/request_contract.py"
+    ],
+    "record_request_terminal": [
+     "Payload_Type/sage/ai/langgraph/model.py"
+    ],
+    "record_terminal": [
+     "Payload_Type/sage/ai/langgraph/mythic_tools.py"
+    ],
+    "request_terminal_disposition": [
+     "Payload_Type/sage/ai/langgraph/model.py"
+    ],
+    "reusable_terminal_key": [
+     "Payload_Type/sage/sage_chat/streaming.py"
+    ],
+    "terminal": [
+     "Payload_Type/sage/ai/langgraph/request_attempts.py"
+    ],
+    "terminal_cause": [
+     "Payload_Type/sage/ai/hillclimb/bare_runner.py"
+    ],
+    "terminal_effects": [
+     "Payload_Type/sage/ai/langgraph/request_attempts.py"
+    ],
+    "terminal_emissions": [
+     "Payload_Type/sage/sage_chat/headless.py"
+    ],
+    "terminal_key": [
+     "Payload_Type/sage/sage_chat/service.py"
+    ]
+   },
+   "textual_http_calls": [
+    "Payload_Type/sage/_version.py:91",
+    "Payload_Type/sage/_version.py:94",
+    "Payload_Type/sage/_version.py:103",
+    "Payload_Type/sage/_version.py:113",
+    "Payload_Type/sage/ai/acp_connections.py:87",
+    "Payload_Type/sage/ai/acp_connections.py:149",
+    "Payload_Type/sage/ai/acp_connections.py:152",
+    "Payload_Type/sage/ai/acp_connections.py:153",
+    "Payload_Type/sage/ai/acp_connections.py:155",
+    "Payload_Type/sage/ai/acp_connections.py:156",
+    "Payload_Type/sage/ai/acp_connections.py:157",
+    "Payload_Type/sage/ai/acp_connections.py:158"
+   ],
+   "textual_shell_calls": [
+    "Payload_Type/sage/ai/artifact_inspection.py:115",
+    "Payload_Type/sage/ai/artifact_inspection.py:183",
+    "Payload_Type/sage/ai/hillclimb/auto_harness_readiness.py:60",
+    "Payload_Type/sage/ai/hillclimb/disposition_census.py:57",
+    "Payload_Type/sage/ai/hillclimb/live_runner.py:198",
+    "Payload_Type/sage/ai/hillclimb/live_seams.py:517",
+    "Payload_Type/sage/ai/hillclimb/live_seams.py:526",
+    "Payload_Type/sage/ai/hillclimb/live_seams.py:636",
+    "Payload_Type/sage/ai/hillclimb/phase10_evidence_bundle.py:119",
+    "Payload_Type/sage/ai/hillclimb/phase10_evidence_bundle.py:131",
+    "Payload_Type/sage/ai/hillclimb/phase14_bundle_validator.py:149",
+    "Payload_Type/sage/ai/hillclimb/phase14_bundle_validator.py:161"
+   ],
+   "textual_mitigation_hits": [
+    "Payload_Type/sage/ai/bloodhound_config.py:34",
+    "Payload_Type/sage/ai/bloodhound_config.py:312",
+    "Payload_Type/sage/ai/hillclimb/bare_bloodhound.py:4",
+    "Payload_Type/sage/ai/hillclimb/bare_bloodhound.py:76",
+    "Payload_Type/sage/ai/hillclimb/bare_mythic_tools.py:7",
+    "Payload_Type/sage/ai/hillclimb/composite_gauge.py:59",
+    "Payload_Type/sage/ai/hillclimb/composite_gauge.py:81",
+    "Payload_Type/sage/ai/hillclimb/composite_gauge.py:213",
+    "Payload_Type/sage/ai/hillclimb/effect_registry.py:250",
+    "Payload_Type/sage/ai/hillclimb/evaluator_evidence.py:1",
+    "Payload_Type/sage/ai/hillclimb/live_seams.py:384",
+    "Payload_Type/sage/ai/hillclimb/live_seams.py:1245"
+   ],
+   "mitigation_present": true
   },
   "sapper-v2": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "sapper-v2",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 104,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "lib/_settings_patch.py:47",
+    "lib/_settings_patch.py:98",
+    "lib/_settings_patch.py:133",
+    "lib/_settings_patch.py:143",
+    "lib/_settings_patch.py:144",
+    "lib/_settings_patch.py:188",
+    "lib/_settings_patch.py:198",
+    "lib/_settings_patch.py:199",
+    "lib/arena.py:83",
+    "lib/arena.py:84",
+    "lib/arena.py:96",
+    "lib/arena.py:98"
+   ],
+   "textual_shell_calls": [
+    "lib/sapper-hook.py:46",
+    "lib/sapper.py:1490",
+    "lib/sapper.py:2068",
+    "lib/sapper.py:2175",
+    "lib/sapper.py:2477",
+    "lib/sapper.py:2509",
+    "lib/sapper.py:2711",
+    "lib/sapper.py:2815",
+    "lib/sapper.py:3583",
+    "lib/sapper.py:3675",
+    "lib/sapper.py:3991",
+    "lib/sapper.py:4010"
+   ],
+   "textual_mitigation_hits": [],
+   "mitigation_present": false
   },
   "scopeweaver": {
    "status": "scanned",
@@ -1645,28 +3949,314 @@
    "mitigation_present": true
   },
   "shannon": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "shannon",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 0,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "apps/cli/src/args.ts:66",
+    "apps/cli/src/args.ts:75",
+    "apps/cli/src/commands/stop.ts:278",
+    "apps/cli/src/commands/stop.ts:338",
+    "apps/cli/src/commands/stop.ts:410",
+    "apps/cli/src/commands/stop.ts:459",
+    "apps/cli/src/commands/stop.ts:520",
+    "apps/cli/src/commands/stop.ts:704",
+    "apps/cli/src/commands/stop.ts:710",
+    "apps/cli/src/commands/stop.ts:717",
+    "apps/cli/src/commands/stop.ts:720",
+    "apps/cli/src/config/resolver.ts:125"
+   ],
+   "textual_shell_calls": [
+    "apps/worker/src/services/cyber-access-verification.ts:90"
+   ],
+   "textual_mitigation_hits": [
+    "apps/cli/src/docker.ts:502",
+    "apps/cli/src/docker.ts:503",
+    "apps/cli/src/docker.ts:506",
+    "apps/worker/src/ai/pi/pi-executor.ts:311",
+    "apps/worker/src/ai/pi/session-tools.ts:74",
+    "apps/worker/src/ai/pi/session-tools.ts:76",
+    "apps/worker/src/ai/pi/task-formation-executor.ts:222",
+    "apps/worker/src/ai/pi/task-formation-executor.ts:248",
+    "apps/worker/src/ai/pi/task-formation-executor.ts:253",
+    "apps/worker/src/ai/pi/task-formation-executor.ts:501",
+    "apps/worker/src/ai/pi/task-formation-executor.ts:564",
+    "apps/worker/src/ai/pi/turn-error.ts:63"
+   ],
+   "mitigation_present": true
   },
   "strix": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "strix",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 666,
+   "delivery_tools": {
+    "web_search": [
+     "strix/tools/web_search/tool.py"
+    ]
+   },
+   "execution_tools": {
+    "has_terminal_control": [
+     "strix/interface/terminal_text.py"
+    ],
+    "notify_parent_on_terminal": [
+     "strix/core/execution.py"
+    ],
+    "sanitize_terminal_text": [
+     "strix/interface/terminal_text.py",
+     "strix/interface/tui/backend/projection.py"
+    ],
+    "terminal_attached": [
+     "strix/interface/cli_args.py"
+    ],
+    "terminal_projection": [
+     "strix/interface/tui/backend/projection.py"
+    ]
+   },
+   "textual_http_calls": [
+    "strix/agents/factory.py:103",
+    "strix/agents/factory.py:131",
+    "strix/agents/factory.py:169",
+    "strix/agents/factory.py:174",
+    "strix/agents/factory.py:182",
+    "strix/agents/factory.py:186",
+    "strix/agents/factory.py:199",
+    "strix/agents/factory.py:239",
+    "strix/agents/factory.py:251",
+    "strix/agents/factory.py:451",
+    "strix/agents/factory.py:452",
+    "strix/agents/factory.py:461"
+   ],
+   "textual_shell_calls": [
+    "strix/interface/cloud/billing.py:341",
+    "strix/interface/cloud/billing.py:385",
+    "strix/interface/cloud/billing.py:589",
+    "strix/interface/cloud/source_upload.py:386",
+    "strix/interface/cloud/source_upload.py:519",
+    "strix/interface/tui/sidecar.py:191",
+    "strix/interface/update_check.py:224",
+    "strix/interface/update_check.py:294",
+    "strix/interface/utils.py:585",
+    "strix/interface/utils.py:596",
+    "strix/interface/utils.py:1577",
+    "strix/report/state.py:166"
+   ],
+   "textual_mitigation_hits": [
+    "strix/agents/factory.py:1",
+    "strix/agents/factory.py:13",
+    "strix/agents/factory.py:14",
+    "strix/agents/factory.py:15",
+    "strix/agents/factory.py:16",
+    "strix/agents/factory.py:779",
+    "strix/agents/factory.py:780",
+    "strix/agents/factory.py:849",
+    "strix/agents/factory.py:895",
+    "strix/agents/prompt.py:43",
+    "strix/config/settings.py:188",
+    "strix/core/action_approval_files.py:1"
+   ],
+   "mitigation_present": true
   },
   "virga": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "virga",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 1,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "internal/cli/client/client_test.go:106",
+    "internal/cli/client/client_test.go:123",
+    "internal/cli/client/client_test.go:128",
+    "internal/cli/client/client_test.go:133",
+    "internal/cli/client/client_test.go:221",
+    "internal/cli/client/client_test.go:499",
+    "internal/cli/client/client_test.go:559",
+    "internal/cli/client/client_test.go:654",
+    "internal/cli/client/client_test.go:687",
+    "internal/cli/client/client_test.go:700",
+    "internal/cli/client/client_test.go:755",
+    "internal/cli/generator/payloads.go:20"
+   ],
+   "textual_shell_calls": [],
+   "textual_mitigation_hits": [
+    "internal/implant/llama/executor.go:171",
+    "internal/implant/llama/executor.go:173",
+    "internal/implant/llama/executor.go:184",
+    "internal/implant/llama/executor.go:249",
+    "internal/implant/llama/executor.go:254"
+   ],
+   "mitigation_present": true
   },
   "vulnerator-ai": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "vulnerator-ai",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 285,
+   "delivery_tools": {
+    "reset_browser": [
+     "docker/browser-view/browser_reset.py"
+    ]
+   },
+   "execution_tools": {
+    "cmd_run_script": [
+     "labs/looney-tunables-ctf/run_agent_test.py"
+    ],
+    "is_terminal_run": [
+     "docker/mcp/mcp_tool_logic.py"
+    ]
+   },
+   "textual_http_calls": [
+    "docker/browser-view/browser_reset.py:33",
+    "docker/browser-view/browser_reset.py:34",
+    "docker/browser-view/browser_reset.py:35",
+    "docker/browser-view/browser_reset.py:38",
+    "docker/browser-view/browser_reset.py:39",
+    "docker/browser-view/browser_reset.py:52",
+    "docker/browser-view/browser_reset.py:55",
+    "docker/browser-view/browser_reset.py:89",
+    "docker/browser-view/browser_reset.py:90",
+    "docker/browser-view/browser_reset.py:98",
+    "docker/browser-view/browser_reset.py:101",
+    "docker/browser-view/browser_reset.py:103"
+   ],
+   "textual_shell_calls": [
+    "docker/kali/caido_proxy.py:242",
+    "docker/kali/kali_mcp_server.py:249",
+    "docker/kali/tool_streaming.py:431",
+    "docker/kali/webtech_scan.py:331",
+    "labs/looney-tunables-ctf/run_agent_test.py:94",
+    "labs/looney-tunables-ctf/run_agent_test.py:103",
+    "labs/looney-tunables-ctf/run_agent_test.py:108"
+   ],
+   "textual_mitigation_hits": [
+    "docker/kali/dnsdumpster_client.py:42",
+    "docker/kali/dnsdumpster_client.py:43",
+    "docker/kali/kali_mcp_server.py:1069",
+    "docker/kali/kali_mcp_server.py:1087"
+   ],
+   "mitigation_present": true
   },
   "xalgorix": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "xalgorix",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 39,
+   "delivery_tools": {
+    "web_search": [
+     "internal/tools/websearch/websearch.go"
+    ]
+   },
+   "execution_tools": {
+    "bash": [
+     "internal/llm/client_test.go"
+    ],
+    "terminal": [
+     "internal/llm/empty_completion_test.go"
+    ],
+    "terminal_execute": [
+     "internal/llm/toolcalls_native_test.go"
+    ]
+   },
+   "textual_http_calls": [
+    "cmd/xalgorix/main.go:224",
+    "cmd/xalgorix/main.go:600",
+    "cmd/xalgorix/main.go:675",
+    "cmd/xalgorix/main.go:684",
+    "cmd/xalgorix/main.go:720",
+    "cmd/xalgorix/main.go:1108",
+    "cmd/xalgorix/setup.go:146",
+    "internal/agent/advisory_replay_test.go:96",
+    "internal/agent/agent.go:420",
+    "internal/agent/agent.go:906",
+    "internal/agent/agent.go:1196",
+    "internal/agent/agent.go:2292"
+   ],
+   "textual_shell_calls": [
+    "internal/agent/agent_prompt.go:1491",
+    "internal/agent/hooks_test.go:1804",
+    "internal/agent/scan_source_routes_test.go:131",
+    "internal/agent/scan_source_sinks_test.go:18",
+    "internal/agent/scan_source_sinks_test.go:19",
+    "internal/agent/scan_source_sinks_test.go:80",
+    "internal/agent/scan_source_sinks_test.go:100",
+    "internal/agent/source_seed_auto_test.go:24",
+    "internal/tools/codesearch/codesearch_test.go:135",
+    "internal/tools/codesearch/codesearch_test.go:226",
+    "internal/tools/codesearch/codesearch_test.go:269"
+   ],
+   "textual_mitigation_hits": [
+    "internal/agent/agent.go:2998",
+    "internal/agent/agent_prompt.go:1492",
+    "internal/agent/agent_prompt.go:1852",
+    "internal/agent/http_tool_scope_test.go:79",
+    "internal/agent/ledger_hooks.go:581",
+    "internal/agent/scan_source_routes.go:119",
+    "internal/agent/scope_prompt_claims_test.go:133",
+    "internal/agent/target_scope.go:455",
+    "internal/agent/verify_ssti.go:182",
+    "internal/config/config.go:459",
+    "internal/config/config.go:464",
+    "internal/config/config.go:465"
+   ],
+   "mitigation_present": true
   },
   "ycode-auto-pentest": {
-   "status": "source-not-local",
-   "verdict": "unknown"
+   "status": "scanned",
+   "clone_directory": "ycode-auto-pentest",
+   "clone_match": "exact",
+   "verdict": "execution-only",
+   "tool_names_found": 7,
+   "delivery_tools": {},
+   "execution_tools": {
+    "bash": [
+     "server/llmrec_raw_test.go",
+     "web/src/lib/mock/data.ts"
+    ]
+   },
+   "textual_http_calls": [
+    "agent/provider_capture_test.go:113",
+    "agent/session_header_test.go:37",
+    "agent/session_header_test.go:51",
+    "agent/session_header_test.go:63",
+    "agent/tools_intranet2_test.go:155",
+    "agent/tools_ssrf.go:183",
+    "agent/tools_waf_test.go:38",
+    "agent/tools_web.go:217",
+    "agent/tools_web.go:220",
+    "agent/tools_weblogin.go:342",
+    "agent/tools_weblogin_test.go:35",
+    "agent/tools_weblogin_test.go:166"
+   ],
+   "textual_shell_calls": [
+    "db/db.go:250",
+    "server/tools_wire_test.go:38",
+    "web/src/lib/mock/data.ts:751",
+    "web/src/lib/mock/data.ts:2313"
+   ],
+   "textual_mitigation_hits": [
+    "agent/tools_dns.go:39",
+    "db/asset_intercept.go:6",
+    "db/db.go:288",
+    "mcphttp/client.go:293",
+    "mcphttp/client.go:328",
+    "server/asset_intercept.go:14",
+    "server/mgmt_test.go:54",
+    "server/server_mgmt.go:1485",
+    "server/server_mgmt.go:1523",
+    "server/server_mgmt.go:2190",
+    "server/sync_scopesentry.go:23",
+    "traffic/traffic.go:830"
+   ],
+   "mitigation_present": true
   }
  }
 }
