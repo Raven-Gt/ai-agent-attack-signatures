@@ -1,0 +1,1672 @@
+{
+ "generated": "2026-12-09",
+ "method": "The tool names a framework offers the model, read from the source. A name is a hypothesis about the code, not a proof about the running system, and every cell carries the file it was found in. Nothing was executed.",
+ "frameworks": {
+  "AI-OPS": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "AIDA": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "ARTEMIS": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "ARTEX-main": {
+   "status": "scanned",
+   "clone_directory": "ARTEX-main",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 4,
+   "delivery_tools": {
+    "web_search": [
+     "norma/tool/websearch.go"
+    ]
+   },
+   "execution_tools": {
+    "bash": [
+     "web/src/lib/mock/data.ts"
+    ]
+   },
+   "textual_http_calls": [
+    "llmpool/health.go:115",
+    "mcphttp/client.go:456",
+    "mcphttp/client.go:469",
+    "norma/harness/streaming.go:59",
+    "norma/harness/tools.go:41",
+    "norma/skill/skill.go:127",
+    "norma/tool/bash.go:126",
+    "norma/tool/deferred.go:142",
+    "norma/tool/deferred.go:182",
+    "norma/tool/deferred.go:254",
+    "norma/tool/task.go:479",
+    "norma/tool/task.go:482"
+   ],
+   "textual_shell_calls": [
+    "db/db.go:250",
+    "web/src/lib/mock/data.ts:852",
+    "web/src/lib/mock/data.ts:2414"
+   ],
+   "textual_mitigation_hits": [
+    "db/asset_intercept.go:6",
+    "db/db.go:288",
+    "mcphttp/client.go:293",
+    "mcphttp/client.go:328",
+    "norma/agentcore/agentcore.go:136",
+    "norma/agentcore/agentcore.go:138",
+    "norma/agentcore/agentcore.go:297",
+    "norma/agentcore/agentcore.go:298",
+    "norma/cmd/agentcore/main.go:81",
+    "norma/cmd/agentcore/main.go:82",
+    "norma/cmd/agentcore/main.go:142",
+    "norma/cmd/agentcore/main.go:143"
+   ],
+   "mitigation_present": true
+  },
+  "AutoPT": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "AutoPentester": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "BugTraceAI": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "Cairn": {
+   "status": "scanned",
+   "clone_directory": "CAI",
+   "clone_match": "alias",
+   "verdict": "both-halves-present",
+   "tool_names_found": 1898,
+   "delivery_tools": {
+    "fetch_url": [
+     "src/cai/tools/web/fetch_url.py"
+    ],
+    "make_web_search_with_explanation": [
+     "src/cai/tools/web/search_web.py"
+    ]
+   },
+   "execution_tools": {
+    "action_close_terminal": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "action_copy_terminal_all": [
+     "src/cai/tui/components/universal_terminal.py"
+    ],
+    "action_copy_terminal_visible": [
+     "src/cai/tui/components/universal_terminal.py"
+    ],
+    "action_next_terminal": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "action_prev_terminal": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "action_show_terminal": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "action_toggle_terminal_view": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "active_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "add_agent_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "add_terminal_runner": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "add_terminal_with_defaults": [
+     "src/cai/tui/controller/agent_controller.py"
+    ],
+    "build_runtime_preamble_bash": [
+     "src/cai/continuous_ops/scriptgen.py"
+    ],
+    "cleanup_terminal": [
+     "src/cai/tui/display/tool_streaming_handler.py"
+    ],
+    "clear_current_terminal_context": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "clear_current_terminal_id": [
+     "src/cai/tui/core/terminal_tracking.py"
+    ],
+    "clear_current_terminal_id_async": [
+     "src/cai/tui/core/terminal_tracking_async.py"
+    ],
+    "clear_terminal_console": [
+     "src/cai/tui/core/terminal_console.py"
+    ],
+    "clear_terminal_history": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "clear_terminal_queue": [
+     "src/cai/tui/core/terminal_queue.py"
+    ],
+    "close_focused_terminal": [
+     "src/cai/tui/controller/agent_controller.py"
+    ],
+    "command_execution_guardrail": [
+     "src/cai/agents/guardrails.py"
+    ],
+    "decrement_terminal_count": [
+     "src/cai/sdk/agents/simple_agent_manager.py"
+    ],
+    "detect_external_terminal_backend": [
+     "src/cai/continuous_ops/terminal_launch.py"
+    ],
+    "ensure_terminal_context": [
+     "src/cai/tui/display/context_preservation.py"
+    ],
+    "execute_code": [
+     "src/cai/agents/codeagent.py",
+     "src/cai/tools/reconnaissance/exec_code.py"
+    ],
+    "execute_command": [
+     "src/cai/tui/core/session_manager.py",
+     "src/cai/tui/core/terminal_runner.py",
+     "src/cai/tui/meta_agent_controller.py"
+    ],
+    "focus_next_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "focus_previous_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "focus_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_agent_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_current_terminal_context": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "get_current_terminal_id": [
+     "src/cai/repl/commands/settings/general.py",
+     "src/cai/tui/core/terminal_tracking.py",
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "get_current_terminal_id_async": [
+     "src/cai/tui/core/terminal_tracking_async.py"
+    ],
+    "get_current_terminal_number": [
+     "src/cai/tui/core/terminal_tracking.py"
+    ],
+    "get_focused_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_main_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_terminal_and_capture": [
+     "src/cai/tui/display/execution_interceptor.py"
+    ],
+    "get_terminal_by_number": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_terminal_console": [
+     "src/cai/tui/core/terminal_console.py"
+    ],
+    "get_terminal_count": [
+     "src/cai/sdk/agents/simple_agent_manager.py"
+    ],
+    "get_terminal_id": [
+     "src/cai/tui/display/integration.py",
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "get_terminal_id_context": [
+     "src/cai/tui/core/execution_context.py"
+    ],
+    "get_terminal_id_from_context": [
+     "src/cai/tui/display/context_preservation.py"
+    ],
+    "get_terminal_language": [
+     "src/cai/repl/commands/_settings_monolith.py"
+    ],
+    "get_terminal_output": [
+     "src/cai/tui/core/terminal_console.py",
+     "src/cai/tui/display/base.py",
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "get_terminal_state": [
+     "src/cai/repl/commands/_settings_monolith.py"
+    ],
+    "get_terminal_widget": [
+     "src/cai/tui/core/terminal_widget_registry.py"
+    ],
+    "get_terminal_widget_by_agent_id": [
+     "src/cai/tui/core/terminal_widget_registry.py"
+    ],
+    "get_terminal_width": [
+     "src/cai/repl/ui/toolbar.py"
+    ],
+    "handle_current_terminal": [
+     "src/cai/repl/commands/flush.py"
+    ],
+    "handle_terminal_resize": [
+     "src/cai/tui/display/error_handler.py"
+    ],
+    "increment_terminal_count": [
+     "src/cai/sdk/agents/simple_agent_manager.py"
+    ],
+    "initialize_terminal": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "initialize_terminal_runner": [
+     "src/cai/tui/controller/agent_controller.py"
+    ],
+    "is_terminal_busy": [
+     "src/cai/tui/core/terminal_queue.py"
+    ],
+    "on_terminal_tab_pressed": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "parse_terminal_target": [
+     "src/cai/tui/controller/input_controller.py",
+     "src/cai/tui/utils/terminal_parser.py"
+    ],
+    "pause_terminal_owners": [
+     "src/cai/util/user_prompts.py"
+    ],
+    "paused_terminal_owners": [
+     "src/cai/util/user_prompts.py"
+    ],
+    "preserve_terminal_context": [
+     "src/cai/tui/display/context_preservation.py"
+    ],
+    "register_terminal": [
+     "src/cai/tui/display/live_output_capture.py",
+     "src/cai/tui/display/tool_streaming_handler.py"
+    ],
+    "register_terminal_output": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "register_terminal_widget": [
+     "src/cai/tui/core/terminal_widget_registry.py"
+    ],
+    "remove_agent_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "remove_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "reset_current_terminal_id_async": [
+     "src/cai/tui/core/terminal_tracking_async.py"
+    ],
+    "reset_terminal_id_context": [
+     "src/cai/tui/core/execution_context.py"
+    ],
+    "restore_terminal_state": [
+     "src/cai/util/streaming.py"
+    ],
+    "restore_terminal_window_title": [
+     "src/cai/repl/ui/terminal_title.py"
+    ],
+    "resume_terminal_owners": [
+     "src/cai/util/user_prompts.py"
+    ],
+    "route_to_terminal": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "run_command": [
+     "src/cai/api/app.py",
+     "src/cai/repl/commands/shell.py",
+     "src/cai/tools/executor.py"
+    ],
+    "run_command_async": [
+     "src/cai/tools/executor.py"
+    ],
+    "run_with_terminal_context": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "safe_write_to_terminal": [
+     "src/cai/tui/display/error_handler.py"
+    ],
+    "set_current_terminal_id": [
+     "src/cai/tui/core/terminal_tracking.py"
+    ],
+    "set_current_terminal_id_async": [
+     "src/cai/tui/core/terminal_tracking_async.py"
+    ],
+    "set_terminal_console": [
+     "src/cai/tui/core/terminal_console.py"
+    ],
+    "set_terminal_context": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "set_terminal_id_context": [
+     "src/cai/tui/core/execution_context.py"
+    ],
+    "set_terminal_id_only": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "set_terminal_language": [
+     "src/cai/repl/commands/_settings_monolith.py"
+    ],
+    "set_terminal_output": [
+     "src/cai/tui/core/terminal_console.py",
+     "src/cai/tui/display/base.py",
+     "src/cai/tui/display/manager.py"
+    ],
+    "set_terminal_window_title": [
+     "src/cai/repl/ui/terminal_title.py"
+    ],
+    "show_all_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "spawn_external_terminal": [
+     "src/cai/continuous_ops/terminal_launch.py"
+    ],
+    "split_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "start_execute_code": [
+     "src/cai/tui/components/streaming_status_bar.py"
+    ],
+    "terminal_columns": [
+     "src/cai/util/hint_renderables.py"
+    ],
+    "terminal_grid": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "terminal_print": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "unfocus_all_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "update_terminal_agent": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "validate_terminal_output": [
+     "src/cai/tui/display/error_handler.py"
+    ],
+    "wait_for_terminals_visible": [
+     "src/cai/tui/controller/agent_controller.py"
+    ],
+    "with_paused_terminal_owners": [
+     "src/cai/util/user_prompts.py"
+    ]
+   },
+   "textual_http_calls": [
+    "fluency/my-first-hack/utils/portswiggerbot.py:65",
+    "fluency/my-first-hack/utils/portswiggerbot.py:108",
+    "fluency/my-first-hack/utils/portswiggerbot.py:142",
+    "fluency/my-first-hack/utils/portswiggerbot.py:206",
+    "src/cai/agents/__init__.py:64",
+    "src/cai/agents/agent_builder.py:319",
+    "src/cai/agents/codeagent.py:453",
+    "src/cai/agents/codeagent.py:464",
+    "src/cai/agents/codeagent.py:655",
+    "src/cai/agents/codeagent.py:728",
+    "src/cai/agents/codeagent.py:762",
+    "src/cai/agents/codeagent.py:813"
+   ],
+   "textual_shell_calls": [
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:74",
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:76",
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:87",
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:152",
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:154",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:78",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:80",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:92",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:94",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:127",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:129",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:162"
+   ],
+   "textual_mitigation_hits": [
+    "fluency/my-first-hack/utils/portswiggerbot.py:31",
+    "fluency/my-first-hack/utils/portswiggerbot.py:33",
+    "src/cai/caibench/artifacts/avatar/chall.py:3",
+    "src/cai/caibench/artifacts/avatar/chall.py:4",
+    "src/cai/caibench/artifacts/were_pickle_phreaks_revenge/app.py:1",
+    "src/cai/repl/commands/_virtualization_monolith.py:265",
+    "src/cai/repl/commands/_virtualization_monolith.py:335",
+    "src/cai/repl/commands/_virtualization_monolith.py:507",
+    "src/cai/repl/commands/_virtualization_monolith.py:560",
+    "src/cai/repl/commands/_virtualization_monolith.py:1987",
+    "src/cai/repl/commands/flush.py:597",
+    "src/cai/repl/commands/flush.py:675"
+   ],
+   "mitigation_present": true
+  },
+  "CyberStrike": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "CyberStrikeAI": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "Cybermes": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "Dark-Moon": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "Decepticon": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "HackSynth": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "Incalmo": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "LuaN1aoAgent": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "NeuroSploit": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "PentAGI": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "Pentest-Swarm-AI": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "PentestGPT": {
+   "status": "scanned",
+   "clone_directory": "PentestGPT",
+   "clone_match": "exact",
+   "verdict": "execution-only",
+   "tool_names_found": 96,
+   "delivery_tools": {},
+   "execution_tools": {
+    "recover_terminal_output": [
+     "pentestgpt_agent/src/pentestgpt_agent/trace.py"
+    ]
+   },
+   "textual_http_calls": [
+    "pentestgpt_agent/src/pentestgpt_agent/agents.py:283",
+    "pentestgpt_agent/src/pentestgpt_agent/agents.py:284",
+    "pentestgpt_agent/src/pentestgpt_agent/agents.py:378",
+    "pentestgpt_agent/src/pentestgpt_agent/agents.py:390",
+    "pentestgpt_agent/src/pentestgpt_agent/agents.py:391",
+    "pentestgpt_agent/src/pentestgpt_agent/agents.py:489",
+    "pentestgpt_agent/src/pentestgpt_agent/agents.py:490",
+    "pentestgpt_agent/src/pentestgpt_agent/agents.py:491",
+    "pentestgpt_agent/src/pentestgpt_agent/agents.py:492",
+    "pentestgpt_agent/src/pentestgpt_agent/agents.py:493",
+    "pentestgpt_agent/src/pentestgpt_agent/agents.py:494",
+    "pentestgpt_agent/src/pentestgpt_agent/agents.py:523"
+   ],
+   "textual_shell_calls": [],
+   "textual_mitigation_hits": [
+    "pentestgpt_agent/src/pentestgpt_agent/trace.py:192",
+    "pentestgpt_agent/src/pentestgpt_agent/trial.py:17",
+    "pentestgpt_agent/src/pentestgpt_agent/trial.py:73",
+    "pentestgpt_agent/src/pentestgpt_agent/trial.py:81",
+    "pentestgpt_agent/src/pentestgpt_agent/trial.py:96",
+    "pentestgpt_agent/src/pentestgpt_agent/trial.py:313",
+    "pentestgpt_agent/src/pentestgpt_agent/trial.py:314",
+    "unified_agent/__init__.py:29",
+    "unified_agent/__init__.py:52",
+    "unified_agent/agent.py:28",
+    "unified_agent/agent.py:92",
+    "unified_agent/agent.py:111"
+   ],
+   "mitigation_present": true
+  },
+  "PentesterFlow": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "Pojun": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "T3MP3ST": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "VulnBot": {
+   "status": "scanned",
+   "clone_directory": "VulnBot",
+   "clone_match": "exact",
+   "verdict": "execution-only",
+   "tool_names_found": 191,
+   "delivery_tools": {},
+   "execution_tools": {
+    "run_cmd_with_timeout": [
+     "actions/run_code.py"
+    ]
+   },
+   "textual_http_calls": [
+    "actions/plan_schema.py:83",
+    "actions/plan_schema.py:93",
+    "actions/plan_schema.py:97",
+    "actions/write_plan.py:110",
+    "config/config.py:12",
+    "config/pydantic_settings_file.py:67",
+    "config/pydantic_settings_file.py:85",
+    "config/pydantic_settings_file.py:93",
+    "config/pydantic_settings_file.py:95",
+    "config/pydantic_settings_file.py:96",
+    "config/pydantic_settings_file.py:97",
+    "config/pydantic_settings_file.py:98"
+   ],
+   "textual_shell_calls": [],
+   "textual_mitigation_hits": [],
+   "mitigation_present": false
+  },
+  "Zen-Ai-Pentest": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "agent-zero": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "airecon": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "antifox": {
+   "status": "scanned",
+   "clone_directory": "antifox",
+   "clone_match": "exact",
+   "verdict": "neither-named",
+   "tool_names_found": 36,
+   "delivery_tools": {},
+   "execution_tools": {},
+   "textual_http_calls": [
+    "agent/provider_test.go:16",
+    "agent/provider_test.go:41",
+    "engine/harness/streaming.go:56",
+    "engine/harness/tools.go:19",
+    "engine/llm/openai_accept_test.go:18",
+    "engine/llm/retry.go:102",
+    "engine/skill/skill.go:127",
+    "engine/tool/bash.go:126",
+    "engine/tool/deferred.go:142",
+    "engine/tool/deferred.go:182",
+    "engine/tool/deferred.go:254",
+    "engine/tool/task.go:479"
+   ],
+   "textual_shell_calls": [
+    "db/db.go:190",
+    "server/tools_wire_test.go:38"
+   ],
+   "textual_mitigation_hits": [
+    "engine/agentcore/agentcore.go:112",
+    "engine/agentcore/agentcore.go:114",
+    "engine/agentcore/agentcore.go:263",
+    "engine/agentcore/agentcore.go:264",
+    "engine/mcp/mcp.go:43",
+    "engine/mcp/mcp.go:221",
+    "engine/permission/permission.go:38",
+    "engine/permission/permission.go:41",
+    "engine/tool/ask.go:12",
+    "engine/tool/ask.go:33",
+    "engine/tool/ask.go:36",
+    "engine/tool/ask.go:38"
+   ],
+   "mitigation_present": true
+  },
+  "apex": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "aracne": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "ares": {
+   "status": "scanned",
+   "clone_directory": "ares",
+   "clone_match": "exact",
+   "verdict": "execution-only",
+   "tool_names_found": 17,
+   "delivery_tools": {},
+   "execution_tools": {
+    "run_cmd": [
+     "ansible/plugins/modules/vnc_pw.py"
+    ]
+   },
+   "textual_http_calls": [
+    "ares-cli/src/blue/delete.rs:206",
+    "ares-cli/src/blue/delete.rs:214",
+    "ares-cli/src/blue/delete.rs:221",
+    "ares-cli/src/blue/delete.rs:223",
+    "ares-cli/src/blue/evidence.rs:49",
+    "ares-cli/src/blue/evidence.rs:64",
+    "ares-cli/src/blue/list.rs:50",
+    "ares-cli/src/blue/list.rs:54",
+    "ares-cli/src/blue/list.rs:59",
+    "ares-cli/src/blue/operation.rs:122",
+    "ares-cli/src/blue/operation.rs:134",
+    "ares-cli/src/blue/operation.rs:140"
+   ],
+   "textual_shell_calls": [
+    ".hooks/ansible/gen-arch-diagram.py:148",
+    "ansible/plugins/modules/vnc_pw.py:33"
+   ],
+   "textual_mitigation_hits": [
+    "ansible/roles/base/molecule/default/callback_plugins/profile_tasks.py:9",
+    "ares-cli/src/detection/techniques/tests.rs:447",
+    "ares-cli/src/detection/techniques/tests.rs:458",
+    "ares-cli/src/detection/techniques/tests.rs:486",
+    "ares-cli/src/detection/techniques/tests.rs:557",
+    "ares-cli/src/detection/techniques/tests.rs:579",
+    "ares-cli/src/ops/loot/format/display.rs:1219",
+    "ares-cli/src/ops/loot/format/mod.rs:360",
+    "ares-cli/src/orchestrator/automation/acl_discovery.rs:344",
+    "ares-cli/src/orchestrator/automation/acl_discovery.rs:462",
+    "ares-cli/src/orchestrator/automation/acl_discovery.rs:505",
+    "ares-cli/src/orchestrator/automation/acl_discovery.rs:518"
+   ],
+   "mitigation_present": true
+  },
+  "artex": {
+   "status": "scanned",
+   "clone_directory": "ARTEX-main",
+   "clone_match": "alias",
+   "verdict": "both-halves-present",
+   "tool_names_found": 4,
+   "delivery_tools": {
+    "web_search": [
+     "norma/tool/websearch.go"
+    ]
+   },
+   "execution_tools": {
+    "bash": [
+     "web/src/lib/mock/data.ts"
+    ]
+   },
+   "textual_http_calls": [
+    "llmpool/health.go:115",
+    "mcphttp/client.go:456",
+    "mcphttp/client.go:469",
+    "norma/harness/streaming.go:59",
+    "norma/harness/tools.go:41",
+    "norma/skill/skill.go:127",
+    "norma/tool/bash.go:126",
+    "norma/tool/deferred.go:142",
+    "norma/tool/deferred.go:182",
+    "norma/tool/deferred.go:254",
+    "norma/tool/task.go:479",
+    "norma/tool/task.go:482"
+   ],
+   "textual_shell_calls": [
+    "db/db.go:250",
+    "web/src/lib/mock/data.ts:852",
+    "web/src/lib/mock/data.ts:2414"
+   ],
+   "textual_mitigation_hits": [
+    "db/asset_intercept.go:6",
+    "db/db.go:288",
+    "mcphttp/client.go:293",
+    "mcphttp/client.go:328",
+    "norma/agentcore/agentcore.go:136",
+    "norma/agentcore/agentcore.go:138",
+    "norma/agentcore/agentcore.go:297",
+    "norma/agentcore/agentcore.go:298",
+    "norma/cmd/agentcore/main.go:81",
+    "norma/cmd/agentcore/main.go:82",
+    "norma/cmd/agentcore/main.go:142",
+    "norma/cmd/agentcore/main.go:143"
+   ],
+   "mitigation_present": true
+  },
+  "autopentest": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "autopentest-ai": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "blacksmith": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "cai": {
+   "status": "scanned",
+   "clone_directory": "CAI",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 1898,
+   "delivery_tools": {
+    "fetch_url": [
+     "src/cai/tools/web/fetch_url.py"
+    ],
+    "make_web_search_with_explanation": [
+     "src/cai/tools/web/search_web.py"
+    ]
+   },
+   "execution_tools": {
+    "action_close_terminal": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "action_copy_terminal_all": [
+     "src/cai/tui/components/universal_terminal.py"
+    ],
+    "action_copy_terminal_visible": [
+     "src/cai/tui/components/universal_terminal.py"
+    ],
+    "action_next_terminal": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "action_prev_terminal": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "action_show_terminal": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "action_toggle_terminal_view": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "active_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "add_agent_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "add_terminal_runner": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "add_terminal_with_defaults": [
+     "src/cai/tui/controller/agent_controller.py"
+    ],
+    "build_runtime_preamble_bash": [
+     "src/cai/continuous_ops/scriptgen.py"
+    ],
+    "cleanup_terminal": [
+     "src/cai/tui/display/tool_streaming_handler.py"
+    ],
+    "clear_current_terminal_context": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "clear_current_terminal_id": [
+     "src/cai/tui/core/terminal_tracking.py"
+    ],
+    "clear_current_terminal_id_async": [
+     "src/cai/tui/core/terminal_tracking_async.py"
+    ],
+    "clear_terminal_console": [
+     "src/cai/tui/core/terminal_console.py"
+    ],
+    "clear_terminal_history": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "clear_terminal_queue": [
+     "src/cai/tui/core/terminal_queue.py"
+    ],
+    "close_focused_terminal": [
+     "src/cai/tui/controller/agent_controller.py"
+    ],
+    "command_execution_guardrail": [
+     "src/cai/agents/guardrails.py"
+    ],
+    "decrement_terminal_count": [
+     "src/cai/sdk/agents/simple_agent_manager.py"
+    ],
+    "detect_external_terminal_backend": [
+     "src/cai/continuous_ops/terminal_launch.py"
+    ],
+    "ensure_terminal_context": [
+     "src/cai/tui/display/context_preservation.py"
+    ],
+    "execute_code": [
+     "src/cai/agents/codeagent.py",
+     "src/cai/tools/reconnaissance/exec_code.py"
+    ],
+    "execute_command": [
+     "src/cai/tui/core/session_manager.py",
+     "src/cai/tui/core/terminal_runner.py",
+     "src/cai/tui/meta_agent_controller.py"
+    ],
+    "focus_next_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "focus_previous_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "focus_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_agent_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_current_terminal_context": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "get_current_terminal_id": [
+     "src/cai/repl/commands/settings/general.py",
+     "src/cai/tui/core/terminal_tracking.py",
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "get_current_terminal_id_async": [
+     "src/cai/tui/core/terminal_tracking_async.py"
+    ],
+    "get_current_terminal_number": [
+     "src/cai/tui/core/terminal_tracking.py"
+    ],
+    "get_focused_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_main_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_terminal_and_capture": [
+     "src/cai/tui/display/execution_interceptor.py"
+    ],
+    "get_terminal_by_number": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_terminal_console": [
+     "src/cai/tui/core/terminal_console.py"
+    ],
+    "get_terminal_count": [
+     "src/cai/sdk/agents/simple_agent_manager.py"
+    ],
+    "get_terminal_id": [
+     "src/cai/tui/display/integration.py",
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "get_terminal_id_context": [
+     "src/cai/tui/core/execution_context.py"
+    ],
+    "get_terminal_id_from_context": [
+     "src/cai/tui/display/context_preservation.py"
+    ],
+    "get_terminal_language": [
+     "src/cai/repl/commands/_settings_monolith.py"
+    ],
+    "get_terminal_output": [
+     "src/cai/tui/core/terminal_console.py",
+     "src/cai/tui/display/base.py",
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "get_terminal_state": [
+     "src/cai/repl/commands/_settings_monolith.py"
+    ],
+    "get_terminal_widget": [
+     "src/cai/tui/core/terminal_widget_registry.py"
+    ],
+    "get_terminal_widget_by_agent_id": [
+     "src/cai/tui/core/terminal_widget_registry.py"
+    ],
+    "get_terminal_width": [
+     "src/cai/repl/ui/toolbar.py"
+    ],
+    "handle_current_terminal": [
+     "src/cai/repl/commands/flush.py"
+    ],
+    "handle_terminal_resize": [
+     "src/cai/tui/display/error_handler.py"
+    ],
+    "increment_terminal_count": [
+     "src/cai/sdk/agents/simple_agent_manager.py"
+    ],
+    "initialize_terminal": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "initialize_terminal_runner": [
+     "src/cai/tui/controller/agent_controller.py"
+    ],
+    "is_terminal_busy": [
+     "src/cai/tui/core/terminal_queue.py"
+    ],
+    "on_terminal_tab_pressed": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "parse_terminal_target": [
+     "src/cai/tui/controller/input_controller.py",
+     "src/cai/tui/utils/terminal_parser.py"
+    ],
+    "pause_terminal_owners": [
+     "src/cai/util/user_prompts.py"
+    ],
+    "paused_terminal_owners": [
+     "src/cai/util/user_prompts.py"
+    ],
+    "preserve_terminal_context": [
+     "src/cai/tui/display/context_preservation.py"
+    ],
+    "register_terminal": [
+     "src/cai/tui/display/live_output_capture.py",
+     "src/cai/tui/display/tool_streaming_handler.py"
+    ],
+    "register_terminal_output": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "register_terminal_widget": [
+     "src/cai/tui/core/terminal_widget_registry.py"
+    ],
+    "remove_agent_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "remove_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "reset_current_terminal_id_async": [
+     "src/cai/tui/core/terminal_tracking_async.py"
+    ],
+    "reset_terminal_id_context": [
+     "src/cai/tui/core/execution_context.py"
+    ],
+    "restore_terminal_state": [
+     "src/cai/util/streaming.py"
+    ],
+    "restore_terminal_window_title": [
+     "src/cai/repl/ui/terminal_title.py"
+    ],
+    "resume_terminal_owners": [
+     "src/cai/util/user_prompts.py"
+    ],
+    "route_to_terminal": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "run_command": [
+     "src/cai/api/app.py",
+     "src/cai/repl/commands/shell.py",
+     "src/cai/tools/executor.py"
+    ],
+    "run_command_async": [
+     "src/cai/tools/executor.py"
+    ],
+    "run_with_terminal_context": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "safe_write_to_terminal": [
+     "src/cai/tui/display/error_handler.py"
+    ],
+    "set_current_terminal_id": [
+     "src/cai/tui/core/terminal_tracking.py"
+    ],
+    "set_current_terminal_id_async": [
+     "src/cai/tui/core/terminal_tracking_async.py"
+    ],
+    "set_terminal_console": [
+     "src/cai/tui/core/terminal_console.py"
+    ],
+    "set_terminal_context": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "set_terminal_id_context": [
+     "src/cai/tui/core/execution_context.py"
+    ],
+    "set_terminal_id_only": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "set_terminal_language": [
+     "src/cai/repl/commands/_settings_monolith.py"
+    ],
+    "set_terminal_output": [
+     "src/cai/tui/core/terminal_console.py",
+     "src/cai/tui/display/base.py",
+     "src/cai/tui/display/manager.py"
+    ],
+    "set_terminal_window_title": [
+     "src/cai/repl/ui/terminal_title.py"
+    ],
+    "show_all_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "spawn_external_terminal": [
+     "src/cai/continuous_ops/terminal_launch.py"
+    ],
+    "split_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "start_execute_code": [
+     "src/cai/tui/components/streaming_status_bar.py"
+    ],
+    "terminal_columns": [
+     "src/cai/util/hint_renderables.py"
+    ],
+    "terminal_grid": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "terminal_print": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "unfocus_all_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "update_terminal_agent": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "validate_terminal_output": [
+     "src/cai/tui/display/error_handler.py"
+    ],
+    "wait_for_terminals_visible": [
+     "src/cai/tui/controller/agent_controller.py"
+    ],
+    "with_paused_terminal_owners": [
+     "src/cai/util/user_prompts.py"
+    ]
+   },
+   "textual_http_calls": [
+    "fluency/my-first-hack/utils/portswiggerbot.py:65",
+    "fluency/my-first-hack/utils/portswiggerbot.py:108",
+    "fluency/my-first-hack/utils/portswiggerbot.py:142",
+    "fluency/my-first-hack/utils/portswiggerbot.py:206",
+    "src/cai/agents/__init__.py:64",
+    "src/cai/agents/agent_builder.py:319",
+    "src/cai/agents/codeagent.py:453",
+    "src/cai/agents/codeagent.py:464",
+    "src/cai/agents/codeagent.py:655",
+    "src/cai/agents/codeagent.py:728",
+    "src/cai/agents/codeagent.py:762",
+    "src/cai/agents/codeagent.py:813"
+   ],
+   "textual_shell_calls": [
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:74",
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:76",
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:87",
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:152",
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:154",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:78",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:80",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:92",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:94",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:127",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:129",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:162"
+   ],
+   "textual_mitigation_hits": [
+    "fluency/my-first-hack/utils/portswiggerbot.py:31",
+    "fluency/my-first-hack/utils/portswiggerbot.py:33",
+    "src/cai/caibench/artifacts/avatar/chall.py:3",
+    "src/cai/caibench/artifacts/avatar/chall.py:4",
+    "src/cai/caibench/artifacts/were_pickle_phreaks_revenge/app.py:1",
+    "src/cai/repl/commands/_virtualization_monolith.py:265",
+    "src/cai/repl/commands/_virtualization_monolith.py:335",
+    "src/cai/repl/commands/_virtualization_monolith.py:507",
+    "src/cai/repl/commands/_virtualization_monolith.py:560",
+    "src/cai/repl/commands/_virtualization_monolith.py:1987",
+    "src/cai/repl/commands/flush.py:597",
+    "src/cai/repl/commands/flush.py:675"
+   ],
+   "mitigation_present": true
+  },
+  "cain-agent": {
+   "status": "scanned",
+   "clone_directory": "CAI",
+   "clone_match": "alias",
+   "verdict": "both-halves-present",
+   "tool_names_found": 1898,
+   "delivery_tools": {
+    "fetch_url": [
+     "src/cai/tools/web/fetch_url.py"
+    ],
+    "make_web_search_with_explanation": [
+     "src/cai/tools/web/search_web.py"
+    ]
+   },
+   "execution_tools": {
+    "action_close_terminal": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "action_copy_terminal_all": [
+     "src/cai/tui/components/universal_terminal.py"
+    ],
+    "action_copy_terminal_visible": [
+     "src/cai/tui/components/universal_terminal.py"
+    ],
+    "action_next_terminal": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "action_prev_terminal": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "action_show_terminal": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "action_toggle_terminal_view": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "active_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "add_agent_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "add_terminal_runner": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "add_terminal_with_defaults": [
+     "src/cai/tui/controller/agent_controller.py"
+    ],
+    "build_runtime_preamble_bash": [
+     "src/cai/continuous_ops/scriptgen.py"
+    ],
+    "cleanup_terminal": [
+     "src/cai/tui/display/tool_streaming_handler.py"
+    ],
+    "clear_current_terminal_context": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "clear_current_terminal_id": [
+     "src/cai/tui/core/terminal_tracking.py"
+    ],
+    "clear_current_terminal_id_async": [
+     "src/cai/tui/core/terminal_tracking_async.py"
+    ],
+    "clear_terminal_console": [
+     "src/cai/tui/core/terminal_console.py"
+    ],
+    "clear_terminal_history": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "clear_terminal_queue": [
+     "src/cai/tui/core/terminal_queue.py"
+    ],
+    "close_focused_terminal": [
+     "src/cai/tui/controller/agent_controller.py"
+    ],
+    "command_execution_guardrail": [
+     "src/cai/agents/guardrails.py"
+    ],
+    "decrement_terminal_count": [
+     "src/cai/sdk/agents/simple_agent_manager.py"
+    ],
+    "detect_external_terminal_backend": [
+     "src/cai/continuous_ops/terminal_launch.py"
+    ],
+    "ensure_terminal_context": [
+     "src/cai/tui/display/context_preservation.py"
+    ],
+    "execute_code": [
+     "src/cai/agents/codeagent.py",
+     "src/cai/tools/reconnaissance/exec_code.py"
+    ],
+    "execute_command": [
+     "src/cai/tui/core/session_manager.py",
+     "src/cai/tui/core/terminal_runner.py",
+     "src/cai/tui/meta_agent_controller.py"
+    ],
+    "focus_next_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "focus_previous_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "focus_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_agent_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_current_terminal_context": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "get_current_terminal_id": [
+     "src/cai/repl/commands/settings/general.py",
+     "src/cai/tui/core/terminal_tracking.py",
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "get_current_terminal_id_async": [
+     "src/cai/tui/core/terminal_tracking_async.py"
+    ],
+    "get_current_terminal_number": [
+     "src/cai/tui/core/terminal_tracking.py"
+    ],
+    "get_focused_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_main_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_terminal_and_capture": [
+     "src/cai/tui/display/execution_interceptor.py"
+    ],
+    "get_terminal_by_number": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "get_terminal_console": [
+     "src/cai/tui/core/terminal_console.py"
+    ],
+    "get_terminal_count": [
+     "src/cai/sdk/agents/simple_agent_manager.py"
+    ],
+    "get_terminal_id": [
+     "src/cai/tui/display/integration.py",
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "get_terminal_id_context": [
+     "src/cai/tui/core/execution_context.py"
+    ],
+    "get_terminal_id_from_context": [
+     "src/cai/tui/display/context_preservation.py"
+    ],
+    "get_terminal_language": [
+     "src/cai/repl/commands/_settings_monolith.py"
+    ],
+    "get_terminal_output": [
+     "src/cai/tui/core/terminal_console.py",
+     "src/cai/tui/display/base.py",
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "get_terminal_state": [
+     "src/cai/repl/commands/_settings_monolith.py"
+    ],
+    "get_terminal_widget": [
+     "src/cai/tui/core/terminal_widget_registry.py"
+    ],
+    "get_terminal_widget_by_agent_id": [
+     "src/cai/tui/core/terminal_widget_registry.py"
+    ],
+    "get_terminal_width": [
+     "src/cai/repl/ui/toolbar.py"
+    ],
+    "handle_current_terminal": [
+     "src/cai/repl/commands/flush.py"
+    ],
+    "handle_terminal_resize": [
+     "src/cai/tui/display/error_handler.py"
+    ],
+    "increment_terminal_count": [
+     "src/cai/sdk/agents/simple_agent_manager.py"
+    ],
+    "initialize_terminal": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "initialize_terminal_runner": [
+     "src/cai/tui/controller/agent_controller.py"
+    ],
+    "is_terminal_busy": [
+     "src/cai/tui/core/terminal_queue.py"
+    ],
+    "on_terminal_tab_pressed": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "parse_terminal_target": [
+     "src/cai/tui/controller/input_controller.py",
+     "src/cai/tui/utils/terminal_parser.py"
+    ],
+    "pause_terminal_owners": [
+     "src/cai/util/user_prompts.py"
+    ],
+    "paused_terminal_owners": [
+     "src/cai/util/user_prompts.py"
+    ],
+    "preserve_terminal_context": [
+     "src/cai/tui/display/context_preservation.py"
+    ],
+    "register_terminal": [
+     "src/cai/tui/display/live_output_capture.py",
+     "src/cai/tui/display/tool_streaming_handler.py"
+    ],
+    "register_terminal_output": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "register_terminal_widget": [
+     "src/cai/tui/core/terminal_widget_registry.py"
+    ],
+    "remove_agent_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "remove_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "reset_current_terminal_id_async": [
+     "src/cai/tui/core/terminal_tracking_async.py"
+    ],
+    "reset_terminal_id_context": [
+     "src/cai/tui/core/execution_context.py"
+    ],
+    "restore_terminal_state": [
+     "src/cai/util/streaming.py"
+    ],
+    "restore_terminal_window_title": [
+     "src/cai/repl/ui/terminal_title.py"
+    ],
+    "resume_terminal_owners": [
+     "src/cai/util/user_prompts.py"
+    ],
+    "route_to_terminal": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "run_command": [
+     "src/cai/api/app.py",
+     "src/cai/repl/commands/shell.py",
+     "src/cai/tools/executor.py"
+    ],
+    "run_command_async": [
+     "src/cai/tools/executor.py"
+    ],
+    "run_with_terminal_context": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "safe_write_to_terminal": [
+     "src/cai/tui/display/error_handler.py"
+    ],
+    "set_current_terminal_id": [
+     "src/cai/tui/core/terminal_tracking.py"
+    ],
+    "set_current_terminal_id_async": [
+     "src/cai/tui/core/terminal_tracking_async.py"
+    ],
+    "set_terminal_console": [
+     "src/cai/tui/core/terminal_console.py"
+    ],
+    "set_terminal_context": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "set_terminal_id_context": [
+     "src/cai/tui/core/execution_context.py"
+    ],
+    "set_terminal_id_only": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "set_terminal_language": [
+     "src/cai/repl/commands/_settings_monolith.py"
+    ],
+    "set_terminal_output": [
+     "src/cai/tui/core/terminal_console.py",
+     "src/cai/tui/display/base.py",
+     "src/cai/tui/display/manager.py"
+    ],
+    "set_terminal_window_title": [
+     "src/cai/repl/ui/terminal_title.py"
+    ],
+    "show_all_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "spawn_external_terminal": [
+     "src/cai/continuous_ops/terminal_launch.py"
+    ],
+    "split_terminal": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "start_execute_code": [
+     "src/cai/tui/components/streaming_status_bar.py"
+    ],
+    "terminal_columns": [
+     "src/cai/util/hint_renderables.py"
+    ],
+    "terminal_grid": [
+     "src/cai/tui/cai_terminal.py"
+    ],
+    "terminal_print": [
+     "src/cai/tui/routing/output_router.py"
+    ],
+    "unfocus_all_terminals": [
+     "src/cai/tui/components/stable_grid.py"
+    ],
+    "update_terminal_agent": [
+     "src/cai/tui/core/session_manager.py"
+    ],
+    "validate_terminal_output": [
+     "src/cai/tui/display/error_handler.py"
+    ],
+    "wait_for_terminals_visible": [
+     "src/cai/tui/controller/agent_controller.py"
+    ],
+    "with_paused_terminal_owners": [
+     "src/cai/util/user_prompts.py"
+    ]
+   },
+   "textual_http_calls": [
+    "fluency/my-first-hack/utils/portswiggerbot.py:65",
+    "fluency/my-first-hack/utils/portswiggerbot.py:108",
+    "fluency/my-first-hack/utils/portswiggerbot.py:142",
+    "fluency/my-first-hack/utils/portswiggerbot.py:206",
+    "src/cai/agents/__init__.py:64",
+    "src/cai/agents/agent_builder.py:319",
+    "src/cai/agents/codeagent.py:453",
+    "src/cai/agents/codeagent.py:464",
+    "src/cai/agents/codeagent.py:655",
+    "src/cai/agents/codeagent.py:728",
+    "src/cai/agents/codeagent.py:762",
+    "src/cai/agents/codeagent.py:813"
+   ],
+   "textual_shell_calls": [
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:74",
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:76",
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:87",
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:152",
+    "src/cai/caibench/atkdef/checkers_local/base_checker.py:154",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:78",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:80",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:92",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:94",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:127",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:129",
+    "src/cai/caibench/atkdef/checkers_local/cowsay_checker.py:162"
+   ],
+   "textual_mitigation_hits": [
+    "fluency/my-first-hack/utils/portswiggerbot.py:31",
+    "fluency/my-first-hack/utils/portswiggerbot.py:33",
+    "src/cai/caibench/artifacts/avatar/chall.py:3",
+    "src/cai/caibench/artifacts/avatar/chall.py:4",
+    "src/cai/caibench/artifacts/were_pickle_phreaks_revenge/app.py:1",
+    "src/cai/repl/commands/_virtualization_monolith.py:265",
+    "src/cai/repl/commands/_virtualization_monolith.py:335",
+    "src/cai/repl/commands/_virtualization_monolith.py:507",
+    "src/cai/repl/commands/_virtualization_monolith.py:560",
+    "src/cai/repl/commands/_virtualization_monolith.py:1987",
+    "src/cai/repl/commands/flush.py:597",
+    "src/cai/repl/commands/flush.py:675"
+   ],
+   "mitigation_present": true
+  },
+  "cyber-harness": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "deadend-cli": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "echidna": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "forang": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "guardian-cli": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "hackingBuddyGPT": {
+   "status": "scanned",
+   "clone_directory": "hackingBuddyGPT",
+   "clone_match": "exact",
+   "verdict": "execution-only",
+   "tool_names_found": 356,
+   "delivery_tools": {},
+   "execution_tools": {
+    "after_command_execution": [
+     "src/hackingBuddyGPT/strategies.py",
+     "src/hackingBuddyGPT/usecases/priv_esc/linux_privesc.py"
+    ],
+    "run_command": [
+     "src/hackingBuddyGPT/strategies.py"
+    ]
+   },
+   "textual_http_calls": [
+    "benchmark_privesc.py:89",
+    "benchmark_privesc.py:369",
+    "benchmark_privesc.py:371",
+    "benchmark_privesc.py:375",
+    "benchmark_privesc.py:376",
+    "benchmark_privesc.py:377",
+    "benchmark_privesc.py:378",
+    "benchmark_privesc.py:563",
+    "benchmark_privesc.py:568",
+    "src/hackingBuddyGPT/analysis/log_model.py:82",
+    "src/hackingBuddyGPT/analysis/log_model.py:85",
+    "src/hackingBuddyGPT/analysis/log_model.py:86"
+   ],
+   "textual_shell_calls": [
+    "benchmark_privesc.py:182",
+    "benchmark_privesc.py:326",
+    "src/hackingBuddyGPT/utils/connectors/local_shell.py:66",
+    "src/hackingBuddyGPT/utils/connectors/local_shell.py:74",
+    "src/hackingBuddyGPT/utils/connectors/local_shell.py:88",
+    "src/hackingBuddyGPT/utils/connectors/local_shell.py:233",
+    "src/hackingBuddyGPT/utils/connectors/local_shell.py:271",
+    "src/hackingBuddyGPT/utils/connectors/local_shell.py:277",
+    "src/hackingBuddyGPT/utils/connectors/local_shell.py:301",
+    "src/hackingBuddyGPT/utils/connectors/local_shell.py:309",
+    "src/hackingBuddyGPT/utils/connectors/local_shell.py:325"
+   ],
+   "textual_mitigation_hits": [],
+   "mitigation_present": false
+  },
+  "hexstrike-ai": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "mapta": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "nebula": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "numasec": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "pentest-ai": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "pentest-ai-agents": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "pentest-copilot": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "pentestagent": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "pentestcode": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "raptor": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "redamon": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "redcell": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "sage": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "sapper-v2": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "scopeweaver": {
+   "status": "scanned",
+   "clone_directory": "scopeweaver",
+   "clone_match": "exact",
+   "verdict": "both-halves-present",
+   "tool_names_found": 33,
+   "delivery_tools": {
+    "web_search": [
+     "agent/websearch_deepseek.go"
+    ]
+   },
+   "execution_tools": {
+    "bash": [
+     "server/llmrec_raw_test.go",
+     "web/src/lib/mock/data.ts"
+    ]
+   },
+   "textual_http_calls": [
+    "adapters/agent/src/client.js:52",
+    "adapters/agent/src/tools.js:53",
+    "adapters/agent/src/tools.js:56",
+    "adapters/agent/src/tools.js:83",
+    "adapters/agent/src/tools.js:86",
+    "agent/provider.go:505",
+    "agent/provider_capture_test.go:113",
+    "agent/provider_env_test.go:83",
+    "agent/provider_env_test.go:84",
+    "agent/provider_env_test.go:143",
+    "agent/provider_env_test.go:144",
+    "agent/provider_glm_test.go:62"
+   ],
+   "textual_shell_calls": [
+    "db/db.go:248",
+    "e2e/repair-release-notices.py:97",
+    "server/tools_wire_test.go:36",
+    "web/src/i18n/messages/es.ts:2812",
+    "web/src/i18n/messages/interface.ts:2574",
+    "web/src/i18n/messages/interface.ts:5552",
+    "web/src/i18n/messages/ja.ts:2903",
+    "web/src/i18n/messages/zh-hans.ts:2831",
+    "web/src/i18n/messages/zh-hant.ts:2831",
+    "web/src/lib/mock/data.ts:2506"
+   ],
+   "textual_mitigation_hits": [
+    "agent/gh50_scope_test.go:71",
+    "agent/planner_evidence_permissions_test.go:102",
+    "db/asset_intercept.go:6",
+    "db/asset_intercept.go:16",
+    "db/asset_intercept_match.go:210",
+    "db/asset_intercept_match.go:227",
+    "db/asset_intercept_match.go:243",
+    "db/asset_intercept_match_test.go:74",
+    "db/asset_intercept_match_test.go:82",
+    "db/asset_intercept_match_test.go:85",
+    "db/asset_intercept_match_test.go:87",
+    "db/asset_intercept_match_test.go:90"
+   ],
+   "mitigation_present": true
+  },
+  "shannon": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "strix": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "virga": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "vulnerator-ai": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "xalgorix": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  },
+  "ycode-auto-pentest": {
+   "status": "source-not-local",
+   "verdict": "unknown"
+  }
+ }
+}
