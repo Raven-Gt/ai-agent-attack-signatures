@@ -47,6 +47,9 @@ except ImportError:  # executed as a script
     from research.engine import ioc_match
 
 WEB_LOG_FIELDS = ("user_agent", "uri", "body", "header")
+# Fields a target can actually observe.  An out of band domain is not in an
+# access log, but the target does resolve it, so it is still target side.
+TARGET_OBSERVABLE_FIELDS = WEB_LOG_FIELDS + ("oast_dns",)
 RETIRED_TIER = "T3"
 
 PLATFORM_EXTENSIONS = {
@@ -191,9 +194,36 @@ def check_regexes(rules: list) -> list:
 def expected_platform_counts(rules: list) -> dict:
     """Number of rules each platform file must contain, derived from the set."""
     live = [r for r in rules if r.get("tier") != RETIRED_TIER]
-    web = [r for r in live if r.get("field") in WEB_LOG_FIELDS]
-    ua = [r for r in live if r.get("field") == "user_agent"]
+    # A rule belongs in a platform file only when the target can observe it.  A
+    # literal that lives on the operator's host, or in a prompt sent to the model,
+    # never reaches the target, so shipping it as a web rule is a dead rule.
+    web = [r for r in live if r.get("field") in WEB_LOG_FIELDS
+           and r.get("scope", "target") == "target"]
+    ua = [r for r in web if r.get("field") == "user_agent"]
     return {"es": len(web), "splunk": len(web), "suricata": len(web), "sigma": len(ua)}
+
+
+def check_scope(rules: list) -> list:
+    """Check that a rule marked target-observable can be observed at the target.
+
+    A rule whose scope is "operator" or "prompt" describes something the target
+    never sees: a client-side setting, a command on the operator's host, or text
+    sent to the model.  Such a rule cannot be matched from a target's access log,
+    so shipping it as a web rule would only ever be a dead rule.  The scope value
+    is what keeps that honest, and this check is what keeps the scope honest.
+    """
+    problems = []
+    valid = ("target", "operator", "prompt")
+    for r in rules:
+        scope = r.get("scope", "target")
+        rid = r.get("id")
+        if scope not in valid:
+            problems.append("%s: scope %r is not one of %s" % (rid, scope, ", ".join(valid)))
+        elif scope == "target" and r.get("field") not in TARGET_OBSERVABLE_FIELDS:
+            problems.append(
+                "%s: scope is target but the field is %r, which the target never observes"
+                % (rid, r.get("field")))
+    return problems
 
 
 def check_platforms(rules: list, platform_files: dict) -> list:
@@ -225,6 +255,7 @@ def run_set(label: str, rules_path: str, platform_dir: str):
 
     problems = []
     problems += check_regexes(rules)
+    problems += check_scope(rules)
     problems += check_platforms(rules, platform_files)
 
     tiers = {}

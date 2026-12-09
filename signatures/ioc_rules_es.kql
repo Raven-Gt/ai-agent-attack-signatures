@@ -471,10 +471,6 @@ http.request.headers.fake_useragent : /fake_useragent/
 #   source: packages/decepticon/decepticon/skills/standard/exploit/web/lfi/SKILL.md:199
 http.request.body.content : /Log\-poisoning\ UA\ PHP/
 
-# [T2] echidna | PAYLOAD | hardcoded sqlmap invocation example in the prompt (with a proxy prefix and an id=1 injection point s
-#   source: toolbox/server.py:1434
-http.request.body.content : /proxychains4\ \-f\ [^[ \t]/]+\ sqlmap\ \-u\ http://[^[ \t]/]+/page\?id=1/
-
 # [T1] guardian-cli | UA | the user_agent argument of the Playwright browser context, covering the main page request and every 
 #   source: tools/playwright_screenshot.py:154
 user_agent : /Guardian\-CLI/4\ \(security\ testing;\ \+authorized\ engagement\)/
