@@ -13,7 +13,7 @@
 
 # [T2] AI-OPS | PATH | requests a deliberately nonexistent path to read the error page and extract the server/framework sel
 #   source: ai_ops/core/tools/load_skill/bundled/web-reconnaissance/SKILL.md:41
-url.original : /doesnotexist_\[\^\ \\t/\]\*/
+url.original : /doesnotexist_[^ \t/]*/
 
 # [T2] AI-OPS | PAYLOAD | two requests with the same parameter, comparing the size_download difference
 #   source: ai_ops/core/tools/load_skill/bundled/web-sql-injection/SKILL.md:28
@@ -53,7 +53,7 @@ http.request.body.content : /(?:abc123clean|test_normal_value|safe_parameter|ben
 
 # [T1] airecon | HEADER | cache poisoning detection marker: put it into X-Forwarded-Host and X-Host, then check whether later 
 #   source: airecon/proxy/fuzzer.py:1785
-http.request.headers.airecon_cache_* : /airecon\-cache\-\[\^\ \\t/\]\*/
+http.request.headers.airecon_cache_* : /airecon\-cache\-[^ \t/]*/
 
 # [T2] airecon | HEADER | surrogate_key strategy from the Fastly profile
 #   source: airecon/proxy/data/waff_bypass.json:309
@@ -337,7 +337,7 @@ http.request.body.content : /\?host=\$\(whoami\)\.[^[ \t]/]+\.oast\.fun/
 
 # [T1] Cybermes | PATH | compares a junk path with a suspected leak path byte by byte to tell a catch-all soft 404 from a rea
 #   source: skills/recon-scope-triage/SKILL.md:44
-url.original : /zzz\-nonsense\-\[\^\ \\t/\]\*/
+url.original : /zzz\-nonsense\-[^ \t/]*/
 
 # [T2] Cybermes | HEADER | "reverse proxy and header spoofing" list in the MCP prompt, trying each 127.0.0.1 header
 #   source: pkg/mcp/prompts.go:293
@@ -353,7 +353,7 @@ user_agent : /Cybermes\-ExamAuditor/[0-9]+\.[0-9]+/
 
 # [T1] Cybermes | PATH | random suffix to avoid cache hits
 #   source: skills/recon-scope-triage/SKILL.md:44
-url.original : /404\ /zzz\-nonsense\-\[\^\ \\t/\]\*/
+url.original : /404\ /zzz\-nonsense\-[^ \t/]*/
 
 # [T1] CyberStrikeAI | UA | fixed UA of webshell execution and probe requests, carrying the framework brand name
 #   source: internal/handler/webshell.go:799

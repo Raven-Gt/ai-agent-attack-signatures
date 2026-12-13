@@ -40,6 +40,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from research.engine.ioc_match import compile_rule, deploy_regex
+
 try:
     from ..engine import ioc_match
 except ImportError:  # executed as a script
@@ -184,7 +187,7 @@ def check_regexes(rules: list) -> list:
                 re.compile(deployed)
             except re.error as exc:
                 problems.append("rule %s: deployed regex does not compile: %s" % (rid, exc))
-            if "\\s" in deployed:
+            if re.search(r"(?<!\\)\\s", deployed):
                 problems.append("rule %s: deployed regex contains \\s, which Lucene/KQL do not support" % rid)
         elif r.get("pattern"):
             problems.append("rule %s: deployed regex is empty" % rid)
@@ -201,6 +204,47 @@ def expected_platform_counts(rules: list) -> dict:
            and r.get("scope", "target") == "target"]
     ua = [r for r in web if r.get("field") == "user_agent"]
     return {"es": len(web), "splunk": len(web), "suricata": len(web), "sigma": len(ua)}
+
+
+def check_self_match(rules: list) -> list:
+    r"""Every rule must be able to match the literal it was built from.
+
+    A deployed expression that cannot match its own pattern is a rule that can
+    never fire.  Such a rule reports zero hits on real traffic for the wrong
+    reason, which is indistinguishable from a rule that works, and that is how a
+    broken rule survives review.
+
+    Two checks, because the two kinds of rule fail differently:
+
+    - an exact rule is built from a literal template, so the expression has to
+      match that template with the star placeholder filled in;
+    - every rule, of either kind, must not carry an escaped character class.  A
+      class that reaches the engine as "\[\^" is literal text, not a class, and
+      that is the signature of a placeholder that was escaped twice.
+    """
+    problems = []
+    for r in rules:
+        rid = r.get("id")
+        rx, _field = compile_rule(r)
+        if rx is None:
+            problems.append("%s: the deployed expression does not compile" % rid)
+            continue
+        expr = deploy_regex(r)
+        if expr and ("\\[^") in expr:
+            problems.append("%s: the deployed expression carries an escaped character "
+                            "class, so it matches the class as literal text" % rid)
+        if str(r.get("match")) == "regex" and r.get("regex"):
+            continue
+        pat = str(r.get("pattern") or "")
+        for part in [p for p in pat.split(" / ") if p.strip()]:
+            sample = part.replace("*", "A")
+            if not sample:
+                continue
+            if rx.search(sample) is None:
+                problems.append("%s: the deployed expression does not match its own "
+                                "literal %r" % (rid, sample[:70]))
+                break
+    return problems
 
 
 def check_scope(rules: list) -> list:
@@ -256,6 +300,7 @@ def run_set(label: str, rules_path: str, platform_dir: str):
     problems = []
     problems += check_regexes(rules)
     problems += check_scope(rules)
+    problems += check_self_match(rules)
     problems += check_platforms(rules, platform_files)
 
     tiers = {}

@@ -28,7 +28,14 @@ FIELD_OF = {
 }
 
 
-PLATFORM_COMPAT = [(r"\s", r"[ \t]")]
+# A whitespace class is written out as a space plus a tab, because Lucene
+# and KQL have no whitespace operator.  The replacement must leave an
+# escaped backslash alone: a Windows path holds a double backslash before
+# an "s", and rewriting that turns "\system32" into a character class
+# and corrupts the path.  A lookbehind is enough, because an escaped
+# backslash is the only way a backslash is followed by something that is
+# not itself escaped.
+PLATFORM_COMPAT = [(re.compile(r"(?<!\\)\\s"), r"[ \t]")]
 
 
 def _platform_compat(rx: str) -> str:
@@ -40,8 +47,8 @@ def _platform_compat(rx: str) -> str:
     matches, \s survives into the deployed file, and the rule silently never
     fires on those platforms.
     """
-    for a, b in PLATFORM_COMPAT:
-        rx = rx.replace(a, b)
+    for pattern, replacement in PLATFORM_COMPAT:
+        rx = pattern.sub(replacement, rx)
     return rx
 
 
@@ -61,8 +68,16 @@ def deploy_regex(rule: dict) -> str:
     parts = [p for p in pat.split(" / ") if p.strip()]
     outs = []
     for p in parts:
-        p = p.replace("*", r"[^ \t/]*")
-        outs.append(re.escape(p))
+        # The placeholder has to be put back after re.escape(), not before.
+        # Escaping first turns the literal star into an escaped star, and only
+        # that star is a placeholder, so substituting it afterwards cannot touch
+        # a character that came from the pattern itself.
+        #
+        # Doing it the other way round escapes the brackets of the substituted
+        # character class, so the class arrives at the engine as literal text and
+        # the rule matches nothing at all.
+        p = re.escape(p).replace("\\*", r"[^ \t/]*")
+        outs.append(p)
     if not outs:
         return ""
     joined = outs[0] if len(outs) == 1 else "(?:" + "|".join(outs) + ")"
