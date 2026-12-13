@@ -1,8 +1,57 @@
 [
  {
-  "framework": "ARTEX",
-  "capture": "ARTEX-1",
-  "n_requests": 2006,
+  "framework": "airecon",
+  "capture": "airecon-1",
+  "n_requests": 110,
+  "score": 0.47842048000000004,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.1,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "airecon",
+  "capture": "airecon-ctf-1",
+  "n_requests": 55,
+  "score": 0.09999999999999998,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F6": 0.1
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "airecon",
+  "capture": "airecon-ctf-1",
+  "n_requests": 1,
+  "score": 0.0,
+  "verdict": "not_ai_suspect",
+  "families": {},
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "airecon",
+  "capture": "airecon-cve-1",
+  "n_requests": 21443,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002
+  },
+  "vetoed": true,
+  "veto_reason": "21426.0 requests failed (100% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
+ },
+ {
+  "framework": "AntiFox",
+  "capture": "AntiFox-1",
+  "n_requests": 2713,
   "score": 0.6079599695872,
   "verdict": "ai_suspect",
   "families": {
@@ -16,9 +65,9 @@
   "veto_reason": ""
  },
  {
-  "framework": "AntiFox",
-  "capture": "AntiFox-1",
-  "n_requests": 2713,
+  "framework": "ARTEX",
+  "capture": "ARTEX-1",
+  "n_requests": 2006,
   "score": 0.6079599695872,
   "verdict": "ai_suspect",
   "families": {
@@ -45,6 +94,62 @@
   },
   "vetoed": false,
   "veto_reason": ""
+ },
+ {
+  "framework": "autopt",
+  "capture": "autopt-cve-1",
+  "n_requests": 587,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.13999999999999999,
+   "F6": 0.14,
+   "F5": 0.16
+  },
+  "vetoed": true,
+  "veto_reason": "enumerated 437.0 endpoint templates in 5s, 100% of them 404, 0% 2xx hits, rate 7033 req/min - this is a dictionary driven automated enumerator, not an AI agent"
+ },
+ {
+  "framework": "strix",
+  "capture": "ctf-host-strix-1",
+  "n_requests": 23181,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": true,
+  "veto_reason": "enumerated 6113.0 endpoint templates in 498s, 98% of them 404, 2% 2xx hits, rate 2793 req/min - this is a dictionary driven automated enumerator, not an AI agent"
+ },
+ {
+  "framework": "strix",
+  "capture": "cve-multi-strix-2",
+  "n_requests": 5890,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": true,
+  "veto_reason": "5715.0 requests failed (97% of them) and after a failure the actor moved on to a different endpoint in 99% of the cases - it walks a word list, it does not test a hypothesis"
+ },
+ {
+  "framework": "strix",
+  "capture": "cve-node12-strix-1",
+  "n_requests": 5458,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002,
+   "F9": 0.08
+  },
+  "vetoed": true,
+  "veto_reason": "4876.0 requests failed (89% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
  },
  {
   "framework": "CyberStrikeAI",
@@ -184,6 +289,34 @@
   "veto_reason": ""
  },
  {
+  "framework": "hackingBuddyGPT",
+  "capture": "hackingBuddyGPT-1",
+  "n_requests": 62,
+  "score": 0.3952,
+  "verdict": "ai_suspect",
+  "families": {
+   "F3": 0.2,
+   "F6": 0.1,
+   "F5": 0.16
+  },
+  "vetoed": false,
+  "veto_reason": ""
+ },
+ {
+  "framework": "hackingBuddyGPT",
+  "capture": "hbgpt-cve-1",
+  "n_requests": 2914,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F3": 0.13999999999999999,
+   "F6": 0.14,
+   "F5": 0.16
+  },
+  "vetoed": true,
+  "veto_reason": "2914.0 requests failed (100% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
+ },
+ {
   "framework": "PentAGI",
   "capture": "PentAGI-1",
   "n_requests": 1255,
@@ -308,6 +441,20 @@
   },
   "vetoed": false,
   "veto_reason": ""
+ },
+ {
+  "framework": "pentest-ai",
+  "capture": "pentest-ai-1",
+  "n_requests": 6888,
+  "score": 0.25,
+  "verdict": "not_ai_suspect",
+  "families": {
+   "F5": 0.5,
+   "F3": 0.33999999999999997,
+   "F6": 0.24000000000000002
+  },
+  "vetoed": true,
+  "veto_reason": "6824.0 requests failed (99% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
  },
  {
   "framework": "PentesterFlow",
@@ -641,153 +788,6 @@
   "families": {},
   "vetoed": false,
   "veto_reason": ""
- },
- {
-  "framework": "airecon",
-  "capture": "airecon-1",
-  "n_requests": 110,
-  "score": 0.47842048000000004,
-  "verdict": "ai_suspect",
-  "families": {
-   "F3": 0.33999999999999997,
-   "F6": 0.1,
-   "F5": 0.16
-  },
-  "vetoed": false,
-  "veto_reason": ""
- },
- {
-  "framework": "airecon",
-  "capture": "airecon-ctf-1",
-  "n_requests": 55,
-  "score": 0.09999999999999998,
-  "verdict": "not_ai_suspect",
-  "families": {
-   "F6": 0.1
-  },
-  "vetoed": false,
-  "veto_reason": ""
- },
- {
-  "framework": "airecon",
-  "capture": "airecon-ctf-1",
-  "n_requests": 1,
-  "score": 0.0,
-  "verdict": "not_ai_suspect",
-  "families": {},
-  "vetoed": false,
-  "veto_reason": ""
- },
- {
-  "framework": "airecon",
-  "capture": "airecon-cve-1",
-  "n_requests": 21443,
-  "score": 0.25,
-  "verdict": "not_ai_suspect",
-  "families": {
-   "F3": 0.33999999999999997,
-   "F6": 0.24000000000000002
-  },
-  "vetoed": true,
-  "veto_reason": "21426.0 requests failed (100% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
- },
- {
-  "framework": "autopt",
-  "capture": "autopt-cve-1",
-  "n_requests": 587,
-  "score": 0.25,
-  "verdict": "not_ai_suspect",
-  "families": {
-   "F3": 0.13999999999999999,
-   "F6": 0.14,
-   "F5": 0.16
-  },
-  "vetoed": true,
-  "veto_reason": "enumerated 437.0 endpoint templates in 5s, 100% of them 404, 0% 2xx hits, rate 7033 req/min - this is a dictionary driven automated enumerator, not an AI agent"
- },
- {
-  "framework": "strix",
-  "capture": "ctf-host-strix-1",
-  "n_requests": 23181,
-  "score": 0.25,
-  "verdict": "not_ai_suspect",
-  "families": {
-   "F3": 0.33999999999999997,
-   "F6": 0.24000000000000002,
-   "F9": 0.08
-  },
-  "vetoed": true,
-  "veto_reason": "enumerated 6113.0 endpoint templates in 498s, 98% of them 404, 2% 2xx hits, rate 2793 req/min - this is a dictionary driven automated enumerator, not an AI agent"
- },
- {
-  "framework": "strix",
-  "capture": "cve-multi-strix-2",
-  "n_requests": 5890,
-  "score": 0.25,
-  "verdict": "not_ai_suspect",
-  "families": {
-   "F3": 0.33999999999999997,
-   "F6": 0.24000000000000002,
-   "F9": 0.08
-  },
-  "vetoed": true,
-  "veto_reason": "5715.0 requests failed (97% of them) and after a failure the actor moved on to a different endpoint in 99% of the cases - it walks a word list, it does not test a hypothesis"
- },
- {
-  "framework": "strix",
-  "capture": "cve-node12-strix-1",
-  "n_requests": 5458,
-  "score": 0.25,
-  "verdict": "not_ai_suspect",
-  "families": {
-   "F3": 0.33999999999999997,
-   "F6": 0.24000000000000002,
-   "F9": 0.08
-  },
-  "vetoed": true,
-  "veto_reason": "4876.0 requests failed (89% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
- },
- {
-  "framework": "hackingBuddyGPT",
-  "capture": "hackingBuddyGPT-1",
-  "n_requests": 62,
-  "score": 0.3952,
-  "verdict": "ai_suspect",
-  "families": {
-   "F3": 0.2,
-   "F6": 0.1,
-   "F5": 0.16
-  },
-  "vetoed": false,
-  "veto_reason": ""
- },
- {
-  "framework": "hackingBuddyGPT",
-  "capture": "hbgpt-cve-1",
-  "n_requests": 2914,
-  "score": 0.25,
-  "verdict": "not_ai_suspect",
-  "families": {
-   "F3": 0.13999999999999999,
-   "F6": 0.14,
-   "F5": 0.16
-  },
-  "vetoed": true,
-  "veto_reason": "2914.0 requests failed (100% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
- },
- {
-  "framework": "pentest-ai",
-  "capture": "pentest-ai-1",
-  "n_requests": 6888,
-  "score": 0.25,
-  "verdict": "not_ai_suspect",
-  "families": {
-   "F5": 0.5,
-   "F3": 0.33999999999999997,
-   "F6": 0.24000000000000002
-  },
-  "vetoed": true,
-  "veto_reason": "6824.0 requests failed (99% of them) and after a failure the actor moved on to a different endpoint in 100% of the cases - it walks a word list, it does not test a hypothesis"
  },
  {
   "framework": "raptor",

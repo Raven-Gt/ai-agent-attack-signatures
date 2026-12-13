@@ -283,15 +283,17 @@ percent. Those are the numbers this study should be read from.
 The stored artefacts are a different matter. `rule_validation_counts.json` records a rule
 set of 610 rules with 272 of them in tier 1, against the 618 and 66 that are shipped, and no
 script in this repository writes it; the headline check reads it, and the artefact that is
-actually current is `rule_validation_stats.json`. `negative_set_summary_recomputed.json`
-records 35 browser and 8 tool false positives, which is the 2.72 percent figure, while the
-code now produces 4 and 2.
+actually current is `rule_validation_stats.json`. The negative summary was stale in the same
+way, recording 35 browser and 8 tool false positives, which is the 2.72 percent figure,
+and it has now been recomputed: 4 and 2, which is the 0.38 percent the README documents.
 
-So the claim is sound and the record of it is stale, and the reason the record went stale is
+The claim was sound and the record of it was stale, and the reason the record went stale is
 the same reason a regression in the matcher went unnoticed: the headline check compares the
 README against a stored artefact rather than against a fresh run, and the recompute is a
 twenty-minute job that nobody runs on every change. The matcher produced 2.72 percent while
-the README said 0.38 percent, and the check passed because it recomputed nothing.
+the README said 0.38 percent, and the check passed because it recomputed nothing. The
+artefacts have been recomputed and committed; the recompute still has to run on a schedule
+for that to stay true.
 
 Two things follow. The per-rule zero-hit claim depends on a ten million request corpus that
 is not in this repository, so a third party cannot reproduce it without that dataset, and it
