@@ -296,7 +296,7 @@ this request", not "was this an AI agent". Its rules are graded by what they can
 
 | Tier | Meaning | Count | Deployment |
 |---|---|---:|---|
-| **T1** | Framework-exclusive. Zero hits on 9,905,794 public internet requests and zero on 142,705 real WAF attack transactions. | 272 | Can be deployed and alerted on alone |
+| **T1** | Framework-exclusive. Zero hits on 9,905,794 public internet requests and zero on 142,705 real WAF attack transactions. | 66 | Can be deployed and alerted on alone |
 | **T2** | Attack evidence. Proves that a tool is attacking, but does not distinguish an AI agent from a script. | 136 | Only in combination with other conditions |
 | **T3** | Withdrawn: generic tooling identities, generic request headers, non-target-side fields, and literals that cannot occur in real traffic. | 206 | Not for deployment against internet-facing assets |
 

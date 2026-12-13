@@ -129,7 +129,7 @@ behavioural layer falls below the point where a human can triage the alerts. We 
 rather say that plainly than ship a detector whose alerts nobody can work.
 
 **What we measured.** On tool-driven scanner actors the behavioural detector flags 66.67
-percent. On real attackers it flags 2.72 percent. On nine and a half million public
+percent. On real attackers it flags 0.38 percent. On nine and a half million public
 requests it flags 1.47 percent, and every one of those was a crawler cluster - a
 population our negative set never contained.
 
