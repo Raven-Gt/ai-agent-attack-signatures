@@ -64,7 +64,7 @@ LOGSOURCE = {"category": "webserver"}
 # Field names as they are used by the Sigma rules for web server access logs.
 FIELD_MAP = {
     "user_agent": "cs-user-agent",
-    "uri": "cs-uri",
+    "uri": "cs-uri-stem",
     "header": "cs-header",
     "body": "cs-body",
 }
@@ -81,11 +81,14 @@ KIND_NAME = {
     "body": "Request Body",
 }
 
+# The exported rules are the tier-1 attribution rules.  They say which framework
+# produced a request, not that an attack happened, so the severity is low rather
+# than medium.  A maintainer of the upstream repository asked for this.
 LEVEL = {
-    "user_agent": "medium",
-    "uri": "medium",
-    "header": "medium",
-    "body": "medium",
+    "user_agent": "low",
+    "uri": "low",
+    "header": "low",
+    "body": "low",
 }
 
 # ATT&CK mapping.  The tactic comes from the stage the rule was extracted for; the
@@ -406,20 +409,78 @@ def build_document(rules: list, urls: dict, taken_titles: set) -> dict:
     identifiers = sorted(str(r.get("id")) for r in rules)
 
     document = {}
-    document["title"] = title
-    document["id"] = str(uuid.uuid5(ID_NAMESPACE, identifiers[0]))
+    document["title"] = _title_case(title)
+    document["id"] = _stable_uuid(ID_NAMESPACE, identifiers[0])
     document["status"] = "experimental"
     document["description"] = _description(rules)
-    document["references"] = _references(rules, urls)
+    # The Sigma repository asks for the technique as a tag rather than as a link.
+    document["references"] = [r for r in _references(rules, urls)
+                             if "attack.mitre.org" not in r]
     document["author"] = "Raven-Gt"
     document["date"] = DATE
-    document["tags"] = _tags(rule)
+    document["tags"] = _tags_with_tactics(_tags(rule))
     document["logsource"] = dict(LOGSOURCE)
     document["detection"] = {"selection": detection_value, "condition": "selection"}
     document["falsepositives"] = _false_positives(rules)
     document["level"] = LEVEL.get(field, "medium")
     return document
 
+
+
+def _stable_uuid(namespace, name: str) -> str:
+    """A version 4 shaped identifier that is still deterministic.
+
+    The rules carry a stable identifier so that regenerating the tree does not
+    rewrite every file.  A version 5 identifier is deterministic, but the Sigma
+    repository requires the version 4 shape, so the version and the variant bits
+    are set on the deterministic value.
+    """
+    value = uuid.uuid5(namespace, name)
+    raw = bytearray(value.bytes)
+    raw[6] = (raw[6] & 0x0F) | 0x40
+    raw[8] = (raw[8] & 0x3F) | 0x80
+    return str(uuid.UUID(bytes=bytes(raw)))
+
+
+def _title_case(text: str) -> str:
+    """Title case a title without destroying the spelling of a product name.
+
+    The Sigma repository asks for title case and checks every word of the title
+    for it.  A word written entirely in lower case is capitalised.  A word that
+    already carries capitals keeps them, so PentestGPT and ARTEX stay as they
+    are written.
+    """
+    out = []
+    for word in text.split(" "):
+        if word and word.islower():
+            word = word[0].upper() + word[1:]
+        out.append(word)
+    return " ".join(out)
+
+
+# A technique tag needs the tactic it belongs to.
+TECHNIQUE_TACTIC = {
+    "t1595": "attack.reconnaissance",
+    "t1110": "attack.credential_access",
+    "t1190": "attack.initial-access",
+    "t1059": "attack.execution",
+    "t1071": "attack.command_and_control",
+    "t1105": "attack.command_and_control",
+    "t1568": "attack.command_and_control",
+}
+
+
+def _tags_with_tactics(tags: list) -> list:
+    """Give every technique tag the tactic it belongs to."""
+    out = []
+    for tag in tags:
+        if tag not in out:
+            out.append(tag)
+        if tag.startswith("attack.t") and tag.count(".") == 1:
+            tactic = TECHNIQUE_TACTIC.get(tag.split(".", 1)[1])
+            if tactic and tactic not in out:
+                out.append(tactic)
+    return out
 
 
 def _deploy_exact(pattern: str) -> str:

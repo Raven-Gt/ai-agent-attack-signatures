@@ -1,0 +1,11 @@
+# The validator set the upstream Sigma repository runs on its own rules.  A
+# maintainer of that repository ran these against the exported rules before
+# opening a pull request, and the exported tree has to pass them as they are.
+validators:
+    - all
+    - -tlptag
+    - -tlpv1_tag
+    - -sigmahq_fieldname_cast
+    - -sigmahq_logsource_unknown
+    - -sigmahq_ofselection_condition
+    - -sigmahq_sysmon_missing_eventid

@@ -142,7 +142,9 @@ def test_the_sigma_expression_matches_the_published_matcher():
         if "|" in field:
             field, modifier = field.split("|", 1)
         sigma_field = field
-        assert sigma_field in ("cs-user-agent", "cs-uri"), name
+        # The webserver category carries cs-uri-stem, not cs-uri; a maintainer of the
+        # upstream repository runs a check that fails on the latter.
+        assert sigma_field in ("cs-user-agent", "cs-uri-stem"), name
 
         for rule in published:
             if rule.get("tier") != "T1" or rule.get("field") not in es.STANDARD_FIELDS:

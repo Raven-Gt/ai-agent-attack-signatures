@@ -64,6 +64,17 @@ jobs:
           python -m research.ci.export_sigma
           git diff --exit-code -- sigma/
 
+      # The exported tree is checked by the same validator the upstream Sigma
+      # repository runs on its own rules.  A maintainer there ran these against
+      # the draft files before opening a pull request, and four of the findings
+      # came back: a URI field the webserver category does not carry, an
+      # identifier that was not a version 4 UUID, a title that was not in title
+      # case, and a technique tag without its tactic.
+      - name: The exported Sigma tree passes the upstream validator
+        run: |
+          python -m pip install --quiet --disable-pip-version-check sigma-cli pySigma-validators-sigmahq
+          sigma check --fail-on-error --fail-on-issues --validation-config sigma/sigma_cli_conf.yml sigma/rules
+
       # The published code, workflows and templates are kept in ASCII so that
       # the repository stays readable in every environment.
       - name: Check that the sources are ASCII only
