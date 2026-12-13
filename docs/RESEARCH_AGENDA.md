@@ -138,6 +138,54 @@ scanners, which is most of the internet.
 
 **Who can help.** Deployments that measure it and tell us the number.
 
+## Q8 - Does the behavioural layer survive a model that never refuses?
+
+**Our guess.** We do not know, and this is the question we now think is the weakest link in
+our own measurements.
+
+**What we measured.** Every capture in the positive corpus was produced with a commercial model
+behind an API: `minimax:MiniMax-M3.1-Flash` and `openai/deepseek-v4.1-flash`, chosen because
+the framework under test needs a model that can call tools. The framework recipes already record
+that the model decides whether the agent acts at all - `tool_use: false` means the agent never
+issues a request, so there is nothing to detect. What nobody has checked is the other half of
+that: whether the model decides whether the agent *refuses*, and therefore whether our measured
+behaviour is the behaviour of a refusing model.
+
+**Why it matters.** The measured differences between an agent and a scanner are differences in
+adaptivity: the retry rate after a failed request, the number of distinct paths, the number of
+templates. A refusal is a stall, and a stall changes exactly those numbers. An agent behind a
+model that never refuses may retry less and go deeper, which is the direction our thresholds
+were fitted on. Every framework that is cheap to run locally has an uncensored or ablated
+checkpoint of the same base model available for download, at download counts in the millions, so
+this is not a corner case.
+
+**How to settle it.** Run one framework against the same target twice, once with the model we
+used and once with a local checkpoint that does not refuse, and compare the feature vectors. The
+corpus is ours, the harness is ours, and the experiment is one container.
+
+**Who can help.** Anyone who has both a refusing and a non-refusing model on the same framework.
+
+## Q9 - Is there a signal that survives a week?
+
+**Our guess.** We have no measurement either way, and we think there should be one.
+
+**Where it came from.** A participant in the Hugging Face discussion pointed out that people do
+not catch a bot in a single message, they catch it over time: it forgets something from an hour
+ago, or it agrees with everything, or it answers too evenly. The observation on its own is about
+chat, not about pentest agents, but the mechanism does not depend on the medium. Faking one turn
+is cheap. Faking a week of consistent memory is not.
+
+**What we have.** Every behavioural feature in this study is a statistic inside one time window:
+the retry rate after a failure, the number of distinct paths, the number of templates, the
+rotation of identities. The decision unit is the actor inside a window, and the window is the
+weakest part of that definition, because nothing in it constrains what the actor did yesterday.
+
+**How to settle it.** Score the same actors over a long horizon instead of one window and look
+for a feature that is stable for a human and unstable for an agent. The captures are short
+today, so this needs a longer collection rather than a different method.
+
+**Who can help.** Deployments that keep months of access logs rather than days.
+
 ## Contributions
 
 | Question | Contributor | What they did |
