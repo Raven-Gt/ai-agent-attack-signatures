@@ -8,11 +8,18 @@ of whoever is deploying the rules.
 
 Why the measurement needs no labels
 -----------------------------------
-Tier-1 rules are framework-exclusive by construction.  On traffic that contains no AI
-pentesting agent, every tier-1 hit is a false positive.  The behavioural detector is
-the same case: on a production access log every actor it flags is a false positive.
-So the false-positive rate of both layers is measurable on benign traffic alone, and
-it is exactly the measurement a deployment has to make before it ships.
+The tier-1 rules are framework-exclusive by construction, so on traffic that contains no AI
+pentesting agent every hit is a false positive, and the false-positive rate of that layer is
+measurable on traffic alone.
+
+The behavioural layer is a different case and the report is careful about it.  A production
+access log is not automatically a set of known negatives for AI-agent traffic: nothing in it
+says that no agent was present.  Without independent labels the measurable quantity is the
+**flag rate** - the share of scored actor windows the detector flags - and the report calls it
+that.  A false-positive rate for that layer needs a labelled cohort, and confirmed crawler
+false positives can be reported separately against the rest.  The number to watch when
+deciding whether to ship the behavioural layer is therefore how many actors it flags and how
+much traffic it had to work with, not a false-positive rate it does not have.
 
 What this script will not do
 -----------------------------
@@ -520,17 +527,72 @@ def behaviour_pass(records, threshold, window_seconds, min_requests, max_request
     }
 
 
-def make_verdict(sig, beh):
-    hits = sig.get("hits_total", 0)
-    flagged = beh.get("flagged", 0) if beh else 0
-    rate = sig.get("worst_rule_rate", 0.0)
-    if beh:
-        rate = max(rate, beh.get("flag_rate", 0.0))
-    if hits == 0 and flagged == 0:
+def _verdict_for(hits, rate):
+    """The verdict for one layer, given what that layer measured."""
+    if hits == 0:
         return "DEPLOYABLE"
     if rate < 0.01:
         return "DEPLOYABLE_WITH_MONITORING"
     return "REVIEW_BEFORE_DEPLOY"
+
+
+def layer_verdicts(sig, beh):
+    """The verdict for each layer separately.
+
+    The two layers are measured on different evidence, so they are reported on their
+    own.  A layer that evaluated nothing has an insufficient-evidence verdict, not a
+    clean one: an empty result and a result that was never produced look the same
+    from the outside, and only one of them says anything about the rules.
+    """
+    out = {}
+    if sig.get("rules_evaluated", 0) == 0:
+        out["signature"] = "INSUFFICIENT_EVIDENCE"
+    else:
+        out["signature"] = _verdict_for(sig.get("hits_total", 0),
+                                         sig.get("worst_rule_rate", 0.0))
+    if beh is None:
+        out["behaviour"] = "NOT_MEASURED"
+    elif beh.get("actors_scored", 0) == 0:
+        out["behaviour"] = "INSUFFICIENT_EVIDENCE"
+    else:
+        out["behaviour"] = _verdict_for(beh.get("flagged", 0), beh.get("flag_rate", 0.0))
+    return out
+
+
+def make_verdict(sig, beh):
+    """The deployment recommendation, gated on how much was actually evaluated.
+
+    A verdict needs evidence behind it.  A run in which no tier-1 rule could be
+    evaluated and no actor window was scored has measured nothing at all, and
+    returning DEPLOYABLE for it would tell a deployment that its traffic is safe to
+    ship rules on, on the strength of an empty result.
+    """
+    layers = layer_verdicts(sig, beh)
+    order = ("REVIEW_BEFORE_DEPLOY",
+             "INSUFFICIENT_EVIDENCE",
+             "DEPLOYABLE_WITH_MONITORING",
+             "DEPLOYABLE")
+    for candidate in order:
+        if candidate in layers.values():
+            return candidate
+    return "DEPLOYABLE"
+
+
+def coverage_note(report):
+    # One line per layer saying how much evidence the verdict rests on.  A result on
+    # the eligible windows is not a result on all visitors, so the excluded
+    # population is stated rather than dropped.
+    sig = report['signature_pass']
+    beh = report.get('behaviour_pass')
+    lines = []
+    lines.append('Evidence: %d of %d tier-1 rules evaluated.' % (
+        sig.get('rules_evaluated', 0), sig.get('rules_selected', 0)))
+    if beh is not None:
+        lines.append('Behavioural layer: %d actor windows scored, %d below the minimum'
+                     ' and %d above the maximum were excluded.' % (
+            beh.get('actors_scored', 0), beh.get('actors_below_min_requests', 0),
+            beh.get('actors_above_max_requests', 0)))
+    return lines
 
 
 def summary_text(report):
@@ -662,6 +724,7 @@ def main(argv=None):
         "signature_pass": sig,
         "behaviour_pass": beh,
         "verdict": make_verdict(sig, beh),
+    "verdict_by_layer": layer_verdicts(sig, beh),
     }
 
     print()

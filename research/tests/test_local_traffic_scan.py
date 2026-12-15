@@ -125,9 +125,11 @@ def test_the_summary_is_pasteable_and_states_the_coverage_gap():
 
 
 def test_verdict_reflects_what_was_found():
-    clean = {"hits_total": 0, "worst_rule_rate": 0.0}
+    clean = {"hits_total": 0, "worst_rule_rate": 0.0, "rules_evaluated": 60}
     assert slt.make_verdict(clean, None) == "DEPLOYABLE"
-    noisy = {"hits_total": 4, "worst_rule_rate": 0.5}
+    noisy = {"hits_total": 4, "worst_rule_rate": 0.5, "rules_evaluated": 60}
     assert slt.make_verdict(noisy, None) == "REVIEW_BEFORE_DEPLOY"
-    mild = {"hits_total": 1, "worst_rule_rate": 0.0001}
+    mild = {"hits_total": 1, "worst_rule_rate": 0.0001, "rules_evaluated": 60}
     assert slt.make_verdict(mild, None) == "DEPLOYABLE_WITH_MONITORING"
+    nothing = {"hits_total": 0, "worst_rule_rate": 0.0, "rules_evaluated": 0}
+    assert slt.make_verdict(nothing, None) == "INSUFFICIENT_EVIDENCE"
