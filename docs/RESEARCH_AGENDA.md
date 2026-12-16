@@ -186,6 +186,36 @@ today, so this needs a longer collection rather than a different method.
 
 **Who can help.** Deployments that keep months of access logs rather than days.
 
+## Q10 - How much of the behavioural layer fits in a correlation rule?
+
+**Where it came from.** A reviewer of the SigmaHQ thread pointed out that the correlation
+specification does support multi-event rules, and that our answer to the Sigma maintainer
+that the format cannot express a join across requests or an aggregation over an actor was
+wrong. We had generalised from the single-event validation schema of one repository to the
+format itself. The correction has gone out.
+
+**What maps.** Of the three preferences we publish, the breadth half of `deep_and_broad` is
+close to `value_count` over the distinct paths of a source, and the depth half is close to
+`value_avg` over a path-depth field, given a pipeline that supplies the depth.
+
+**What does not map.** `event_count` over a `timespan` counts matching events per source, but
+our retry preference is about the same endpoint *after a failure*, which needs the failure
+linkage and not just a count. `temporal_ordered` expresses ordering inside a window, which
+does not establish that two requests are consecutive. Our third preference is a *share* of
+all requests hitting authentication endpoints, and a count by source does not establish a
+share.
+
+**What we decided.** Keep the exact semantics in the platform queries until a backend can
+preserve them, and treat correlation rules as an addition rather than as a replacement.
+
+**How to settle it.** Write the three preferences as correlation rules, measure them against
+the same captures the platform queries are measured on, and publish the gap between the two.
+That number is the interesting one: it says how much of the behavioural layer a defender can
+get in a format they can actually load.
+
+**Who can help.** Anyone running a backend that supports correlation rules, and would be
+willing to say which of the three primitives it implements faithfully.
+
 ## Contributions
 
 | Question | Contributor | What they did |
