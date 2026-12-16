@@ -31,14 +31,13 @@ frameworks and `signatures/agpl/rules-agpl.json` from copyleft ones. Only
 the permissive half is exported here, because the copyleft half is meant to
 be used from this repository and not redistributed into a third party one.
 
-## Two differences from the published signatures
+## One difference from the published signatures
 
-**Case sensitivity.** The matcher in this repository is case insensitive.
-The rules here are case sensitive, so they can match strictly less traffic
-than the published signatures. A rule that matches less cannot introduce a
-false positive that the published set does not already have, and the zero
-hit measurement of the published set therefore also holds for these rules.
-
+**Case sensitivity.** The matcher in this repository is case insensitive, and so
+are these rules. Sigma string matching is case insensitive by default, and the
+rules that need a regular expression carry the |i modifier for the same reason, so a
+rule here sees exactly the traffic the published signature sees and the zero hit
+measurement of the published set holds for these rules.
 **Fields.** A rule that needs a request body or a request header only
 applies to a collector that records them, and those rules are excluded
 from this export by default. The rules that remain can be evaluated from a

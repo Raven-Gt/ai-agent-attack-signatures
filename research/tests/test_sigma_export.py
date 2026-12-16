@@ -159,10 +159,16 @@ def test_the_sigma_expression_matches_the_published_matcher():
                 continue
             engine_field = "ua" if sigma_field == "cs-user-agent" else "uri"
             sample = {"ua": pattern, "uri": pattern, "body": pattern, "hdr": pattern}
-            if modifier == "re":
+                if modifier.startswith("re"):
+                    # Sigma regex matching is case sensitive unless the i modifier
+                    # is present, and the matcher in this repository is case
+                    # insensitive, so the two have to be compared the same way.
+                    flags = re.I if "i" in modifier else 0
+                    fired = re.search(expression, pattern, flags) is not None
                 fired = re.search(expression, pattern) is not None
             else:
-                fired = expression in pattern
+                    # Sigma string matching is case insensitive by default.
+                    fired = expression.lower() in pattern.lower()
             assert fired, (name, pattern)
             assert rx.search(sample[engine_field]) is not None, (name, pattern)
             checked += 1

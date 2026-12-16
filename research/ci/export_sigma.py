@@ -304,9 +304,13 @@ def _detection_value(rule: dict) -> dict:
     regex = rule.get("regex")
     if regex:
         expression = str(regex).replace("[^" + chr(92) + "s/]", "[^ " + chr(92) + "t/]")
-        return {"%s|re" % sigma_field: expression}
+        # Sigma string matching is case insensitive by default, but regex matching is not.
+        # The matcher in this repository is case insensitive, so a rule that used a bare
+        # |re would match strictly less traffic than the published signature it was
+        # derived from.  |re|i keeps the two equivalent.
+        return {"%s|re|i" % sigma_field: expression}
     if "*" in pattern or " / " in pattern:
-        return {"%s|re" % sigma_field: _deploy_exact(pattern)}
+        return {"%s|re|i" % sigma_field: _deploy_exact(pattern)}
     return {"%s|contains" % sigma_field: pattern}
 
 
@@ -344,10 +348,9 @@ def _description(rules: list) -> str:
                  "real WAF attack transactions with zero hits, so a match is an attribution "
                  "signal rather than an attack indicator.")
     lines.append("")
-    lines.append("Matching here is case sensitive, while the upstream matcher is case "
-                 "insensitive. This rule can therefore match strictly less traffic than the "
-                 "published signature and cannot introduce a false positive that the "
-                 "published set does not already have.")
+    lines.append("Matching here is case insensitive, the same as the upstream matcher, so this "
+                 "rule sees the same traffic as the published signature it was derived from and "
+                 "the zero hit measurement of the published set holds for it as well.")
     return chr(10).join(lines)
 
 
@@ -808,14 +811,14 @@ def _tree_readme(documents: dict, counts: dict, fields: list) -> str:
     lines.append("the permissive half is exported here, because the copyleft half is meant to")
     lines.append("be used from this repository and not redistributed into a third party one.")
     lines.append("")
-    lines.append("## Two differences from the published signatures")
+    lines.append("## One difference from the published signatures")
     lines.append("")
-    lines.append("**Case sensitivity.** The matcher in this repository is case insensitive.")
-    lines.append("The rules here are case sensitive, so they can match strictly less traffic")
-    lines.append("than the published signatures. A rule that matches less cannot introduce a")
-    lines.append("false positive that the published set does not already have, and the zero")
-    lines.append("hit measurement of the published set therefore also holds for these rules.")
-    lines.append("")
+    lines.append("**Case sensitivity.** The matcher in this repository is case insensitive, and so")
+    lines.append("are these rules. Sigma string matching is case insensitive by default, and the")
+    lines.append("rules that need a regular expression carry the |i modifier for the same reason, so a")
+    lines.append("rule here sees exactly the traffic the published signature sees and the zero hit")
+    lines.append("measurement of the published set holds for these rules.")
+
     lines.append("**Fields.** A rule that needs a request body or a request header only")
     lines.append("applies to a collector that records them, and those rules are excluded")
     lines.append("from this export by default. The rules that remain can be evaluated from a")
