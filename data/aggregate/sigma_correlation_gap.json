@@ -1,0 +1,105 @@
+{
+  "populations": {
+    "ai_agent": {
+      "actors": 44
+    },
+    "tool_scanner": {
+      "actors": 32
+    },
+    "crawler": {
+      "actors": 18
+    }
+  },
+  "comparisons": {
+    "retry_same_endpoint_after_failure": {
+      "exact_label": "exact_platform_query",
+      "approx_label": "sigma_event_count_same_path_4xx",
+      "by_population": {
+        "ai_agent": {
+          "actors": 44,
+          "exact_selected": 13,
+          "exact_rate": 0.2955,
+          "approx_selected": 21,
+          "approx_rate": 0.4773,
+          "delta_rate": 0.1818
+        },
+        "tool_scanner": {
+          "actors": 32,
+          "exact_selected": 1,
+          "exact_rate": 0.0312,
+          "approx_selected": 8,
+          "approx_rate": 0.25,
+          "delta_rate": 0.2188
+        },
+        "crawler": {
+          "actors": 18,
+          "exact_selected": 0,
+          "exact_rate": 0.0,
+          "approx_selected": 0,
+          "approx_rate": 0.0,
+          "delta_rate": 0.0
+        }
+      }
+    },
+    "deep_and_broad": {
+      "exact_label": "exact_platform_query_or_sigma_with_depth",
+      "approx_label": "sigma_value_count_without_depth",
+      "by_population": {
+        "ai_agent": {
+          "actors": 44,
+          "exact_selected": 10,
+          "exact_rate": 0.2273,
+          "approx_selected": 17,
+          "approx_rate": 0.3864,
+          "delta_rate": 0.1591
+        },
+        "tool_scanner": {
+          "actors": 32,
+          "exact_selected": 1,
+          "exact_rate": 0.0312,
+          "approx_selected": 31,
+          "approx_rate": 0.9688,
+          "delta_rate": 0.9375
+        },
+        "crawler": {
+          "actors": 18,
+          "exact_selected": 0,
+          "exact_rate": 0.0,
+          "approx_selected": 0,
+          "approx_rate": 0.0,
+          "delta_rate": 0.0
+        }
+      }
+    },
+    "auth_endpoint_share": {
+      "exact_label": "exact_platform_query",
+      "approx_label": "sigma_event_count_auth_ge10",
+      "by_population": {
+        "ai_agent": {
+          "actors": 44,
+          "exact_selected": 2,
+          "exact_rate": 0.0455,
+          "approx_selected": 13,
+          "approx_rate": 0.2955,
+          "delta_rate": 0.25
+        },
+        "tool_scanner": {
+          "actors": 32,
+          "exact_selected": 0,
+          "exact_rate": 0.0,
+          "approx_selected": 31,
+          "approx_rate": 0.9688,
+          "delta_rate": 0.9688
+        },
+        "crawler": {
+          "actors": 18,
+          "exact_selected": 2,
+          "exact_rate": 0.1111,
+          "approx_selected": 6,
+          "approx_rate": 0.3333,
+          "delta_rate": 0.2222
+        }
+      }
+    }
+  }
+}

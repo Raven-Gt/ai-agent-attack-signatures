@@ -282,21 +282,22 @@ audit log, split by the user-agent blob of each actor:
 * **tool-driven attackers** — actor class `tool`, 204 actors
 
 | Threshold | Human-style (browser) FP / n | FPR | Wilson 95% | Tool-driven (tool) FP / n | FPR | Wilson 95% | All attackers FP / n | FPR | Wilson 95% |
+|---|---:|---:|---|---:|---:|---|---:|---:|---|
 | 0.25 | 150 / 1,378 | 10.885% | [9.35%, 12.64%] | 77 / 204 | 37.745% | [31.38%, 44.57%] | 227 / 1,582 | 14.349% | [12.71%, 16.16%] |
 | 0.30 | 28 / 1,378 | 2.032% | [1.41%, 2.92%] | 7 / 204 | 3.431% | [1.67%, 6.91%] | 35 / 1,582 | 2.212% | [1.60%, 3.06%] |
 | **0.35** | **4 / 1,378** | **0.290%** | **[0.11%, 0.74%]** | **2 / 204** | **0.980%** | **[0.27%, 3.50%]** | **6 / 1,582** | **0.379%** | **[0.17%, 0.82%]** |
-| 0.35 | 4 / 1,378 | 0.290% | [0.11%, 0.74%] | 2 / 204 | 0.980% | [0.27%, 3.50%] | 6 / 1,582 | 0.379% | [0.17%, 0.82%] |
+| 0.40 | 3 / 1,378 | 0.218% | [0.07%, 0.64%] | 2 / 204 | 0.980% | [0.27%, 3.50%] | 5 / 1,582 | 0.316% | [0.13%, 0.74%] |
 | 0.45 | 1 / 1,378 | 0.073% | [0.01%, 0.41%] | 1 / 204 | 0.490% | [0.09%, 2.72%] | 2 / 1,582 | 0.126% | [0.03%, 0.46%] |
 | 0.50 | 1 / 1,378 | 0.073% | [0.01%, 0.41%] | 1 / 204 | 0.490% | [0.09%, 2.72%] | 2 / 1,582 | 0.126% | [0.03%, 0.46%] |
 | 0.55 | 1 / 1,378 | 0.073% | [0.01%, 0.41%] | 1 / 204 | 0.490% | [0.09%, 2.72%] | 2 / 1,582 | 0.126% | [0.03%, 0.46%] |
 | 0.60 | 1 / 1,378 | 0.073% | [0.01%, 0.41%] | 1 / 204 | 0.490% | [0.09%, 2.72%] | 2 / 1,582 | 0.126% | [0.03%, 0.46%] |
 
 At the shipped threshold of 0.35 the false-positive rate on real internet attackers is
-**2.718% (95% CI [0.17%, 0.82%])**, and it is lower for human-style attackers than for
-tool-driven ones (2.540% vs 3.922%).
+**0.38% (6 / 1,582, 95% CI [0.17%, 0.82%])**, and it is lower for human-style attackers than for
+tool-driven ones (0.290% vs 0.980%).
 
-**Sample-size caveat.** With 1,582 independent attacker actors, a point estimate of 2.718% has a
-95% Wilson interval roughly 2.02%–3.64%. The rule-of-three bound (3/n) applies only to a zero
+**Sample-size caveat.** With 1,582 independent attacker actors, a point estimate of 0.38% has a
+95% Wilson interval of [0.17%, 0.82%]. The rule-of-three bound (3/n) applies only to a zero
 count; here the count is non-zero, so the Wilson interval is the honest statement. To be able to
 claim FPR < 1% from a zero count, 300 independent actors are needed; for FPR < 0.1%, 3,000.
 
@@ -305,7 +306,8 @@ claim FPR < 1% from a zero count, 300 independent actors are needed; for FPR < 0
 The scanner hard negatives are the decisive case. Source:
 `data/negative/_index.json` and `data/aggregate/threshold_fpr_tradeoff.json`.
 
-| Threshold | Segment recall | Framework recall | FPR, all negatives | Wilson 95% | FPR, real attackers | **FPR, scanner-type actors** |
+| Threshold | Segment recall | Framework recall | FPR, real attackers | **FPR, scanner-type actors** |
+|---|---:|---:|---:|---:|
 | 0.30 | 0.615 | 12/14 | 2.21% | **33.33%** |
 | **0.35** | **0.615** | **12/14** | **0.38%** | **33.33%** |
 | 0.40 | 0.577 | 11/14 | 0.32% | **33.33%** |
@@ -315,7 +317,7 @@ The scanner hard negatives are the decisive case. Source:
 | 0.60 | 0.346 | 6/14 | 0.13% | 0.00% |
 
 The scanner false-positive rate is **flat at 33.33% from tau 0.30 through tau 0.50**. It only
-reaches zero at tau 0.60, at a cost of 8/14 framework recall instead of 12/14. The reason is
+reaches zero at tau 0.55, at a cost of 7/14 framework recall instead of 12/14. The reason is
 structural: the scanner actors trigger the same forward rules as the AI agents (E5, E6, E7, E9,
 E11, E12), and raising the threshold removes them and the AI agents together.
 
@@ -359,8 +361,8 @@ Source: `data/aggregate/rule_validation_counts.json` and
 | Public internet background traffic (`burpheart/Internet-background-noise`) | 9,905,794 | 80,987 | 80,764 | **0** |
 | Real WAF attack transactions (ModSecurity OWASP CRS, 30 days) | 142,705 | not measured | 139,598 carried a user agent | **0** |
 
-Of the 142,705 WAF transactions, 139,598 carried a user agent and **0 carried a request body** —
-the audit log format does not record bodies, so the 150 body-field T1 rules could not be
+Of the 142,705 WAF transactions, 139,598 carried a user agent and **0 carried a request body** -
+the audit log format does not record bodies, so the 25 body-field T1 rules could not be
 exercised against it. That is a limitation of the validation data, not evidence about the rules.
 
 ### 6.2 Rules that did match: 16, all tier 2 or tier 3, none tier 1
@@ -408,31 +410,29 @@ alert volume on real internet traffic is 1 address out of 80,987.
 ## 7. Rule-set composition
 
 Source: `signatures/rules.json` + `signatures/agpl/rules-agpl.json`, summarised in
-`data/aggregate/rule_validation_counts.json`.
+`data/aggregate/rule_validation_stats.json`.
 
 | Property | Value |
 |---|---:|
-| Total rules | 614 |
-| Tier 1 (framework-exclusive, alertable alone) | 272 |
-| Tier 2 (attack evidence, needs corroboration) | 136 |
-| Tier 3 (withdrawn: generic tooling / generic headers / dead literals) | 206 |
-| MIT-licensed subset | 448 (T1 197 / T2 103 / T3 148) |
-| Copyleft-derived subset | 166 (T1 61) |
-| Indicator class A rules | 544 |
-| Rules with `scope = target` | 614 |
-| Distinct framework labels referenced | 44 |
+| Total rules | 618 |
+| Tier 1 (framework-exclusive, alertable alone) | 66 |
+| Tier 2 (attack evidence, needs corroboration) | 342 |
+| Tier 3 (withdrawn: generic tooling / generic headers / dead literals) | 210 |
+| MIT-licensed subset | 452 (T1 56 / T2 246 / T3 150) |
+| Copyleft-derived subset | 166 (T1 10 / T2 96 / T3 60) |
+| Distinct framework labels referenced | 47 (T1 covers 23) |
 
 Tier-1 field distribution:
 
 | Field | Rules |
 |---|---:|
-| Request body | 143 |
-| Request path | 35 |
-| HTTP request header | 37 |
-| User-Agent | 43 |
-| Other (TLS, proxy, credential) | 12 |
-| OAST domain | 2 |
-| **Total** | **272** |
+| User-Agent | 31 |
+| Request body (payload + credential) | 25 |
+| Request path | 5 |
+| HTTP request header | 5 |
+| Other (TLS, proxy, credential) | 0 |
+| OAST domain | 0 |
+| **Total** | **66** |
 
 **The rule set references 47 distinct framework labels; the coverage matrix lists 64 audited
 repositories.** These are different populations and the difference is deliberate. The rule set

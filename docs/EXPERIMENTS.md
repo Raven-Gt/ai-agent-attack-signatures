@@ -279,7 +279,7 @@ scores are published so that the choice is auditable.
 The first version of this study measured the false-positive rate on 56 honeypot sessions and
 reported "FPR < 5.36%" by the rule of three. That figure was **withdrawn and replaced** when
 the negative population was enlarged, because 56 actors support a bound of about 5% and
-nothing finer. The replacement figure, 2.718% with a Wilson interval of [0.17%, 0.82%] on
+nothing finer. The replacement figure, 0.38% (6 of 1,582) with a Wilson interval of [0.17%, 0.82%] on
 1,582 actors, is larger and better founded. The general lesson is recorded because it applies
 to any false-positive claim in this field: a rate quoted without its denominator and interval
 is not a measurement.
@@ -331,7 +331,7 @@ alone 9,280 times, `Accept-Language` 5,000 times, `Content-Type` 2,754 times,
 `CloudFront-Viewer-Country` 171 times - all of them generic HTTP headers or CDN-injected
 headers that a real attacker sends like anybody else.
 
-**What it does not prove.** Because no transaction carries a request body, the 150 body-field
+**What it does not prove.** Because no transaction carries a request body, the 25 body-field
 tier-1 rules could not be exercised against this corpus at all. Their zero-hit result comes
 from the 9.9M-record scan, which does carry bodies. This is a gap in the evidence, not a clean
 pass, and it is recorded as such in `LIMITATIONS.md` section 5.5.

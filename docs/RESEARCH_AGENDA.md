@@ -137,8 +137,8 @@ coverage claim, and it is the one we are least able to close ourselves.
 behavioural layer falls below the point where a human can triage the alerts. We would
 rather say that plainly than ship a detector whose alerts nobody can work.
 
-**What we measured.** On tool-driven scanner actors the behavioural detector flags 66.67
-percent. On real attackers it flags 0.38 percent. On nine and a half million public
+**What we measured.** On tool-driven scanner actors the behavioural detector flags 33.33
+percent (2 of 6). On real attackers it flags 0.38 percent (6 of 1,582). On nine and a half million public
 requests it flags 1.47 percent, and every one of those was a crawler cluster - a
 population our negative set never contained.
 
@@ -217,10 +217,19 @@ share.
 **What we decided.** Keep the exact semantics in the platform queries until a backend can
 preserve them, and treat correlation rules as an addition rather than as a replacement.
 
-**How to settle it.** Write the three preferences as correlation rules, measure them against
-the same captures the platform queries are measured on, and publish the gap between the two.
-That number is the interesting one: it says how much of the behavioural layer a defender can
-get in a format they can actually load.
+**What we measured (`research/analysis/sigma_correlation_gap.py`, `data/aggregate/sigma_correlation_gap.json`).**
+Measuring the exact platform hunting queries against their Sigma correlation approximations on the
+same three raw-stream populations (44 AI actors, 32 tool scanners, 18 crawlers):
+
+| Preference | Exact platform query (AI / Scanner / Crawler) | Sigma correlation approx (AI / Scanner / Crawler) | Operational gap |
+|---|---|---|---|
+| `retry_same_endpoint_after_failure` | 29.5% / 3.1% / 0.0% | 47.7% / **25.0%** / 0.0% (`event_count >= 10` on same path 4xx) | Scanner FP jumps 8x (+21.9 pp) without consecutiveness + ratio |
+| `deep_and_broad` | 22.7% / 3.1% / 0.0% | 38.6% / **96.9%** / 0.0% (`value_count >= 200` without `path_depth`) | Unusable without pipeline-derived `path_depth` for `value_avg` |
+| `auth_endpoint_share` | 4.5% / 0.0% / 11.1% | 29.5% / **96.9%** / **33.3%** (`event_count >= 10` on auth paths) | Scanner FP explodes +96.9 pp when share denominator is dropped |
+
+This settles Q10 quantitatively: `deep_and_broad` translates faithfully only when the ingest
+pipeline pre-computes `path_depth`; `retry_same_endpoint_after_failure` and `auth_endpoint_share`
+lose selectivity sharply when reduced to Sigma correlation counts.
 
 **Who can help.** Anyone running a backend that supports correlation rules, and would be
 willing to say which of the three primitives it implements faithfully.

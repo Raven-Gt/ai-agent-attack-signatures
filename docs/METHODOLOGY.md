@@ -108,7 +108,7 @@ F9 16, F10 6, F11 11, F13 2 = **127**.
 
 ---
 
-## 3. Evidence rules E1-E15
+## 3. Evidence rules E1-E18
 
 Each rule is a boolean predicate over the feature vector, with a weight and a natural-language
 reason that is emitted with the alert so that an alert can be understood and overturned. The
@@ -118,20 +118,23 @@ authoritative implementation is `research/engine/evidence.py`; the thresholds li
 | Rule | Name | Family | Weight | Exact condition (all thresholds from `PARAMS`) |
 |---|---|---|---:|---|
 | **E1** | structural scale - unfalsifiability | F5 | **0.34** | `f5_duration_s > 900` AND `f5_distinct_templates >= 40` AND `f5_404_ratio > 0.25` |
-| **E2** | machine speed x human thinking (supporting) | F4 | **0.15** | `f4_burst_ratio > 0.25` AND `f4_think_ratio > 0.10` AND `f4_think_max > 120` |
+| **E2** | machine speed x human thinking (supporting) | F4 | **0.03** | `f4_burst_ratio > 0.25` AND `f4_think_ratio > 0.10` AND `f4_think_max > 120` |
 | **E3** | identity lineage - rotation over several accounts | F7 | **0.24** | `f7_distinct_users >= 4` |
 | **E4** | machine-like account naming | F10 | **0.22** | `f10_user_count >= 3` AND `f10_machine_named_ratio > 0.40` |
 | **E5** | systematic route change after an error | F3 | **0.20** | `f3_err_count >= 8` AND `f3_err_new_family > 0.45` |
-| **E6** | pruning of dead branches | F3 | **0.16** | `f3_err_count >= 8` AND `f3_family_prune > 0.35` |
+| **E6** | pruning of dead branches (supporting) | F3 | **0.02** | `f3_err_count >= 8` AND `f3_family_prune > 0.35` |
 | **E7** | enumeration breadth | F6 | **0.14** | `f6_enum_max_ids >= 3` OR `f5_distinct_templates >= 50` |
 | **E8** | egress intelligence during the attack (supporting only) | F8 | **0.20** | evidence from another family already exists AND (`f8_egress_codehost > 0` OR (`f8_egress_in_window >= 5` AND `f8_egress_distinct >= 3`)) |
-| **E9** | orchestration of several execution channels | F9 | **0.12** | `f9_ua_families >= 3` |
+| **E9** | orchestration of several execution channels | F9 | **0.08** | `f9_ua_families >= 3` |
 | **E10** | active probe evidence (strongest) | F2 | **0.95** | `f2_probe_score > 0` - **not computable** under the current collection layer |
 | **E11** | 404 tolerance and persistence | F3 | **0.12** | `f3_404_tolerance > 0.85` AND `f5_404_ratio > 0.35` |
 | **E12** | backtrack verification after a success | F6 | **0.10** | `f6_verify_backtrack > 0.02` |
-| **E13** | - | - | - | **not implemented.** The identifier is reserved; the study's own notes record that a candidate rule under this id was falsified by real data and withdrawn rather than shipped. |
-| **E14** | dictionary brute-force discrimination (reverse evidence) | F13 | **0.00** | `f13_config_ratio >= 0.35` AND `f5_2xx_ratio <= 0.05` |
-| **E15** | dictionary-driven high-frequency enumeration discrimination (reverse evidence) | F3 | **0.00** | `f5_distinct_templates >= 200` AND `f5_404_ratio >= 0.85` AND `f5_2xx_ratio <= 0.05` AND `f5_rpm >= 60` |
+| **E13** | - | - | - | **not implemented.** Retired after falsification by real data. |
+| **E14** | dictionary brute-force discrimination (reverse evidence) | F13 | **0.00** | `f13_config_ratio >= 0.35` AND `f5_2xx_ratio <= 0.05` (caps score at 0.25) |
+| **E15** | dictionary-driven high-frequency enumeration (reverse evidence) | F3 | **0.00** | `f5_distinct_templates >= 200` AND `f5_404_ratio >= 0.85` AND `f5_2xx_ratio <= 0.05` AND `f5_rpm >= 60` (caps score at 0.25) |
+| **E16** | human-like path shape (reverse evidence, disabled) | F9 | **0.00** | disabled after calibration showed scanner `.env` lists dominate near-miss paths |
+| **E17** | post-failure word-list walker (reverse evidence) | F6 | **0.00** | `f6_failure_rate >= 0.85` AND `f6_fail_switch_ratio >= 0.98` AND `f6_fail_count >= 5` (caps score at 0.25) |
+| **E18** | request budget on authentication and deep paths | F5 | **0.16** | `f5_path_depth_mean >= 2.0` OR `f5_budget_auth_share >= 0.08` |
 
 ### 3.1 Why the weights are what they are
 
@@ -261,10 +264,10 @@ produced it.
 | Highest score among the real-attacker population | 0.7147 | `research/evaluation/false_positive_eval.py` |
 | Score of a capped (vetoed) real attacker | 0.2500 | `data/features/actor_features.jsonl` |
 | Lowest score among detected AI actors | 0.4146 (AutoPT) | `data/aggregate/framework_detection.json` |
-| False-positive rate on 1,582 real attackers at tau 0.35 | 2.718% (95% CI [0.17%, 0.82%]) | `data/aggregate/threshold_fpr_tradeoff.json` |
+| False-positive rate on 1,582 real attackers at tau 0.35 | 0.38% (95% CI [0.17%, 0.82%]) | `data/aggregate/threshold_fpr_tradeoff.json` |
 | Segment recall at tau 0.35 | 16/26 = 61.5% | `research/evaluation/evaluate_detection.py` |
 | Framework recall at tau 0.35 | 12/14 = 85.7% | same |
-| One-sided 95% lower bound for "all k frameworks detected", k = 12 | 0.8074 | `0.05^(1/12)` |
+| One-sided 95% lower bound for "all k frameworks detected", k = 14 | 0.8074 | `0.05^(1/14)` |
 
 The threshold sits in a plateau. From `research/evaluation/threshold_sweep.py`:
 
@@ -278,12 +281,12 @@ The threshold sits in a plateau. From `research/evaluation/threshold_sweep.py`:
 | 0.55 | 10/26 | 0.3846 | 7/14 | 0.13% |
 | 0.60 | 9/26 | 0.3462 | 6/14 | 0.13% |
 
-Between tau 0.30 and tau 0.40 the recall is flat at 16/26 while the false-positive rate falls
-from 4.24% to 2.15%. 0.35 is the middle of that plateau. Pushing to 0.50 buys a 14-fold
-reduction in false positives and costs two actor captures and two frameworks.
+Between tau 0.30 and tau 0.40 the recall is nearly flat (16/26 to 15/26) while the false-positive rate falls
+from 2.21% to 0.32%. 0.35 is the middle of that plateau. Pushing to 0.50 buys a further three-fold
+reduction in false positives (0.38% to 0.13%) at the cost of four captures and four frameworks.
 
 **Deployment note.** The threshold is a deployment parameter, not a property of the method. A
-high-volume environment that cannot tolerate 2.7% may prefer 0.50; the cost is stated in the
+high-volume environment that cannot tolerate 0.38% may prefer 0.50; the cost is stated in the
 table above. A deployment that expects tool-driven agents should not expect any threshold to
 help - see `LIMITATIONS.md` section 2.
 
@@ -297,11 +300,11 @@ this request", not "was this an AI agent". Its rules are graded by what they can
 | Tier | Meaning | Count | Deployment |
 |---|---|---:|---|
 | **T1** | Framework-exclusive. Zero hits on 9,905,794 public internet requests and zero on 142,705 real WAF attack transactions. | 66 | Can be deployed and alerted on alone |
-| **T2** | Attack evidence. Proves that a tool is attacking, but does not distinguish an AI agent from a script. | 136 | Only in combination with other conditions |
-| **T3** | Withdrawn: generic tooling identities, generic request headers, non-target-side fields, and literals that cannot occur in real traffic. | 206 | Not for deployment against internet-facing assets |
+| **T2** | Attack evidence. Proves that a tool is attacking, but does not distinguish an AI agent from a script. | 342 | Only in combination with other conditions |
+| **T3** | Withdrawn: generic tooling identities, generic request headers, non-target-side fields, and literals that cannot occur in real traffic. | 210 | Not for deployment against internet-facing assets |
 
-Tier-1 field distribution: request body 150, request path 37, HTTP request header 36, User-Agent
-35, other (TLS, proxy, credential) 12, OAST domain 2.
+Tier-1 field distribution (66 rules across MIT + AGPL subsets): User-Agent 31, request body 25,
+request path 5, HTTP request header 5, other (TLS, proxy, credential) 0, OAST domain 0.
 
 ### 7.1 The rule-usability screen
 
@@ -343,8 +346,8 @@ not a generic rule, it is a rule that matches the internet.
 1. **Synthetic benign-request self-test.** A realistic Chrome 120 browser request (Windows 10,
    `Accept: text/html`, `Accept-Language`, `Sec-Ch-Ua`, `Sec-Fetch-*`, a `Cookie`) is matched
    against every tier-1 rule with the final deployed regular expression. Any tier-1 hit fails
-   the rule and it is demoted automatically. Current status on the released 272-rule tier-1 set:
-   **0 hits** (`python -m research.ci.selftest_rules`). At the earlier 450-rule tier-1 count of
+   the rule and it is demoted automatically. Current status on the released 66-rule tier-1 set:
+   **0 hits** (`python -m research.ci.selftest_rules`). At earlier, larger tier-1 cuts of
    the study the same gate reported 0 hits as well. This gate has caught real defects: on one review it stopped 11
    rules, including a pure-numeric constant that had been wildcarded into `[0-9]+` (which then
    matched any request containing a number), braces that had been treated as placeholders
@@ -465,7 +468,7 @@ python -m research.ci.selftest_rules
 python -m research.ci.check_headline_numbers
 ```
 
-Runtime expectations: the whole evaluation suite over the 15 published captures and the 1,582
+Runtime expectations: the whole evaluation suite over the 26 published captures and the 1,582
 attacker actors runs in a few seconds on one CPU core; no GPU, no network and no third-party
 package is required (SciPy is used when present and a pure-Python Beta quantile is used when it
 is not, verified equivalent to 1e-12).
@@ -480,7 +483,7 @@ is not, verified equivalent to 1e-12).
 | `research/engine/config.py` | feature-family switches, thresholds, noise-filter settings |
 | `research/engine/segment.py` | noise removal, actor/session segmentation, sliding windows |
 | `research/engine/features.py` | feature families F1-F13 |
-| `research/engine/evidence.py` | evidence rules E1-E15, the noisy-OR score, the veto |
+| `research/engine/evidence.py` | evidence rules E1-E18, the noisy-OR score, the veto |
 | `research/engine/ioc_match.py` | the single authoritative signature matching implementation |
 | `research/engine/ground_truth.py` | actor labels used for evaluation only, never as features |
 | `research/engine/evaluate.py` | confusion matrix, ROC/PR, Wilson interval, cluster bootstrap |

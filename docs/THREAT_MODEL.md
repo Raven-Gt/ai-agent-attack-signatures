@@ -18,12 +18,12 @@ them public, and a public literal is a literal that can be changed. The 66 tier-
 
 | Field | Rules | What an adversary learns |
 |---|---:|---|
-| Request body | 150 | The exact payload templates the framework's skills inject |
-| Request path | 37 | The path fragments and canary paths the framework probes |
-| HTTP request header | 36 | The attribution headers the framework injects |
-| User-Agent | 35 | The framework's user agent string |
-| Other (TLS, proxy, credential) | 12 | TLS client characteristics, proxy markers, credential formats |
-| OAST domain | 2 | The out-of-band interaction domains |
+| User-Agent | 31 | The framework's user agent string |
+| Request body | 25 | The exact payload/credential templates the framework's skills inject |
+| Request path | 5 | The path fragments and canary paths the framework probes |
+| HTTP request header | 5 | The attribution headers the framework injects |
+| Other (TLS, proxy, credential) | 0 | None currently deployable at T1 |
+| OAST domain | 0 | None currently deployable at T1 |
 
 The mitigation is obvious and available to an adversary: change one string. The cost to them is
 one line of source; the cost to a defender is a signature that has to be re-audited. This is
@@ -42,8 +42,8 @@ The hit counts these rules accumulated on the shipped 9,905,794-request corpus a
 
 ### 1.2 The rule conditions and their thresholds
 
-`METHODOLOGY.md` section 3 publishes the exact conditions of the 14 implemented evidence rules
-(E1-E12, E14, E15; E13 is a retired identifier) and their
+`METHODOLOGY.md` section 3 publishes the exact conditions of the implemented evidence rules
+(E1-E12, E14, E15, E17, E18; E13 is retired and E16 is disabled) and their
 thresholds. An adversary who wants to avoid the behavioural detector can now compute, offline,
 the minimum behaviour set that still clears 0.35 - for instance, that E5, E6 and E11 together
 reach 0.4086 from the feedback-adaptivity family alone, so the error-adaptation evidence can
@@ -139,7 +139,7 @@ Neither layer alone covers the population:
 
 | Layer | Covers | Fails on |
 |---|---|---|
-| Tier-1 signatures | Agents whose own client is visible: 10 of the 64 audited frameworks | The other 54; and any agent that changes its user agent |
+| Tier-1 signatures | Agents whose own client is visible: 12 of the 65 audited frameworks | The other 53; and any agent that changes its user agent |
 | Behavioural detection | Agents that issue requests themselves: 16 of 26 captures at 61.5% recall, 0.38% FPR on real attackers | Agents that delegate to tooling: 33.33% FPR on the scanner population |
 | Egress correlation | Every agent, including ones that delegate | Requires egress logs, which a purely passive deployment does not have |
 
@@ -187,7 +187,7 @@ estate.
   attribution and detection, and it is the most common misreading of a catalogue like this one.
 * **Do not deploy tier-2 rules as standalone alerts.** They were measured at 16.4% to 41.8%
   negative coverage on real attackers.
-* **Do not assume a framework with a tier-1 rule is detectable.** Only 10 of the 64 audited
+* **Do not assume a framework with a tier-1 rule is detectable.** Only 12 of the 65 audited
   frameworks were confirmed end to end; 34 have no framework-owned target-side signal at all.
   See `FRAMEWORK_COVERAGE.md`.
 
