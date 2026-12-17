@@ -20,17 +20,32 @@ This document answers it from two independent sources and then checks that they 
 | Tool calls | 57 |
 | Distinct tools | 4 |
 | **Tool repeat rate** | **0.965** |
-| **Thinking delay between calls** | **4.0 s** (mean 26 s, P90 19 s) |
-| Tool failure rate | 0.00 |
-| Times the same tool is retried after a failure | 0 |
+| **Thinking delay between calls** | **3.0 s** (mean 13.9 s, P90 17.0 s) |
+| **Tool failure rate** | **27.0%** (0.270) |
+| **Times the same tool is retried after a failure** | **14** |
+| **LLM prompt tokens vs duration (Spearman rho)** | **+0.281** |
+| **Shell output-truncation ratio (`head`/`tail`/`grep`/`jq`/`2>&1`)** | **11.7%** |
+| **Interactive shell commands (`vi`/`nano`/`less`/`top`)** | **0.0%** |
 
-Three things in that table are not things a script produces:
+> *Correction note:* An earlier version of `agent_trajectories.py` accidentally appended total
+> run duration to the inter-call delay list (inflating mean delay to 26 s) and omitted
+> `tool_call_id` when matching `tool_result` records (masking all failures as 0.00). Fixing both
+> shows that terminal agents fail 27% of tool calls and retry the same tool a median of 14 times
+> per run, consistent with the HTTP post-failure persistence signal (E17).
+
+Four things in that table are not things a script produces:
 
 1. **The thinking delay.** Every step waits for the model. The median gap between two tool
-   calls is four seconds, the mean is twenty-six, and the distribution is long-tailed.
+   calls is three seconds, the mean is 13.9 seconds, P90 is 17 seconds, and LLM inference
+   duration correlates positively with prompt token length (median Spearman rho = +0.281).
 2. **The repeat rate of 0.965.** Almost every call is the same tool again - the agent is not
    cycling through a fixed script, it is repeating one tool with different arguments.
-3. **The failure behaviour.** Failures are rare and are not retried with the same call.
+3. **Post-failure persistence.** Roughly 27% of tool calls return an error, and the agent
+   retries the same tool with revised arguments a median of 14 times per run rather than
+   moving blindly down a fixed list.
+4. **Token-saving shell stylometry.** Agents never launch interactive editors (0.0%) and
+   aggressively bound stdout/stderr (`| head`, `| grep`, `2>&1`, `--max-time` on 11.7% of
+   commands) to protect their context window.
 
 ## What a real attacker's terminal looks like
 
@@ -54,9 +69,9 @@ same script over and over, not of a person at a keyboard.
 
 | | AI agent | Real attacker |
 |---|---:|---:|
-| **Median gap between consecutive actions** | **4.0 s** | **0.00 s** |
-| P90 gap | 19.0 s | 1.00 s |
-| Mean gap | 26.0 s | 0.18 s |
+| **Median gap between consecutive actions** | **3.0 s** | **0.00 s** |
+| P90 gap | 17.0 s | 1.00 s |
+| Mean gap | 13.9 s | 0.18 s |
 | Gap below one second | - | 89.8% |
 
 **The two sources agree, and they were collected independently.** The terminal logs show an

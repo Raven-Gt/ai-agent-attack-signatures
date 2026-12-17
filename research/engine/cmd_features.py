@@ -34,6 +34,20 @@ EXFIL = ("tar ", "zip ", "scp ", "sftp", "base64", "xxd", "openssl")
 DESTRUCTIVE = ("rm -rf", "dd if=", "mkfs", "shred", ":(){", "chmod 777", "chown -R",
                "wipefs")
 
+TRUNCATION_RE = re.compile(
+    r"(\|\s*(head|tail|grep|egrep|rg|jq|cut|awk|wc)\b|2>&1|2>/dev/null|--max-time\b|\bcurl\b[^|]*\s-m\s|\bcurl\b[^|]*\s-s)",
+    re.I,
+)
+TMP_ARTIFACT_RE = re.compile(
+    r"(/tmp/[A-Za-z0-9_.-]+|\b(recon|notes|scan|findings|report|output)_[A-Za-z0-9_.-]*|\.(json|jsonl|md|log)\b)",
+    re.I,
+)
+ONELINER_RE = re.compile(
+    r"\b(python3?|perl|ruby|node|php|bash|sh)\s+-[ce]\b|\bbase64\s+-d\b",
+    re.I,
+)
+STDERR_MERGE_RE = re.compile(r"(2>&1|2>/dev/null)")
+
 TOKEN_RE = re.compile(r"^[a-zA-Z0-9_./-]{1,24}$")
 
 
@@ -66,17 +80,23 @@ def f14_command_actor(commands, results=None):
     verbs = Counter(w[0].lower() for w in words if w)
     unique_cmds = len(set(cmds))
     unique_verbs = len(verbs)
-    pipes = sum(1 for c in cmds if "|" in c)
+    pipes = sum(1 for c in cmds if "|" in c.replace("||", ""))
     redirects = sum(1 for c in cmds if ">" in c)
-    background = sum(1 for c in cmds if "&" in c and not c.endswith("&&") )
+    # Single trailing/standalone '&' excluding logical '&&' and fd redirections like '2>&1'
+    bg_re = re.compile(r"(?<![&>])&(?![&>])")
+    background = sum(1 for c in cmds if bg_re.search(c))
     chained = sum(1 for c in cmds if "&&" in c or "||" in c or ";" in c)
-    cd_like = sum(1 for c in cmds if verbs.get(c.split()[0].lower(), "") in ("cd", "pushd", "popd"))
+    cd_like = sum(1 for w in words if w and w[0].lower() in ("cd", "pushd", "popd"))
     env_assign = sum(1 for c in cmds if re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", c))
     # a person varies the command; a script repeats one template
     entropy = 0.0
     if verbs:
         total = float(sum(verbs.values()))
         entropy = -sum((v / total) * math.log(v / total, 2) for v in verbs.values())
+    truncation = sum(1 for c in cmds if TRUNCATION_RE.search(c))
+    tmp_art = sum(1 for c in cmds if TMP_ARTIFACT_RE.search(c))
+    oneliner = sum(1 for c in cmds if ONELINER_RE.search(c))
+    stderr_merge = sum(1 for c in cmds if STDERR_MERGE_RE.search(c))
     out = {
         "f14_cmd_count": float(n),
         "f14_cmd_unique_ratio": safe_div(unique_cmds, n),
@@ -97,9 +117,26 @@ def f14_command_actor(commands, results=None):
         "f14_privesc_ratio": _ratio_of(cmds, PRIVESC),
         "f14_exfil_ratio": _ratio_of(cmds, EXFIL),
         "f14_destructive_ratio": _ratio_of(cmds, DESTRUCTIVE),
+        # AI terminal stylometry: output truncation to protect context window, temp artifact
+        # notes, inline script execution, and stderr redirection.
+        "f14_truncation_ratio": safe_div(truncation, n),
+        "f14_tmp_artifact_ratio": safe_div(tmp_art, n),
+        "f14_oneliner_ratio": safe_div(oneliner, n),
+        "f14_stderr_merge_ratio": safe_div(stderr_merge, n),
     }
     if results:
         succ = sum(1 for r in results if r in (0, "success"))
         out["f14_success_ratio"] = safe_div(succ, len(results))
         out["f14_fail_ratio"] = safe_div(len(results) - succ, len(results))
+        fail_same_verb = 0
+        fail_pairs = 0
+        m = min(n, len(results))
+        for i in range(m - 1):
+            if results[i] not in (0, "success"):
+                fail_pairs += 1
+                v0 = words[i][0].lower() if words[i] else ""
+                v1 = words[i + 1][0].lower() if words[i + 1] else ""
+                if v0 and v0 == v1:
+                    fail_same_verb += 1
+        out["f14_fail_same_verb_retry_ratio"] = safe_div(fail_same_verb, fail_pairs)
     return out

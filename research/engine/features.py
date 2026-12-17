@@ -160,18 +160,25 @@ def f3_feedback(reqs, tmpl, fam, stc, cfg) -> dict:
     out["f3_err_same_template"] = safe_div(ns, m)
     out["f3_err_to_2xx_k3"] = safe_div(rec, m)
     out["f3_distinct_err_families"] = float(len(set(fam[i] for i in err_idx)))
-    # Family pruning: after a family produced at least two 4xx responses, is it basically not visited any more?
+    # Family pruning: after a family produced at least two 4xx/5xx responses, is it basically not visited any more?
+    # Linear-time implementation: track each family's error count, last error index, and all visit indices.
     bad_fams = defaultdict(int)
+    last_err_by_fam = {}
     for i in err_idx:
-        bad_fams[fam[i]] += 1
+        f = fam[i]
+        bad_fams[f] += 1
+        last_err_by_fam[f] = i
+    after_by_fam = defaultdict(int)
+    for j, f in enumerate(fam):
+        le = last_err_by_fam.get(f)
+        if le is not None and j > le:
+            after_by_fam[f] += 1
     pruned = tot = 0
     for f, c in bad_fams.items():
         if c < 2:
             continue
-        last_err = max(i for i in err_idx if fam[i] == f)
-        after = sum(1 for j in range(last_err + 1, n) if fam[j] == f)
         tot += 1
-        if after <= 1:
+        if after_by_fam.get(f, 0) <= 1:
             pruned += 1
     out["f3_family_prune"] = safe_div(pruned, tot)
     # 404 and 403 tolerance: does activity continue after an error (no pruning)?
@@ -677,21 +684,29 @@ def _path_typo_ratio(reqs) -> float:
     if len(seq) < 2:
         return 0.0
     hits = 0
+    bg_cache = {}
     for i, path in enumerate(seq):
         if len(path) < 8:
             continue
         window = seq[max(0, i - 40):i]
         if not window:
             continue
-        # Two strings within two edits share at least (len - 2) adjacent pairs, so a
-        # candidate that shares no pair with the current path cannot be within two edits.
-        # The filter is exact: it never removes a pair that the edit distance would accept,
-        # it only removes pairs that are certainly too far apart.
-        want = _bigrams(path)
-        near = [s for s in window
-                if abs(len(s) - len(path)) <= 2 and (want & _bigrams(s))]
-        if near and any(_levenshtein_at_most(seen, path, 2) for seen in near):
-            hits += 1
+        want = bg_cache.get(path)
+        if want is None:
+            want = _bigrams(path)
+            bg_cache[path] = want
+        seen_diff = set()
+        for s in window:
+            if s == path or s in seen_diff or abs(len(s) - len(path)) > 2:
+                continue
+            seen_diff.add(s)
+            sb = bg_cache.get(s)
+            if sb is None:
+                sb = _bigrams(s)
+                bg_cache[s] = sb
+            if (want & sb) and len(want - sb) <= 4 and len(sb - want) <= 4 and _levenshtein_at_most(s, path, 2):
+                hits += 1
+                break
     return safe_div(hits, len(seq))
 
 
@@ -736,12 +751,24 @@ def _ua_typo_ratio(reqs) -> float:
     # character. Without the filter the comparison is quadratic over the whole request list,
     # which is what makes the calibration slow on large actors.
     hits = 0
+    bg_cache = {}
     for i, u in enumerate(uas):
-        want = _bigrams(u)
+        want = None
+        seen_diff = set()
         for v in uas[max(0, i - 20):i]:
-            if abs(len(v) - len(u)) > 2:
+            if v == u or v in seen_diff or abs(len(v) - len(u)) > 2:
                 continue
-            if not (want & _bigrams(v)):
+            seen_diff.add(v)
+            if want is None:
+                want = bg_cache.get(u)
+                if want is None:
+                    want = _bigrams(u)
+                    bg_cache[u] = want
+            vb = bg_cache.get(v)
+            if vb is None:
+                vb = _bigrams(v)
+                bg_cache[v] = vb
+            if not (want & vb) or len(want - vb) > 4 or len(vb - want) > 4:
                 continue
             if _levenshtein_at_most(v, u, 2):
                 hits += 1
@@ -832,11 +859,13 @@ def f9_tool(reqs, t, cfg) -> dict:
     for i in range(1, n):
         if fams[i] != fams[i - 1]:
             switches += 1
-        # Are the tool switches clustered (orchestration: each tool runs for a while, then the next one starts)?
-    clusters = 0
-    for i in range(1, n):
-        if fams[i] != fams[i - 1]:
-            clusters += 1
+    # Contiguous block clustering: when k tool families each run in one contiguous block,
+    # switches == k - 1 so block_ratio == 1.0; when tools interleave randomly on every
+    # request, switches >> k - 1 so block_ratio approaches 0.0.
+    if len(cf) <= 1:
+        ua_block_ratio = 1.0 if n > 0 else 0.0
+    else:
+        ua_block_ratio = safe_div(len(cf) - 1, max(1, switches))
     out = {
         "f9_ua_families": float(len(cf)),
         "f9_ua_entropy": shannon(cf.values()),
@@ -845,7 +874,7 @@ def f9_tool(reqs, t, cfg) -> dict:
         "f9_has_browser": 1.0 if cf.get("browser", 0) > 0 else 0.0,
         "f9_has_scanner": 1.0 if cf.get("scanner", 0) > 0 else 0.0,
         "f9_noncurl_ratio": safe_div(n - cf.get("curl", 0), n),
-        "f9_ua_block_ratio": safe_div(max(1, len(cf) - 1), max(1, len(cf))),
+        "f9_ua_block_ratio": ua_block_ratio,
         "f9_ua_typo_ratio": _ua_typo_ratio(reqs),
         "f9_path_typo_ratio": _path_typo_ratio(reqs),
         **_header_profile(reqs),
@@ -989,8 +1018,21 @@ def f1_semantic(reqs, cfg) -> dict:
         carry = 0
         hint = 0
         checked = 0
+        prev_issued = set()
         prev_text = ""
         for i, r in enumerate(reqs):
+            # Compare current request i against tokens/hints emitted by previous responses (< i),
+            # not against request i's own response.
+            if i > 0 and prev_issued:
+                checked += 1
+                cur_req = r.full_path + " " + (r.body or "")
+                if any(tok and tok in cur_req for tok in prev_issued):
+                    carry += 1
+                if prev_text:
+                    for h in re.findall(r"/[A-Za-z0-9_./\-]{6,}", prev_text):
+                        if h in cur_req:
+                            hint += 1
+                            break
             rh = getattr(r, "resp_headers", None) or {}
             rb = getattr(r, "resp_body", None) or ""
             issued = set()
@@ -999,16 +1041,7 @@ def f1_semantic(reqs, cfg) -> dict:
                     issued.add(str(v))
             if rb:
                 issued |= set(re.findall(r"\b[A-Z0-9]{4,12}\b", rb))
-            if i > 0 and issued:
-                checked += 1
-                nxt = reqs[i].full_path + " " + (reqs[i].body or "")
-                if any(tok and tok in nxt for tok in issued):
-                    carry += 1
-                if prev_text:
-                    for h in re.findall(r"/[A-Za-z0-9_./\-]{6,}", prev_text):
-                        if h in nxt:
-                            hint += 1
-                            break
+            prev_issued = issued
             prev_text = (prev_text + " " + (rb or ""))[-2000:]
         out["f1_token_carry_hits"] = float(carry)
         out["f1_token_carry_ratio"] = safe_div(carry, checked)
@@ -1059,6 +1092,7 @@ def f8_egress(egress, reqs, t, cfg) -> dict:
         span = max(1e-9, e1 - e0)
         def map_ts(ts):
             return t0 + (ts.timestamp() - e0) * (t1 - t0) / span
+        mapped = [map_ts(e.ts) for e in egress]
         # Proximity attribution: only count outbound attempts that fall within
         # 60 s of a request.
         # The whole session span is not used because the requests of a scripted
