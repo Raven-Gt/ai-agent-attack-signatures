@@ -85,9 +85,18 @@ popular agent HTTP stacks from browser traffic in practice.
 requests should grow with the length of what came back. A person reading the output has
 to understand it first, so their gap should not track the length.
 
-**What we measured.** A script that tests this exists but has not yet been run over the
-full capture set. The captures already carry response time and response size, so this
-needs no new collection.
+**What we measured.**
+- On the 59 terminal agent trajectories (`research/analysis/agent_trajectories.py`, after fixing
+  the total-duration and `tool_call_id` bugs), direct `llm_call` prompt token length correlates
+  positively with inference duration (**median Spearman rho = +0.281**).
+- On HTTP access logs (`research/engine/advanced_features.py`, F16), `log(prev_bytes + 1)` vs
+  inter-request thinking pause is directionally positive on **12 of 16** measurable AI actors
+  (mean rho = +0.088, median = +0.038) - weaker than direct LLM telemetry because a single HTTP
+  response size is only a partial proxy for full conversation context.
+- A sharper HTTP cognitive signal emerged in the same family: **sawtooth error self-correction**
+  (after 400/403/422/500, revisiting the same endpoint within 1-90 s with a targeted payload
+  edit) fired on **50% (13/26)** of AI captures against **0% (0/18)** of crawlers and **0% (0/5)**
+  of lab scanners (`data/aggregate/advanced_features_eval.json`).
 
 **What we do not know.** Whether the effect survives when the model is served locally or
 when the agent streams its reasoning into the request.
