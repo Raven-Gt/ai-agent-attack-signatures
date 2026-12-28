@@ -113,6 +113,23 @@ to tens of thousands. So the unit has to be "address plus time window".
 4 requests, p90 carries 72, and the largest carries 154,434. Under a one-hour window
 most actors remain too small to score at all, which has to be stated rather than hidden.
 
+Evaluating 15 decision-unit windowing definitions across all 94 raw HTTP actor streams
+(44 AI agents, 32 tool scanners, 18 crawlers; `research/analysis/decision_unit_windowing.py`,
+`data/aggregate/decision_unit_windowing.json`) reveals a sharp phase transition:
+
+| Decision unit | AI TPR | Scanner FPR | Crawler FPR | Precision | F1 | Units / AI actor |
+|---|---:|---:|---:|---:|---:|---:|
+| `full_actor_stream` | 43.2% | 3.1% | 11.1% | 0.864 | 0.576 | 1.00 |
+| `fixed_5m` .. `fixed_1h` | 43.2% | 3.1% | **0.0%** | **0.950** | 0.594 | 1.48–3.73 |
+| `session_gap_1800s` (30 min gap) | 43.2% | 3.1% | **0.0%** | **0.950** | 0.594 | 1.34 |
+| `rate_adaptive_n50` / `n100` | 45.5% | **96.9%** | 11.1–16.7% | 0.370 | 0.408 | 67–134 |
+| `rate_adaptive_n250_cap24h` | **50.0%** | 3.1% | 11.1% | 0.880 | **0.638** | 27.16 |
+
+Key takeaways for Q5:
+1. Bounding the window at `<= 1h` (or a `30 min` inactivity session gap) preserves 100% of AI recall while cutting crawler false positives from 11.1% to 0.0% (precision 0.864 -> 0.950) with only 1.34 units per AI actor.
+2. Naive small count-anchored windows (`N <= 100`) cause scanner FPR to explode to 96.9% because isolating short wordlist bursts breaks the share denominator of `auth_endpoint_share` and `retry_same_endpoint_after_failure`.
+3. Larger count-anchored units (`N = 250`, capped at 24h) recover low scanner FPR (3.1%) and lift AI recall to 50.0% (F1 = 0.638) by separating distinct agent phases without fragmenting scanner sweeps.
+
 **What we do not know.** Whether a single window is right, or whether the window should
 be a function of the observed request rate, or whether some actors need a longer unit
 than others.

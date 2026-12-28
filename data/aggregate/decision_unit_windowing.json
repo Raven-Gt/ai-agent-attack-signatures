@@ -1,0 +1,730 @@
+{
+  "question": "Q5 - What exactly is the decision unit?",
+  "population_sizes": {
+    "ai_agent": 44,
+    "scanner": 32,
+    "crawler": 18
+  },
+  "strategies": {
+    "full_actor_stream": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 44,
+          "units_per_actor": 1.0,
+          "median_unit_requests": 405,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.2955,
+          "deep_and_broad_rate": 0.2273,
+          "auth_share_rate": 0.0455,
+          "union_detection_rate": 0.4318
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 32,
+          "units_per_actor": 1.0,
+          "median_unit_requests": 9108,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0312,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 18,
+          "units_per_actor": 1.0,
+          "median_unit_requests": 428,
+          "scorable_actors": 18,
+          "scorable_rate": 1.0,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.1111,
+          "union_detection_rate": 0.1111
+        }
+      },
+      "union_metrics": {
+        "tp": 19,
+        "fp": 3,
+        "fn": 25,
+        "precision": 0.8636,
+        "recall": 0.4318,
+        "f1": 0.5758
+      }
+    },
+    "fixed_5m": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 164,
+          "units_per_actor": 3.73,
+          "median_unit_requests": 87,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.3182,
+          "deep_and_broad_rate": 0.2045,
+          "auth_share_rate": 0.0455,
+          "union_detection_rate": 0.4318
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 107,
+          "units_per_actor": 3.34,
+          "median_unit_requests": 24,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 1547,
+          "units_per_actor": 85.94,
+          "median_unit_requests": 4,
+          "scorable_actors": 4,
+          "scorable_rate": 0.2222,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0
+        }
+      },
+      "union_metrics": {
+        "tp": 19,
+        "fp": 1,
+        "fn": 25,
+        "precision": 0.95,
+        "recall": 0.4318,
+        "f1": 0.5938
+      }
+    },
+    "fixed_15m": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 101,
+          "units_per_actor": 2.3,
+          "median_unit_requests": 93,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.3182,
+          "deep_and_broad_rate": 0.2045,
+          "auth_share_rate": 0.0455,
+          "union_detection_rate": 0.4318
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 94,
+          "units_per_actor": 2.94,
+          "median_unit_requests": 24,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0312,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 1204,
+          "units_per_actor": 66.89,
+          "median_unit_requests": 5,
+          "scorable_actors": 4,
+          "scorable_rate": 0.2222,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0
+        }
+      },
+      "union_metrics": {
+        "tp": 19,
+        "fp": 1,
+        "fn": 25,
+        "precision": 0.95,
+        "recall": 0.4318,
+        "f1": 0.5938
+      }
+    },
+    "fixed_30m": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 77,
+          "units_per_actor": 1.75,
+          "median_unit_requests": 136,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.3182,
+          "deep_and_broad_rate": 0.2273,
+          "auth_share_rate": 0.0455,
+          "union_detection_rate": 0.4318
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 57,
+          "units_per_actor": 1.78,
+          "median_unit_requests": 5474,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0312,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 1052,
+          "units_per_actor": 58.44,
+          "median_unit_requests": 5,
+          "scorable_actors": 4,
+          "scorable_rate": 0.2222,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0
+        }
+      },
+      "union_metrics": {
+        "tp": 19,
+        "fp": 1,
+        "fn": 25,
+        "precision": 0.95,
+        "recall": 0.4318,
+        "f1": 0.5938
+      }
+    },
+    "fixed_1h": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 65,
+          "units_per_actor": 1.48,
+          "median_unit_requests": 144,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.3182,
+          "deep_and_broad_rate": 0.2273,
+          "auth_share_rate": 0.0455,
+          "union_detection_rate": 0.4318
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 50,
+          "units_per_actor": 1.56,
+          "median_unit_requests": 5474,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0312,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 939,
+          "units_per_actor": 52.17,
+          "median_unit_requests": 5,
+          "scorable_actors": 4,
+          "scorable_rate": 0.2222,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0
+        }
+      },
+      "union_metrics": {
+        "tp": 19,
+        "fp": 1,
+        "fn": 25,
+        "precision": 0.95,
+        "recall": 0.4318,
+        "f1": 0.5938
+      }
+    },
+    "fixed_6h": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 48,
+          "units_per_actor": 1.09,
+          "median_unit_requests": 587,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.2955,
+          "deep_and_broad_rate": 0.2273,
+          "auth_share_rate": 0.0455,
+          "union_detection_rate": 0.4318
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 40,
+          "units_per_actor": 1.25,
+          "median_unit_requests": 7291,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0312,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 670,
+          "units_per_actor": 37.22,
+          "median_unit_requests": 8,
+          "scorable_actors": 5,
+          "scorable_rate": 0.2778,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0556,
+          "union_detection_rate": 0.0556
+        }
+      },
+      "union_metrics": {
+        "tp": 19,
+        "fp": 2,
+        "fn": 25,
+        "precision": 0.9048,
+        "recall": 0.4318,
+        "f1": 0.5846
+      }
+    },
+    "fixed_24h": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 46,
+          "units_per_actor": 1.05,
+          "median_unit_requests": 405,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.2955,
+          "deep_and_broad_rate": 0.2273,
+          "auth_share_rate": 0.0455,
+          "union_detection_rate": 0.4318
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 38,
+          "units_per_actor": 1.19,
+          "median_unit_requests": 7291,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0312,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 439,
+          "units_per_actor": 24.39,
+          "median_unit_requests": 12,
+          "scorable_actors": 7,
+          "scorable_rate": 0.3889,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0556,
+          "union_detection_rate": 0.0556
+        }
+      },
+      "union_metrics": {
+        "tp": 19,
+        "fp": 2,
+        "fn": 25,
+        "precision": 0.9048,
+        "recall": 0.4318,
+        "f1": 0.5846
+      }
+    },
+    "session_gap_120s": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 113,
+          "units_per_actor": 2.57,
+          "median_unit_requests": 22,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.3182,
+          "deep_and_broad_rate": 0.2273,
+          "auth_share_rate": 0.0455,
+          "union_detection_rate": 0.4318
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 104,
+          "units_per_actor": 3.25,
+          "median_unit_requests": 20,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0312,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 1465,
+          "units_per_actor": 81.39,
+          "median_unit_requests": 4,
+          "scorable_actors": 4,
+          "scorable_rate": 0.2222,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0
+        }
+      },
+      "union_metrics": {
+        "tp": 19,
+        "fp": 1,
+        "fn": 25,
+        "precision": 0.95,
+        "recall": 0.4318,
+        "f1": 0.5938
+      }
+    },
+    "session_gap_300s": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 85,
+          "units_per_actor": 1.93,
+          "median_unit_requests": 87,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.3182,
+          "deep_and_broad_rate": 0.2273,
+          "auth_share_rate": 0.0455,
+          "union_detection_rate": 0.4318
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 94,
+          "units_per_actor": 2.94,
+          "median_unit_requests": 30,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0312,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 1190,
+          "units_per_actor": 66.11,
+          "median_unit_requests": 5,
+          "scorable_actors": 4,
+          "scorable_rate": 0.2222,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0
+        }
+      },
+      "union_metrics": {
+        "tp": 19,
+        "fp": 1,
+        "fn": 25,
+        "precision": 0.95,
+        "recall": 0.4318,
+        "f1": 0.5938
+      }
+    },
+    "session_gap_900s": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 67,
+          "units_per_actor": 1.52,
+          "median_unit_requests": 144,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.3182,
+          "deep_and_broad_rate": 0.2273,
+          "auth_share_rate": 0.0455,
+          "union_detection_rate": 0.4318
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 85,
+          "units_per_actor": 2.66,
+          "median_unit_requests": 54,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0312,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 915,
+          "units_per_actor": 50.83,
+          "median_unit_requests": 5,
+          "scorable_actors": 4,
+          "scorable_rate": 0.2222,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0
+        }
+      },
+      "union_metrics": {
+        "tp": 19,
+        "fp": 1,
+        "fn": 25,
+        "precision": 0.95,
+        "recall": 0.4318,
+        "f1": 0.5938
+      }
+    },
+    "session_gap_1800s": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 59,
+          "units_per_actor": 1.34,
+          "median_unit_requests": 205,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.3182,
+          "deep_and_broad_rate": 0.2273,
+          "auth_share_rate": 0.0455,
+          "union_detection_rate": 0.4318
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 44,
+          "units_per_actor": 1.38,
+          "median_unit_requests": 7291,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0312,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 849,
+          "units_per_actor": 47.17,
+          "median_unit_requests": 8,
+          "scorable_actors": 4,
+          "scorable_rate": 0.2222,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0
+        }
+      },
+      "union_metrics": {
+        "tp": 19,
+        "fp": 1,
+        "fn": 25,
+        "precision": 0.95,
+        "recall": 0.4318,
+        "f1": 0.5938
+      }
+    },
+    "rate_adaptive_n50_cap24h": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 5890,
+          "units_per_actor": 133.86,
+          "median_unit_requests": 50,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.4091,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.25,
+          "union_detection_rate": 0.4545
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 5026,
+          "units_per_actor": 157.06,
+          "median_unit_requests": 50,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.9375,
+          "union_detection_rate": 0.9688
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 405,
+          "units_per_actor": 22.5,
+          "median_unit_requests": 16,
+          "scorable_actors": 8,
+          "scorable_rate": 0.4444,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.1667,
+          "union_detection_rate": 0.1667
+        }
+      },
+      "union_metrics": {
+        "tp": 20,
+        "fp": 34,
+        "fn": 24,
+        "precision": 0.3704,
+        "recall": 0.4545,
+        "f1": 0.4082
+      }
+    },
+    "rate_adaptive_n100_cap24h": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 2954,
+          "units_per_actor": 67.14,
+          "median_unit_requests": 100,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.4091,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.2273,
+          "union_detection_rate": 0.4545
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 2516,
+          "units_per_actor": 78.62,
+          "median_unit_requests": 100,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.9375,
+          "union_detection_rate": 0.9688
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 372,
+          "units_per_actor": 20.67,
+          "median_unit_requests": 16,
+          "scorable_actors": 8,
+          "scorable_rate": 0.4444,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.1111,
+          "union_detection_rate": 0.1111
+        }
+      },
+      "union_metrics": {
+        "tp": 20,
+        "fp": 33,
+        "fn": 24,
+        "precision": 0.3774,
+        "recall": 0.4545,
+        "f1": 0.4124
+      }
+    },
+    "rate_adaptive_n250_cap24h": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 1195,
+          "units_per_actor": 27.16,
+          "median_unit_requests": 250,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.3636,
+          "deep_and_broad_rate": 0.1818,
+          "auth_share_rate": 0.1818,
+          "union_detection_rate": 0.5
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 1009,
+          "units_per_actor": 31.53,
+          "median_unit_requests": 250,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 355,
+          "units_per_actor": 19.72,
+          "median_unit_requests": 15,
+          "scorable_actors": 8,
+          "scorable_rate": 0.4444,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.1111,
+          "union_detection_rate": 0.1111
+        }
+      },
+      "union_metrics": {
+        "tp": 22,
+        "fp": 3,
+        "fn": 22,
+        "precision": 0.88,
+        "recall": 0.5,
+        "f1": 0.6377
+      }
+    },
+    "rate_adaptive_n500_cap24h": {
+      "populations": {
+        "ai_agent": {
+          "actors": 44,
+          "total_units": 610,
+          "units_per_actor": 13.86,
+          "median_unit_requests": 500,
+          "scorable_actors": 32,
+          "scorable_rate": 0.7273,
+          "retry_rate": 0.3182,
+          "deep_and_broad_rate": 0.2273,
+          "auth_share_rate": 0.1136,
+          "union_detection_rate": 0.4773
+        },
+        "scanner": {
+          "actors": 32,
+          "total_units": 510,
+          "units_per_actor": 15.94,
+          "median_unit_requests": 500,
+          "scorable_actors": 31,
+          "scorable_rate": 0.9688,
+          "retry_rate": 0.0312,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.0,
+          "union_detection_rate": 0.0312
+        },
+        "crawler": {
+          "actors": 18,
+          "total_units": 352,
+          "units_per_actor": 19.56,
+          "median_unit_requests": 15,
+          "scorable_actors": 8,
+          "scorable_rate": 0.4444,
+          "retry_rate": 0.0,
+          "deep_and_broad_rate": 0.0,
+          "auth_share_rate": 0.1111,
+          "union_detection_rate": 0.1111
+        }
+      },
+      "union_metrics": {
+        "tp": 21,
+        "fp": 3,
+        "fn": 23,
+        "precision": 0.875,
+        "recall": 0.4773,
+        "f1": 0.6176
+      }
+    }
+  }
+}
