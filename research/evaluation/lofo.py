@@ -12,7 +12,7 @@ For every framework F in the positive corpus:
 3. Apply that threshold to the held-out framework F and to the negative corpus.
 
 The number of folds is the number of *frameworks*, not the number of segments.
-A statement such as "leave-one-out detected 9 of 10" must therefore be
+A statement such as "leave-one-out detected 14 of 14" must therefore be
 reported as a framework count, and the strength of a generalisation claim
 depends on k alone: with all k frameworks detected the one-sided 95% lower
 bound is 0.05^(1/k).

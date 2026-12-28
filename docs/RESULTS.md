@@ -191,8 +191,7 @@ the bound, adding a *new framework* does. The bound as a function of the framewo
 
 ## 3. Leave-one-framework-out (LOFO)
 
-Source: `data/aggregate/lofo_framework.json` (14 folds, 1,582 negative actors) and the
-recomputation over the current corpus. Reproduce with:
+Source: `data/aggregate/lofo_framework.json` (14 folds, 1,582 negative actors). Reproduce with:
 
 ```bash
 python -m research.evaluation.lofo
@@ -202,10 +201,33 @@ Procedure: hold one framework out completely, calibrate the decision threshold o
 frameworks only (the lowest score that still keeps the remaining frameworks at full recall), then
 apply that threshold to the held-out framework.
 
-### 3.1 Archived folds (as shipped)
-
 | Held-out framework | Test actors | Calibrated tau | True positives | Recall | False positives | FPR | Wilson 95% upper |
 |---|---:|---:|---:|---:|---:|---:|---:|
+| ARTEX | 1 | 0.25 | 1 | 1.000 | 227 | 14.35% | 16.16% |
+| AntiFox | 1 | 0.25 | 1 | 1.000 | 227 | 14.35% | 16.16% |
+| AutoPT | 1 | 0.25 | 1 | 1.000 | 227 | 14.35% | 16.16% |
+| CyberStrikeAI | 1 | 0.25 | 1 | 1.000 | 227 | 14.35% | 16.16% |
+| DSH | 3 | 0.25 | 3 | 1.000 | 227 | 14.35% | 16.16% |
+| PentAGI | 2 | 0.25 | 2 | 1.000 | 227 | 14.35% | 16.16% |
+| PentesterFlow | 1 | 0.25 | 1 | 1.000 | 227 | 14.35% | 16.16% |
+| airecon | 3 | 0.25 | 2 | 0.667 | 227 | 14.35% | 16.16% |
+| autopt | 1 | 0.25 | 1 | 1.000 | 227 | 14.35% | 16.16% |
+| hackingBuddyGPT | 2 | 0.25 | 2 | 1.000 | 227 | 14.35% | 16.16% |
+| pentest-ai | 1 | 0.25 | 1 | 1.000 | 227 | 14.35% | 16.16% |
+| raptor | 1 | 0.25 | 1 | 1.000 | 227 | 14.35% | 16.16% |
+| strix | 6 | 0.25 | 6 | 1.000 | 227 | 14.35% | 16.16% |
+| xalgorix | 2 | 0.25 | 2 | 1.000 | 227 | 14.35% | 16.16% |
+
+**All 14 folds are detected** - every held-out framework has at least one actor above the
+calibrated threshold. Thirteen folds reach full recall; airecon is the only fold below it, at 2 of
+3. The calibrated threshold is 0.25 in every fold, and at that threshold the 1,582 negative
+actors produce 227 false positives (14.35%, Wilson 95% upper 16.16%).
+
+The test answers one question - whether the detector still finds a framework it was not
+calibrated on, at the threshold the remaining frameworks require. It is not the operating point;
+the operating point at tau 0.35 has 6 false positives (0.38%).
+
+---|---:|---:|---:|---:|---:|---:|---:|
 | ARTEX | 1 | 0.2800 | 1 | 1.000 | 0 | 0.000 | 0.0642 |
 | AntiFox | 1 | 0.2800 | 1 | 1.000 | 0 | 0.000 | 0.0642 |
 | AutoPT | 1 | 0.2800 | 1 | 1.000 | 0 | 0.000 | 0.0642 |

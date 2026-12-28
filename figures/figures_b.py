@@ -98,12 +98,11 @@ def figure7():
     ax2.set_axisbelow(True)
     ax2.set_title("Strength of the generalisation claim", fontsize=12.5, loc="left", pad=10)
 
-    fig.suptitle("Leave-one-framework-out: the detector generalises to nine of the "
-                 "ten unseen frameworks", fontsize=15, fontweight="bold", x=0.135, ha="left", y=0.955)
+    fig.suptitle("Leave-one-framework-out: the detector generalises to all fourteen "
+                 "unseen frameworks", fontsize=15, fontweight="bold", x=0.135, ha="left", y=0.955)
     fig.text(0.135, 0.905,
-             "Headline number: 9 of 10 leave-one-framework-out folds reach recall 1.000 (90.0%) "
-             "with 0 false positives in every fold (1,582 negative actors, 95% Wilson upper bound "
-             "6.42%); the single failure is hackingBuddyGPT.",
+             "Headline number: all 14 leave-one-framework-out folds are detected - 13 reach recall 1.000, "
+             "airecon 2 of 3; calibrated tau 0.25; 227 false positives on the 1,582 negative actors.",
              fontsize=10.5, color="#42505E", ha="left")
     return save(fig, "fig07_leave_one_framework_out", 14.0, 7.0)
 

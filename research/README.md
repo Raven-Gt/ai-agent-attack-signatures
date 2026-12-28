@@ -69,7 +69,7 @@ python -m research.evaluation.threshold_sweep
 
 * `evaluate_detection.py` reports the segment-level recall (16 of 26 segments
   at the threshold 0.35) with the exact Clopper-Pearson and the Jeffreys
-  interval, and the framework-level recall (10 of 12 frameworks) with the
+  interval, and the framework-level recall (12 of 14 frameworks) with the
   one-sided 95% lower bound 0.05^(1/k).
 * `false_positive_eval.py` reports the false-positive rate over the 1,582
   real attacker actors with a Wilson interval and the rule-of-three bound, and

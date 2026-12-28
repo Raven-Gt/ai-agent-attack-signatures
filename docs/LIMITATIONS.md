@@ -281,7 +281,7 @@ request public corpus, and with the matcher as it now stands it reports the tier
 percent. Those are the numbers this study should be read from.
 
 The stored artefacts are a different matter. `rule_validation_counts.json` records a rule
-set of 610 rules with 272 of them in tier 1, against the 618 and 66 that are shipped, and no
+set of 610 entries with 272 of them in tier 1, against the 618 and 66 that are shipped, and no
 script in this repository writes it; the headline check reads it, and the artefact that is
 actually current is `rule_validation_stats.json`. The negative summary was stale in the same
 way, recording 35 browser and 8 tool false positives, which is the 2.72 percent figure,
