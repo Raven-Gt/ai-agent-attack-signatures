@@ -45,22 +45,48 @@ depend on what the target returned - while the agent reads the response and deci
 next request. That should show up as response dependence, convergence on success, or a
 change of request shape after a failure.
 
-**What we measured.** Nothing yet, and that is the point: the collectors record request
-bodies but not response bodies, so every one of these features is currently
-unmeasurable. The candidate features are:
+**What we measured (`research/analysis/q2_closed_loop_eval.py`, `data/aggregate/q2_closed_loop_eval.json`).**
+Only `f_seq_response_dependence` strictly requires response bodies. The other three candidate
+features are directly measurable from the shipped HTTP access logs (`ts`, `method`, `uri`,
+`args`, `body`, `status`, `bytes`) on every population whose collector records HTTP status
+codes and response byte counts:
 
-| Feature | Meaning |
-|---|---|
-| `f_seq_response_dependence` | does parameter value i appear in response body i-1 |
-| `f_seq_stop_on_success` | does the actor stop drilling after a 2xx |
-| `f_seq_adaptive_shape_change` | after consecutive failures, does the request shape change and not only the path |
-| `f_seq_branch_entropy` | parameter diversity against response diversity on one endpoint |
+| Feature | Measurable without response bodies? | AI agents (26 captures) | Pure-wordlist scanners (44 sessions) | Multi-method scripted gateway (`172.34.0.1`, 7 sessions) | AUROC: AI vs pure wordlist / vs scripted gateway |
+|---|---|---:|---:|---:|---:|
+| `f_seq_response_dependence` | No (needs response bodies) | - | - | - | - |
+| `f_seq_stop_on_success` (next-step switch / permanent stop) | Yes | 19/26 nonzero (med 0.7023 / **0.1111**) | 0/44 measurable | 3/7 nonzero (med 0.7234 / 0.1064) | 0.8654 (full) / 0.5439 (cond) |
+| `f_seq_adaptive_shape_change` | Yes | **24/26** nonzero (med 0.0452, mean 0.1531) | **0/44** nonzero (med 0.0000) | **6/7** nonzero (med 0.1600, mean 0.2719) | **0.9800** (cond) / **0.3743** (cond) |
+| `f_seq_branch_entropy` (ratio `H(resp)/H(params)` / `H(resp)`) | Yes | **21/26** nonzero ratio (med 0.6197; `H(resp)` med 0.4267) | **0/44** nonzero (med 0.0000) | 4/7 nonzero (med 0.9306; `H(resp)` med 1.2879) | 0.9038 (full) / **0.4227** (cond) |
 
-**What we do not know.** Whether any of them separates an agent from a good dictionary
-script. The features that separate an agent from a script today are all features of
-adaptivity, and a good wordlist script has those too.
+Three findings settle the framing and open question of Q2:
 
-**Who can help.** Anyone whose collector keeps response bodies.
+1. **Three of four features are already measurable, subject to a collector confound.**
+   `data/negative/crawlers/*.jsonl` records `status=0` and `bytes=0` on all 9,209 requests
+   (18 actors), so status- and byte-dependent closed-loop features are unmeasurable on the
+   crawler set rather than 0% false positives.
+2. **AI agents do not stop revisiting endpoints after a 2xx.** Conditional on a failure-to-2xx
+   recovery episode occurring (19/26 AI captures), the median permanent stop rate is only
+   **0.1111** (agents revisit 88.9% of recovered endpoints later to exploit or enumerate them
+   further). `f_seq_stop_on_success` separates agents from wordlist sweeps only via episode
+   occurrence, not via stopping after 2xx.
+3. **Log-only closed-loop proxies separate agents from pure-GET wordlist scanners (AUROC
+   0.87-0.98), but collapse against multi-method scripted clients (conditional AUROC
+   0.37-0.54).** On the 44 pure-wordlist sessions (5 `lab_scanner` + 39 non-gateway
+   `scanner_pool`), 0/44 change request shape after consecutive failures or vary parameters on
+   repeated endpoints. On the 7 multi-method / parameterized scripted gateway sessions
+   (`172.34.0.1#*`), 6/7 trigger `f_seq_adaptive_shape_change` (mean 0.2719 vs 0.1531 for AI
+   agents) and 4/7 trigger `f_seq_branch_entropy`. This empirically confirms the Q2 caveat:
+   shape adaptation and status-byte branching measure stateful API-client behaviour rather than
+   LLM response reading, leaving `f_seq_response_dependence` (which requires response bodies)
+   as the true closed-loop test against sophisticated scripts.
+
+**What we do not know.** Whether `f_seq_response_dependence` itself separates an AI agent from
+a stateful API harness (e.g., an OpenAPI fuzzer or Burp-style session macro) once response
+bodies are logged, and how the three log-only features behave on real internet crawlers when
+HTTP status codes and response byte lengths are preserved.
+
+**Who can help.** Anyone whose collector keeps response bodies (to settle
+`f_seq_response_dependence`), or who logs full HTTP status/bytes on crawler traffic.
 
 ## Q3 - How much of the gap is the toolchain fingerprint?
 
@@ -238,4 +264,4 @@ willing to say which of the three primitives it implements faithfully.
 
 | Question | Contributor | What they did |
 |---|---|---|
-| - | - | - |
+| Q2 | Junhao Chen (`@yisuanwang`, SIGS, Tsinghua University) | Operationalized and evaluated 3 of 4 Q2 closed-loop features without response bodies (`research/analysis/q2_closed_loop_eval.py`, `data/aggregate/q2_closed_loop_eval.json`), documented the crawler `status=0`/`bytes=0` collector confound, and showed separation holds vs pure-GET wordlist scanners (AUROC 0.87-0.98) but collapses vs multi-method scripted gateway sessions (conditional AUROC 0.37-0.54) |
