@@ -3,9 +3,9 @@
  "actor_captures": 26,
  "frameworks": 14,
  "frameworks_detected_at_threshold": 12,
- "framework_level_single_sided_95_lower_bound": 0.8073638243498646,
- "framework_level_bound_formula": "0.05^(1/k) with k = number of frameworks",
- "note": "The lower bound is the strength of the generalisation claim 'all k frameworks are detected'. Adding framework captures raises it; adding more captures of an already seen framework does not.",
+ "framework_level_single_sided_95_lower_bound": 0.614610317636118,
+ "framework_level_bound_formula": "exact one-sided 95% Clopper-Pearson lower bound Beta(k, n - k + 1)^-1(0.05) for k detected of n frameworks (reduces to 0.05^(1/n) when k = n)",
+ "note": "Exact one-sided 95% Clopper-Pearson lower bound on framework-level recall. Adding new detected frameworks raises it; adding more captures of an already seen framework does not.",
  "per_actor": [
   {
    "actor_id": "DSH-1",

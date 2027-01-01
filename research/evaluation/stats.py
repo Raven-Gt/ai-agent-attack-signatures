@@ -13,9 +13,9 @@ Estimators
 * Jeffreys         -- two-sided interval from the Jeffreys Beta(1/2, 1/2) prior.
 * Wilson           -- score interval, used for the false-positive rate.
 * rule of three    -- 95% upper bound when zero events are observed.
-* framework bound  -- one-sided 95% lower bound 0.05^(1/k) for "k frameworks
-  all detected", the correct uncertainty statement for generalisation to
-  unseen frameworks.
+* framework bound  -- exact one-sided 95% Clopper-Pearson lower bound for
+  `detected / total` frameworks: `Beta(detected, total - detected + 1)^-1(alpha)`,
+  which reduces to `alpha^(1/total)` when all `total` frameworks are detected.
 """
 
 from __future__ import annotations
@@ -133,9 +133,24 @@ def rule_of_three(n: int) -> float:
     return (3.0 / n) if n else 1.0
 
 
-def framework_lower_bound(k: int, alpha: float = 0.05) -> float:
-    """One-sided 95% lower bound for 'all k frameworks detected' = alpha^(1/k)."""
-    return float(alpha ** (1.0 / k)) if k > 0 else 0.0
+def framework_lower_bound(detected: int, total: int = None, alpha: float = 0.05) -> float:
+    """Exact one-sided (1 - alpha) Clopper-Pearson lower bound for detected/total.
+
+    When `total` is omitted (or equals `detected`), every framework was detected
+    and the bound reduces to `alpha ** (1 / total)`.  When `detected < total`,
+    the exact binomial lower bound is the `alpha` quantile of
+    `Beta(detected, total - detected + 1)` (0.0 when `detected == 0`).
+    """
+    if total is None:
+        total = detected
+    if total <= 0:
+        return 0.0
+    detected = max(0, min(int(detected), int(total)))
+    if detected == 0:
+        return 0.0
+    if detected == total:
+        return float(alpha ** (1.0 / total))
+    return float(_beta_ppf(alpha, detected, total - detected + 1))
 
 
 def ratio(k: int, n: int) -> float:

@@ -134,11 +134,11 @@ def main(argv=None):
     fw_hit = sorted(set(s["framework"] for s in scored if s["score"] >= TAU))
     cp = stats.clopper_pearson(seg_hit, len(scored)) if scored else (0, 0)
     jf = stats.jeffreys(seg_hit, len(scored)) if scored else (0, 0)
-    lb = stats.framework_lower_bound(len(fws)) if fws else 0.0
+    lb = stats.framework_lower_bound(len(fw_hit), len(fws)) if fws else 0.0
     print("    segment recall   : %d/%d = %.3f  CP95=[%.4f, %.4f]  Jeffreys95=[%.4f, %.4f]"
           % (seg_hit, len(scored), seg_hit / max(1, len(scored)), cp[0], cp[1], jf[0], jf[1]))
     print("    framework recall : %d/%d = %.3f" % (len(fw_hit), len(fws), len(fw_hit) / max(1, len(fws))))
-    print("    framework bound  : 0.05^(1/%d) = %.4f" % (len(fws), lb))
+    print("    framework bound  : one-sided 95%% lower bound (%d/%d) = %.4f" % (len(fw_hit), len(fws), lb))
 
     # ---------- 2. negative ----------
     neg = negative_actors()
