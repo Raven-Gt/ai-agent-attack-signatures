@@ -362,8 +362,12 @@ to the held-out framework; count true and false positives against the negative p
 The **number of folds is the number of frameworks**, not the number of captures. This is the
 single most important methodological correction the study made: the earlier framing of
 "LOFO 6/7 = 86%" implied seven independent trials, when the fold count was really four
-frameworks. The correct statement of generalisation strength is `0.05^(1/k)` in *k*, the
-framework count - and it moves only when a new framework is added.
+frameworks. For *k* detected out of *n* frameworks under a binomial model, the exact
+one-sided 95% Clopper-Pearson lower bound is `Beta(k, n - k + 1)^-1(0.05)`, which reduces
+to `0.05^(1/n)` only when all *n* frameworks are detected. Because tau = 0.35 was calibrated
+on this same 14-framework corpus, the 12/14 bound (0.615) is in-sample and LOFO supplies the
+out-of-sample evidence. Adding more captures of an already-seen framework does not move the
+bound, while adding a new framework does.
 
 ### 5.2 Family ablation
 
@@ -388,7 +392,7 @@ cross-checks the recomputed false-positive counts against the shipped
 | Jeffreys (Beta(1/2,1/2) posterior, two-sided) | The same, as a wider companion interval | same |
 | Wilson score interval | The false-positive rate | same |
 | Rule of three (3/n) | An upper bound when zero events are observed | same |
-| `0.05^(1/k)` | The one-sided lower bound on "all k frameworks detected" | same |
+| Clopper-Pearson (one-sided lower bound) | Framework-level recall (`Beta(k, n - k + 1)^-1(0.05)` under a binomial model, reducing to `0.05^(1/n)` when `k = n`) | same |
 
 The Beta quantiles are computed with SciPy when it is installed and with a pure-Python
 continued-fraction implementation otherwise; the two agree to 1e-12, so the released pipeline

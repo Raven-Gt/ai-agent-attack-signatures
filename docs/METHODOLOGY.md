@@ -267,7 +267,7 @@ produced it.
 | False-positive rate on 1,582 real attackers at tau 0.35 | 0.38% (95% CI [0.17%, 0.82%]) | `data/aggregate/threshold_fpr_tradeoff.json` |
 | Segment recall at tau 0.35 | 16/26 = 61.5% | `research/evaluation/evaluate_detection.py` |
 | Framework recall at tau 0.35 | 12/14 = 85.7% | same |
-| One-sided 95% lower bound for "all k frameworks detected", k = 14 | 0.8074 | `0.05^(1/14)` |
+| One-sided 95% lower bound on framework recall (12/14 at tau 0.35, in-sample) | 0.6146 | binomial Clopper-Pearson `Beta(12, 3)^-1(0.05)` |
 
 The threshold sits in a plateau. From `research/evaluation/threshold_sweep.py`:
 

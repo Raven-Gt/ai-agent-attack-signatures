@@ -169,7 +169,7 @@ def build_checks(args):
 
     bound = _grab(readme, r"one-sided 95% lower bound \*\*([\d.]+)\*\*")
     checks.append(("framework_level_lower_bound", _num(bound),
-                   stats.framework_lower_bound(fw_total), 0.0005))
+                   stats.framework_lower_bound(len(fw_detected), fw_total), 0.0005))
 
     lo_a, lo_b, lo_pct = _grab_all(
         readme, r"leave-one-framework-out recall \*\*(\d+)/(\d+) = ([\d.]+)%\*\*")

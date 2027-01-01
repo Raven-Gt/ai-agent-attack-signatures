@@ -145,8 +145,12 @@ def wilson(k: int, n: int, z: float = 1.959963984540054) -> tuple:
     return (max(0.0, centre - half), min(1.0, centre + half))
 
 
-def framework_lower_bound(k: int, alpha: float = 0.05) -> float:
-    return float(alpha ** (1.0 / k)) if k else 0.0
+def framework_lower_bound(detected: int, total: int | None = None, alpha: float = 0.05) -> float:
+    """One-sided Clopper-Pearson lower bound (same implementation as research/evaluation/stats.py)."""
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from research.evaluation.stats import framework_lower_bound as _framework_lower_bound
+    return _framework_lower_bound(detected, total, alpha=alpha)
 
 
 # ---------------------------------------------------------- domain helpers ---

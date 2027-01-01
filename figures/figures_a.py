@@ -309,7 +309,7 @@ def figure3():
     fws = sorted({a["framework"] for a in actors})
     fdet = sorted({a["framework"] for a in actors if a["detected"] == "yes"})
     k = len(fws)
-    lb = framework_lower_bound(k)
+    lb = framework_lower_bound(len(fdet), k)
     bars = [("AI agent segments detected", det, BLUE, len(actors)),
             ("AI agent segments missed", len(actors) - det, RED, len(actors)),
             ("Frameworks detected", len(fdet), TEAL, k),
@@ -326,12 +326,20 @@ def figure3():
     ax2.set_title("Detection outcome at tau = 0.35", fontsize=12.5, loc="left", pad=10)
     ax2.xaxis.grid(True, color="#E6EAEF", linewidth=0.8)
     ax2.set_axisbelow(True)
+    if len(fdet) == k and k > 0:
+        lb_line = "0.05^(1/%d) = %.3f" % (k, lb)
+    elif len(fdet) > 0:
+        lb_line = "Beta(%d, %d)^-1(0.05) = %.3f" % (len(fdet), k - len(fdet) + 1, lb)
+    else:
+        lb_line = "%.3f" % lb
     ax2.text(0.0, 0.015,
-             ("Segment recall 16/26 = 61.5%\n"
-              "Framework recall 12/14 = 85.7%\n\n"
-              "One-sided 95% lower bound for\n"
-              "'all 14 frameworks detected':\n"
-              "0.05^(1/12) = {:.3f}").format(lb),
+             ("Segment recall %d/%d = %.1f%%\n"
+              "Framework recall %d/%d = %.1f%%\n\n"
+              "One-sided 95%% lower bound\n"
+              "(Clopper-Pearson, %d/%d):\n"
+              "%s") % (det, len(actors), 100.0 * det / len(actors),
+                       len(fdet), k, 100.0 * len(fdet) / k,
+                       len(fdet), k, lb_line),
              transform=ax2.transAxes, fontsize=10.5, color=INK, va="bottom",
              bbox=dict(boxstyle="round,pad=0.5", facecolor="#F4F7FA", edgecolor="#D7DEE6"))
 

@@ -12,9 +12,11 @@ reported because they answer different questions:
   therefore narrower than they should be.
 * **framework level** -- how many distinct attack frameworks were detected at
   least once.  This is the quantity that supports a generalisation claim, and
-  its uncertainty is driven by the number of frameworks k, not by the number
-  of segments: with all k frameworks detected the one-sided 95% lower bound is
-  0.05^(1/k).
+  its uncertainty is driven by the framework count rather than the segment
+  count: the one-sided 95% Clopper-Pearson lower bound (exact under a binomial
+  model) is `Beta(k, n - k + 1)^-1(0.05)` (reducing to `0.05^(1/n)` when
+  `k = n`).  At the calibrated threshold tau = 0.35, 12/14 is in-sample and
+  `lofo.py` provides the out-of-sample evidence.
 
 False positives are counted on independent negative actors with a Wilson
 interval; see `false_positive_eval.py` for the long form.
@@ -80,7 +82,7 @@ def evaluate(actors: list, negatives: list, threshold: float = DEFAULT_THRESHOLD
             "recall": stats.ratio(k_fw, len(fws)),
             "clopper_pearson_95": list(cp_fw),
             "jeffreys_95": list(je_fw),
-            "one_sided_95_lower_bound": stats.framework_lower_bound(len(fws)),
+            "one_sided_95_lower_bound": stats.framework_lower_bound(k_fw, len(fws)),
             "frameworks": fws,
             "detected_frameworks": hit_fw,
         },

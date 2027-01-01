@@ -13,9 +13,9 @@ For every framework F in the positive corpus:
 
 The number of folds is the number of *frameworks*, not the number of segments.
 A statement such as "leave-one-out detected 14 of 14" must therefore be
-reported as a framework count, and the strength of a generalisation claim
-depends on k alone: with all k frameworks detected the one-sided 95% lower
-bound is 0.05^(1/k).
+reported as a framework count, and its one-sided 95% Clopper-Pearson lower
+bound (exact under a binomial model) is `Beta(k, n - k + 1)^-1(0.05)`,
+reducing to `0.05^(1/n)` when all `n` frameworks are detected.
 
 Example
 -------
@@ -99,8 +99,8 @@ def main(argv=None) -> int:
             r["holdout"], r["n_test"], r["tau"], r["tp"], r["recall"], r["fpr"]))
     det = sum(1 for r in rows if r["tp"] > 0)
     print("frameworks detected when held out: %d/%d" % (det, len(rows)))
-    print("one-sided 95%% lower bound for 'all k frameworks detected' (k=%d): %.4f" % (
-        len(rows), stats.framework_lower_bound(len(rows))))
+    print("one-sided 95%% lower bound (%d/%d frameworks detected): %.4f" % (
+        det, len(rows), stats.framework_lower_bound(det, len(rows))))
 
     if args.archived and Path(args.archived).exists():
         archived_doc = load_json(args.archived)

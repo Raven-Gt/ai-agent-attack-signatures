@@ -170,22 +170,26 @@ python -m research.evaluation.evaluate_detection
 | Segment (actor capture) | 13 | 15 | 61.5% | [0.5954, 0.9834] | [0.6366, 0.9712] |
 | Framework | 10 | 12 | 85.7% | [0.5159, 0.9791] | [0.5638, 0.9637] |
 
-**Framework-level generalisation bound.** For the claim "all *k* frameworks are detected", the
-one-sided 95% lower confidence bound is `0.05^(1/k)`. With **k = 12** validated frameworks:
+**Framework-level generalisation bound.** For *k* detected out of *n* frameworks, the
+one-sided 95% Clopper-Pearson lower confidence bound (exact under a binomial model) is
+`Beta(k, n - k + 1)^-1(0.05)`. With **12 of 14** frameworks detected at tau 0.35:
 
-> **0.05^(1/12) = 0.8074**
+> **Beta(12, 3)^-1(0.05) = 0.6146 (0.615)**
 
-This is the strength of the generalisation claim and it is the figure quoted in the README.
-The value 0.741 corresponds to k = 10 and appears only inside the leave-one-framework-out
-evaluation, where the held-out corpus has 10 folds; it is not the bound for the 12-framework
-result set.
+This is the figure quoted in the README. Because tau = 0.35 was calibrated on this same
+14-framework corpus, 12/14 is in-sample, and the leave-one-framework-out evaluation below
+provides the out-of-sample evidence. When all *k* of *k* frameworks are detected (zero
+misses, as in the 14/14 leave-one-framework-out evaluation below), the same binomial bound
+reduces to `0.05^(1/k)`: `0.05^(1/14) = 0.8074` for *k* = 14, and `0.05^(1/10) = 0.7411`
+for *k* = 10.
 
 The arithmetic is the point: adding more captures of an already-seen framework does not move
-the bound, adding a *new framework* does. The bound as a function of the framework count:
+the bound, adding a *new framework* does. The zero-miss bound (`k/k` detected) as a function
+of the framework count:
 
-| Frameworks *k* | 4 | 5 | 8 | 10 | 12 | 15 | 20 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 0.05^(1/*k*) | 0.473 | 0.549 | 0.688 | 0.741 | **0.807** | 0.819 | 0.861 |
+| Frameworks *k* | 4 | 5 | 8 | 10 | 12 | 14 | 15 | 20 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.05^(1/*k*) | 0.473 | 0.549 | 0.688 | 0.741 | 0.779 | **0.807** | 0.819 | 0.861 |
 
 ---
 

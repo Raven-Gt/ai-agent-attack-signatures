@@ -5,6 +5,7 @@ Run them with `python -m pytest research/tests -q` from the repository root.
 from __future__ import annotations
 
 import json
+import math
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -15,7 +16,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from research.engine import ioc_match  # noqa: E402
 from research.engine.capture import Request  # noqa: E402
-from research.evaluation import stats  # noqa: E402
+from research.evaluation import evaluate_detection, stats  # noqa: E402
 from research.evaluation.loaders import (load_actors, load_negative_scores,  # noqa: E402
                                          load_scanner_actors)
 from research.pipeline.actor_segmentation import segment_requests  # noqa: E402
@@ -105,6 +106,84 @@ def test_pure_python_beta_matches_scipy():
         return
     for a, b, p in ((13, 2, 0.025), (2, 14, 0.975), (13.5, 2.5, 0.025)):
         assert abs(stats._beta_ppf(p, a, b) - float(scipy_beta.ppf(p, a, b))) < 1e-9
+
+
+def test_framework_lower_bound_matches_exact_one_sided_clopper_pearson():
+    """One-sided Clopper-Pearson lower bound for detected/total frameworks."""
+    # Dependency-free invariants always run, even without SciPy installed.
+    # 1. Zero-miss identity alpha^(1/n) and single-argument form.
+    assert abs(stats.framework_lower_bound(14) - 0.05 ** (1.0 / 14)) < 1e-12
+    assert abs(stats.framework_lower_bound(14, 14) - 0.05 ** (1.0 / 14)) < 1e-12
+    assert abs(stats.framework_lower_bound(14, 14, alpha=0.01) - 0.01 ** (1.0 / 14)) < 1e-12
+
+    # 2. Zero detections (or empty denominator) gives 0.0.
+    assert stats.framework_lower_bound(0, 14) == 0.0
+    assert stats.framework_lower_bound(0, 0) == 0.0
+
+    # 3. Bound lies strictly below point estimate and satisfies P(Bin(n, p) >= k) == alpha.
+    cases = ((12, 14, 0.05), (11, 14, 0.05), (10, 12, 0.05), (9, 10, 0.05), (12, 14, 0.01))
+    for k, n, alpha in cases:
+        got = stats.framework_lower_bound(k, n, alpha=alpha)
+        assert 0.0 < got < k / n
+        tail = sum(math.comb(n, i) * (got ** i) * ((1.0 - got) ** (n - i))
+                   for i in range(k, n + 1))
+        assert abs(tail - alpha) < 1e-12, (k, n, alpha, got, tail)
+
+    # 4. Monotonicity in detected count, total count, and alpha.
+    bounds_14 = [stats.framework_lower_bound(k, 14) for k in range(15)]
+    assert all(bounds_14[i] < bounds_14[i + 1] for i in range(14))
+    assert stats.framework_lower_bound(12, 15) < stats.framework_lower_bound(12, 14)
+    assert stats.framework_lower_bound(12, 14, alpha=0.01) < stats.framework_lower_bound(12, 14, alpha=0.05)
+
+    # Pure-Python fallback satisfies the binomial tail identity when _scipy_beta is absent.
+    orig_scipy = stats._scipy_beta
+    try:
+        stats._scipy_beta = None
+        for k, n in ((12, 14), (1, 14)):
+            got = stats.framework_lower_bound(k, n)
+            tail = sum(math.comb(n, i) * (got ** i) * ((1.0 - got) ** (n - i))
+                       for i in range(k, n + 1))
+            assert abs(tail - 0.05) < 1e-12, (k, n, got, tail)
+    finally:
+        stats._scipy_beta = orig_scipy
+
+    # Optional SciPy cross-check, matching test_pure_python_beta_matches_scipy.
+    try:
+        from scipy.stats import binomtest
+    except Exception:
+        return
+
+    for k, n, alpha in cases:
+        expected = binomtest(k, n, alternative="greater").proportion_ci(1.0 - alpha).low
+        got = stats.framework_lower_bound(k, n, alpha=alpha)
+        assert abs(got - expected) < 1e-12, (k, n, alpha, got, expected)
+
+    orig_scipy = stats._scipy_beta
+    try:
+        stats._scipy_beta = None
+        for k, n in ((12, 14), (1, 14)):
+            expected = binomtest(k, n, alternative="greater").proportion_ci(0.95).low
+            assert abs(stats.framework_lower_bound(k, n) - expected) < 1e-9
+    finally:
+        stats._scipy_beta = orig_scipy
+
+
+def test_evaluate_detection_lower_bound_depends_on_detected_frameworks():
+    """Missed frameworks must lower the one-sided 95% bound, never hold it at 0.05^(1/n)."""
+    actors_11 = [{"fw": "fw%d" % i, "lab": "lab%d" % i, "score": 0.5 if i < 11 else 0.1}
+                 for i in range(14)]
+    fw_11 = evaluate_detection.evaluate(actors_11, [], threshold=0.35)["framework_level"]
+    assert fw_11["detected"] == 11 and fw_11["total"] == 14
+    assert fw_11["one_sided_95_lower_bound"] < fw_11["recall"]
+    assert abs(fw_11["one_sided_95_lower_bound"] - stats.framework_lower_bound(11, 14)) < 1e-12
+
+    actors_0 = [{"fw": "fw%d" % i, "lab": "lab%d" % i, "score": 0.1} for i in range(14)]
+    fw_0 = evaluate_detection.evaluate(actors_0, [], threshold=0.35)["framework_level"]
+    assert fw_0["one_sided_95_lower_bound"] == 0.0
+
+    actors_14 = [{"fw": "fw%d" % i, "lab": "lab%d" % i, "score": 0.5} for i in range(14)]
+    fw_14 = evaluate_detection.evaluate(actors_14, [], threshold=0.35)["framework_level"]
+    assert abs(fw_14["one_sided_95_lower_bound"] - 0.05 ** (1.0 / 14)) < 1e-12
 
 
 def test_shipped_artifacts_reproduce_the_headline_numbers():

@@ -233,8 +233,10 @@ false-positive rate quoted without its denominator and interval is not a measure
 
 Source: `data/aggregate/framework_detection.json`.
 
-The generalisation claim "all *k* frameworks are detected" has one-sided 95% lower bound
-0.05^(1/14) = **0.807**. That is the honest strength of the claim. Two consequences:
+Under a binomial model, the exact one-sided 95% Clopper-Pearson lower bound for 12/14
+frameworks detected at tau 0.35 is `Beta(12, 3)^-1(0.05)` = **0.615**. Because tau = 0.35
+was calibrated on this same 14-framework corpus, 12/14 is in-sample and the 14/14 LOFO
+result (`0.05^(1/14)` = **0.807**) is the out-of-sample evidence. Two consequences:
 
 * The corpus is **clustered, not independent**: three captures come from one framework (DSH) and
   two from another (PentAGI). Treating 26 captures as 26 independent Bernoulli trials would give
@@ -242,8 +244,8 @@ The generalisation claim "all *k* frameworks are detected" has one-sided 95% low
   segment-level Clopper-Pearson interval [0.5954, 0.9834] should be read with that clustering
   in mind.
 * **Adding captures of an already-seen framework does not strengthen the generalisation claim.**
-  Adding a new framework does. The bound as a function of framework count: k = 8 gives 0.688,
-  k = 12 gives 0.807, k = 20 gives 0.861.
+  Adding a new framework does. Under zero misses (`k/k` detected), the bound as a function of
+  framework count is: k = 8 gives 0.688, k = 12 gives 0.779, k = 14 gives 0.807, k = 20 gives 0.861.
 
 The 12-framework corpus also covers three implementation languages (Go, Python, TypeScript) and
 three attack shapes (sandboxed execution, AI-driven scanner, light-weight direct request), which
@@ -347,7 +349,7 @@ Read `THREAT_MODEL.md` before deploying anything from this repository.
 |---|---|---|
 | Tier-1 signatures do not fire on real internet or real attack traffic | **Supported** | 0 hits on 9,905,794 requests / 80,987 source addresses; 0 hits on 142,705 WAF transactions |
 | An actor-level behavioural detector separates AI agents from ordinary internet attackers | **Supported** | 0.38% FPR (95% CI [0.17%, 0.82%]) on 1,582 real attacker actors; 16/26 segment recall |
-| The detector generalises to an unseen framework | **Weakly supported** | 14/14 LOFO folds, 11/12 recomputed; framework-level lower bound 0.807 |
+| The detector generalises to an unseen framework | **Weakly supported** | 14/14 LOFO folds (0.807 zero-miss bound); 12/14 recall at tau 0.35 (0.615 lower bound) |
 | The detector separates AI agents from tool-driven attackers | **Not supported** | 33.33% false positives on the scanner population; flat from tau 0.30 to 0.50 |
 | A signature catalogue identifies which AI framework attacked | **Supported for 12 of 65 audited frameworks** | `FRAMEWORK_COVERAGE.md` |
 | The false-positive rate is below 1% | **Not established** | 1,582 actors support 0.38% [0.17%, 0.82%]; < 1% needs 300 actors from a zero count |

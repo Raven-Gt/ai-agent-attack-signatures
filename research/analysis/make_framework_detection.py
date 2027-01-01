@@ -12,6 +12,7 @@ except Exception:
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+from research.evaluation import stats
 from research.pipeline import actor_segmentation as seg
 from research.pipeline import score_actor as sc
 
@@ -66,15 +67,15 @@ def main(argv=None) -> int:
         })
     frameworks = sorted({a["framework"] for a in per_actor})
     hit = sorted({a["framework"] for a in per_actor if a["ai_score"] >= TAU})
-    k = max(1, len(frameworks))
+    lb = stats.framework_lower_bound(len(hit), len(frameworks)) if frameworks else 0.0
     out = {
         "decision_threshold": TAU,
         "actor_captures": len(per_actor),
         "frameworks": len(frameworks),
         "frameworks_detected_at_threshold": len(hit),
-        "framework_level_single_sided_95_lower_bound": 0.05 ** (1.0 / k),
-        "framework_level_bound_formula": "0.05^(1/k) with k = number of frameworks",
-        "note": "The lower bound is the strength of the generalisation claim 'all k frameworks are detected'. Adding framework captures raises it; adding more captures of an already seen framework does not.",
+        "framework_level_single_sided_95_lower_bound": lb,
+        "framework_level_bound_formula": "one-sided 95% Clopper-Pearson lower bound Beta(k, n - k + 1)^-1(0.05), exact under a binomial model (reduces to 0.05^(1/n) when k = n)",
+        "note": "One-sided 95% binomial Clopper-Pearson lower bound on in-sample framework-level recall at tau = 0.35 (LOFO provides out-of-sample evidence). Adding new detected frameworks raises it, while adding more captures of an already seen framework does not.",
         "per_actor": per_actor,
     }
     AGG.mkdir(parents=True, exist_ok=True)
