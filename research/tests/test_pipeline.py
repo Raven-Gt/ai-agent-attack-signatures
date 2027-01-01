@@ -5,6 +5,7 @@ Run them with `python -m pytest research/tests -q` from the repository root.
 from __future__ import annotations
 
 import json
+import math
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -109,22 +110,54 @@ def test_pure_python_beta_matches_scipy():
 
 def test_framework_lower_bound_matches_exact_one_sided_clopper_pearson():
     """One-sided Clopper-Pearson lower bound for detected/total frameworks."""
-    from scipy.stats import binomtest
-
-    # Zero-miss cases match alpha^(1/n) and keep the single-argument form intact.
+    # Dependency-free invariants always run, even without SciPy installed.
+    # 1. Zero-miss identity alpha^(1/n) and single-argument form.
     assert abs(stats.framework_lower_bound(14) - 0.05 ** (1.0 / 14)) < 1e-12
     assert abs(stats.framework_lower_bound(14, 14) - 0.05 ** (1.0 / 14)) < 1e-12
+    assert abs(stats.framework_lower_bound(14, 14, alpha=0.01) - 0.01 ** (1.0 / 14)) < 1e-12
+
+    # 2. Zero detections (or empty denominator) gives 0.0.
     assert stats.framework_lower_bound(0, 14) == 0.0
     assert stats.framework_lower_bound(0, 0) == 0.0
 
+    # 3. Bound lies strictly below point estimate and satisfies P(Bin(n, p) >= k) == alpha.
     cases = ((12, 14, 0.05), (11, 14, 0.05), (10, 12, 0.05), (9, 10, 0.05), (12, 14, 0.01))
+    for k, n, alpha in cases:
+        got = stats.framework_lower_bound(k, n, alpha=alpha)
+        assert 0.0 < got < k / n
+        tail = sum(math.comb(n, i) * (got ** i) * ((1.0 - got) ** (n - i))
+                   for i in range(k, n + 1))
+        assert abs(tail - alpha) < 1e-12, (k, n, alpha, got, tail)
+
+    # 4. Monotonicity in detected count, total count, and alpha.
+    bounds_14 = [stats.framework_lower_bound(k, 14) for k in range(15)]
+    assert all(bounds_14[i] < bounds_14[i + 1] for i in range(14))
+    assert stats.framework_lower_bound(12, 15) < stats.framework_lower_bound(12, 14)
+    assert stats.framework_lower_bound(12, 14, alpha=0.01) < stats.framework_lower_bound(12, 14, alpha=0.05)
+
+    # Pure-Python fallback satisfies the binomial tail identity when _scipy_beta is absent.
+    orig_scipy = stats._scipy_beta
+    try:
+        stats._scipy_beta = None
+        for k, n in ((12, 14), (1, 14)):
+            got = stats.framework_lower_bound(k, n)
+            tail = sum(math.comb(n, i) * (got ** i) * ((1.0 - got) ** (n - i))
+                       for i in range(k, n + 1))
+            assert abs(tail - 0.05) < 1e-12, (k, n, got, tail)
+    finally:
+        stats._scipy_beta = orig_scipy
+
+    # Optional SciPy cross-check, matching test_pure_python_beta_matches_scipy.
+    try:
+        from scipy.stats import binomtest
+    except Exception:
+        return
+
     for k, n, alpha in cases:
         expected = binomtest(k, n, alternative="greater").proportion_ci(1.0 - alpha).low
         got = stats.framework_lower_bound(k, n, alpha=alpha)
         assert abs(got - expected) < 1e-12, (k, n, alpha, got, expected)
-        assert got < k / n
 
-    # Pure-Python fallback must match SciPy when _scipy_beta is absent.
     orig_scipy = stats._scipy_beta
     try:
         stats._scipy_beta = None

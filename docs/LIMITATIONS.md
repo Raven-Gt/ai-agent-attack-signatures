@@ -233,10 +233,10 @@ false-positive rate quoted without its denominator and interval is not a measure
 
 Source: `data/aggregate/framework_detection.json`.
 
-The exact one-sided 95% Clopper-Pearson lower bound on framework recall for 12 of 14
-frameworks detected at tau 0.35 is `Beta(12, 3)^-1(0.05)` = **0.615** (for the zero-miss
-14/14 LOFO result, the same bound reduces to `0.05^(1/14)` = **0.807**). That is the honest
-strength of the claim. Two consequences:
+Under a binomial model, the exact one-sided 95% Clopper-Pearson lower bound for 12/14
+frameworks detected at tau 0.35 is `Beta(12, 3)^-1(0.05)` = **0.615**. Because tau = 0.35
+was calibrated on this same 14-framework corpus, 12/14 is in-sample and the 14/14 LOFO
+result (`0.05^(1/14)` = **0.807**) is the out-of-sample evidence. Two consequences:
 
 * The corpus is **clustered, not independent**: three captures come from one framework (DSH) and
   two from another (PentAGI). Treating 26 captures as 26 independent Bernoulli trials would give

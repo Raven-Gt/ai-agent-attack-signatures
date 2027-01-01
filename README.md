@@ -144,7 +144,7 @@ generic tooling identifiers) and are excluded from deployment.
 | Metric | Value |
 |---|---|
 | AI-agent actors captured (26 segments / 14 frameworks) | segment recall **16/26 = 61.5%** |
-| | framework recall **12/14 = 85.7%**, one-sided 95% lower bound **0.615** (exact Clopper-Pearson for 12/14) |
+| | framework recall **12/14 = 85.7%**, one-sided 95% lower bound **0.615** (binomial Clopper-Pearson for 12/14, in-sample) |
 | | leave-one-framework-out recall **14/14 = 100%** |
 | False-positive rate on real attackers (1,582 actors) | **0.38%** (95% CI [0.17%, 0.82%]) |
 | False-positive rate on tool-driven scanner actors | **33.33%** (2 of 6 actors; sample is ffuf-dominated - see Limitations) |

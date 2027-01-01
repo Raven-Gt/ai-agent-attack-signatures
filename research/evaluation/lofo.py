@@ -14,8 +14,8 @@ For every framework F in the positive corpus:
 The number of folds is the number of *frameworks*, not the number of segments.
 A statement such as "leave-one-out detected 14 of 14" must therefore be
 reported as a framework count, and its one-sided 95% Clopper-Pearson lower
-bound is `Beta(k, n - k + 1)^-1(0.05)`, reducing to `0.05^(1/n)` when all `n`
-frameworks are detected.
+bound (exact under a binomial model) is `Beta(k, n - k + 1)^-1(0.05)`,
+reducing to `0.05^(1/n)` when all `n` frameworks are detected.
 
 Example
 -------

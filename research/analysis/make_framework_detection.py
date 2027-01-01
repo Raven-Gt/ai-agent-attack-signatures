@@ -74,8 +74,8 @@ def main(argv=None) -> int:
         "frameworks": len(frameworks),
         "frameworks_detected_at_threshold": len(hit),
         "framework_level_single_sided_95_lower_bound": lb,
-        "framework_level_bound_formula": "exact one-sided 95% Clopper-Pearson lower bound Beta(k, n - k + 1)^-1(0.05) for k detected of n frameworks (reduces to 0.05^(1/n) when k = n)",
-        "note": "Exact one-sided 95% Clopper-Pearson lower bound on framework-level recall. Adding new detected frameworks raises it; adding more captures of an already seen framework does not.",
+        "framework_level_bound_formula": "one-sided 95% Clopper-Pearson lower bound Beta(k, n - k + 1)^-1(0.05), exact under a binomial model (reduces to 0.05^(1/n) when k = n)",
+        "note": "One-sided 95% binomial Clopper-Pearson lower bound on in-sample framework-level recall at tau = 0.35 (LOFO provides out-of-sample evidence). Adding new detected frameworks raises it, while adding more captures of an already seen framework does not.",
         "per_actor": per_actor,
     }
     AGG.mkdir(parents=True, exist_ok=True)
